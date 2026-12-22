@@ -34,6 +34,9 @@ make:controller <plugin> <name>
 make:model <plugin> <name>
 make:migration <plugin> <name>
 make:pager <plugin> <name>
+make:validator <plugin> <name>
+make:hook <plugin> <action|filter> <hook>
+make:hook --help
 make:view <plugin> <name>
 help
 migrate <plugin|all> [filename]

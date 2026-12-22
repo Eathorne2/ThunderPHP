@@ -1,15 +1,9 @@
 <?php
 
-/**
- * Plugin name: Home Page
- * Description: Displays the home page of a website
- * 
- * 
- **/
-add_action('view',function(){
+defined('ROOTPATH') or die('Direct script access denied');
 
-	require plugin_path('views/view.php');
-	
-},route: 'home');
-
-
+if (is_route('home') || (page() === route_base() && URL(1) === '')) {
+    add_action('view', function () {
+        require plugin_path('views/view.php');
+    });
+}

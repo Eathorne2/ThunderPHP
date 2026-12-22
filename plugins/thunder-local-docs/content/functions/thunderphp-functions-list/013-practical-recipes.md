@@ -23,16 +23,15 @@ This gives the rest of your plugin a predictable place to read route and table n
 **Recipe 2: Add an admin sidebar link**
 
 ```php
-add_filter('basic-admin_before_admin_links', function($links) {
-    $vars = get_value();
-
-    $obj = (object)[];
-    $obj->title  = 'Blog';
-    $obj->link   = ROOT . '/' . $vars['admin_route'] . '/' . $vars['plugin_route'];
-    $obj->icon   = 'fa-solid fa-file-lines';
-    $obj->parent = 0;
-
-    $links[] = $obj;
+add_filter('admin_before_links', function(array $links): array {
+    $links[plugin_id()][] = (object) [
+        'title' => 'Blog',
+        'link' => ROOT . '/admin/blog',
+        'icon' => 'fa-solid fa-file-lines',
+        'parent' => '',
+        'slug' => 'blog',
+        'order' => 10,
+    ];
     return $links;
 });
 ```
@@ -41,7 +40,7 @@ add_filter('basic-admin_before_admin_links', function($links) {
 
 ```php
 add_action('controller', function() {
-    if(!user_can('edit post')) {
+    if(!user_can('blog.edit_post')) {
         message('fail', 'You do not have permission to do that');
         redirect('admin');
     }
@@ -115,8 +114,8 @@ if(APP('maintenance_warning')) {
 **Recipe 8: Guard optional plugin integration**
 
 ```php
-if(plugin_exists('basic-admin')) {
-    add_filter('basic-admin_before_admin_links', function($links) {
+if(plugin_exists('thunder-admin')) {
+    add_filter('admin_before_links', function($links) {
         // add links
         return $links;
     });

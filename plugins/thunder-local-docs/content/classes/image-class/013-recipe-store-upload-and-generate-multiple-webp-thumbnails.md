@@ -26,7 +26,7 @@ use \Core\Image;
 
 $image = new Image();
 
-$image->set_thumbnail_dir(ROOTPATH . 'public/uploads/posts/thumbs/')
+$image->set_thumbnail_dir('uploads/posts/thumbs/')
       ->set_jpeg_quality(85)
       ->set_webp_quality(80)
       ->set_png_compression(7)
@@ -34,7 +34,7 @@ $image->set_thumbnail_dir(ROOTPATH . 'public/uploads/posts/thumbs/')
 
 $stored = $image->from_upload(
 	$_FILES['cover'],
-	ROOTPATH . 'public/uploads/posts/originals/post_123.jpg'
+	'uploads/posts/originals/post_123.jpg'
 );
 
 if(!$stored['success'])

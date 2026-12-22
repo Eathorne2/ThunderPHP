@@ -65,7 +65,7 @@ function docs_repository(): DocumentRepository
 
 function docs_url(string ...$segments): string
 {
-    $parts = ['docs'];
+    $parts = [route_base()];
 
     foreach ($segments as $segment) {
         $segment = trim($segment, '/');

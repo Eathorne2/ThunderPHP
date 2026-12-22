@@ -1,0 +1,337 @@
+{
+    "nodes": [
+        {
+            "id": "u4li3emqg3",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Form Macro Lab",
+                "id": "form-macro-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Open the view, select the form and try Form macro. Select several inputs to replace users with customers.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "h3tk4pwb56",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "v8z2ammx41",
+            "t": "view",
+            "x": 312,
+            "y": 432,
+            "p": {
+                "file": "fields",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "7f8g50yqh5",
+                        "t": "output",
+                        "x": 552,
+                        "y": 960,
+                        "p": {
+                            "title": "Welcome"
+                        }
+                    },
+                    {
+                        "id": "kqbhc2f4rb",
+                        "t": "form",
+                        "x": 552,
+                        "y": 480,
+                        "p": {
+                            "action": "",
+                            "method": "POST",
+                            "button": "Preview users"
+                        },
+                        "label": "Try Form macro"
+                    },
+                    {
+                        "id": "gd91zujecn",
+                        "t": "html",
+                        "x": 552,
+                        "y": 720,
+                        "p": {
+                            "code": "<main><h1>Manage users</h1>\n@include:fields@\n</main>",
+                            "css": "",
+                            "js": ""
+                        }
+                    },
+                    {
+                        "id": "9xuezxucws",
+                        "t": "input",
+                        "x": 24,
+                        "y": 24,
+                        "p": {
+                            "label": "Field 1",
+                            "name": "users_1",
+                            "type": "text",
+                            "defaultValue": "old.users_1",
+                            "errorKey": "errors.users_1",
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    },
+                    {
+                        "id": "t81lefag5y",
+                        "t": "input",
+                        "x": 288,
+                        "y": 24,
+                        "p": {
+                            "label": "Field 2",
+                            "name": "users_2",
+                            "type": "text",
+                            "defaultValue": "old.users_2",
+                            "errorKey": "errors.users_2",
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    },
+                    {
+                        "id": "wdd1bvjj1f",
+                        "t": "input",
+                        "x": 552,
+                        "y": 24,
+                        "p": {
+                            "label": "Field 3",
+                            "name": "users_3",
+                            "type": "text",
+                            "defaultValue": "old.users_3",
+                            "errorKey": "errors.users_3",
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    },
+                    {
+                        "id": "z3nposg96e",
+                        "t": "input",
+                        "x": 816,
+                        "y": 24,
+                        "p": {
+                            "label": "Field 4",
+                            "name": "users_4",
+                            "type": "text",
+                            "defaultValue": "old.users_4",
+                            "errorKey": "errors.users_4",
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    },
+                    {
+                        "id": "sjg6f2ko3v",
+                        "t": "input",
+                        "x": 1080,
+                        "y": 24,
+                        "p": {
+                            "label": "Field 5",
+                            "name": "users_5",
+                            "type": "text",
+                            "defaultValue": "old.users_5",
+                            "errorKey": "errors.users_5",
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    },
+                    {
+                        "id": "zrbr2y56m6",
+                        "t": "input",
+                        "x": 24,
+                        "y": 240,
+                        "p": {
+                            "label": "Field 6",
+                            "name": "users_6",
+                            "type": "text",
+                            "defaultValue": "old.users_6",
+                            "errorKey": "errors.users_6",
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    },
+                    {
+                        "id": "kv3v1gjyti",
+                        "t": "input",
+                        "x": 288,
+                        "y": 240,
+                        "p": {
+                            "label": "Field 7",
+                            "name": "users_7",
+                            "type": "text",
+                            "defaultValue": "old.users_7",
+                            "errorKey": "errors.users_7",
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    },
+                    {
+                        "id": "8q4rfwjwrt",
+                        "t": "input",
+                        "x": 552,
+                        "y": 240,
+                        "p": {
+                            "label": "Field 8",
+                            "name": "users_8",
+                            "type": "text",
+                            "defaultValue": "old.users_8",
+                            "errorKey": "errors.users_8",
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    },
+                    {
+                        "id": "0m0c3vi7n0",
+                        "t": "input",
+                        "x": 816,
+                        "y": 240,
+                        "p": {
+                            "label": "Field 9",
+                            "name": "users_9",
+                            "type": "text",
+                            "defaultValue": "old.users_9",
+                            "errorKey": "errors.users_9",
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    },
+                    {
+                        "id": "qvpu1lsdqa",
+                        "t": "input",
+                        "x": 1080,
+                        "y": 240,
+                        "p": {
+                            "label": "Field 10",
+                            "name": "users_10",
+                            "type": "text",
+                            "defaultValue": "old.users_10",
+                            "errorKey": "errors.users_10",
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "kqbhc2f4rb",
+                        "b": "gd91zujecn",
+                        "port": "include:fields"
+                    },
+                    {
+                        "a": "gd91zujecn",
+                        "b": "7f8g50yqh5",
+                        "port": "content"
+                    },
+                    {
+                        "a": "9xuezxucws",
+                        "b": "kqbhc2f4rb",
+                        "port": "content"
+                    },
+                    {
+                        "a": "t81lefag5y",
+                        "b": "kqbhc2f4rb",
+                        "port": "content"
+                    },
+                    {
+                        "a": "wdd1bvjj1f",
+                        "b": "kqbhc2f4rb",
+                        "port": "content"
+                    },
+                    {
+                        "a": "z3nposg96e",
+                        "b": "kqbhc2f4rb",
+                        "port": "content"
+                    },
+                    {
+                        "a": "sjg6f2ko3v",
+                        "b": "kqbhc2f4rb",
+                        "port": "content"
+                    },
+                    {
+                        "a": "zrbr2y56m6",
+                        "b": "kqbhc2f4rb",
+                        "port": "content"
+                    },
+                    {
+                        "a": "kv3v1gjyti",
+                        "b": "kqbhc2f4rb",
+                        "port": "content"
+                    },
+                    {
+                        "a": "8q4rfwjwrt",
+                        "b": "kqbhc2f4rb",
+                        "port": "content"
+                    },
+                    {
+                        "a": "0m0c3vi7n0",
+                        "b": "kqbhc2f4rb",
+                        "port": "content"
+                    },
+                    {
+                        "a": "qvpu1lsdqa",
+                        "b": "kqbhc2f4rb",
+                        "port": "content"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "qtmjck35c8",
+            "t": "route",
+            "x": 312,
+            "y": 216,
+            "p": {
+                "path": "/form-macro-lab",
+                "method": "GET",
+                "routeName": "form-macro-lab.preview"
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "qtmjck35c8",
+            "b": "v8z2ammx41",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

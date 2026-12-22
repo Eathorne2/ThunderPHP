@@ -1,0 +1,306 @@
+{
+    "nodes": [
+        {
+            "id": "90ctqzh2gn",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Team Studio",
+                "id": "team-studio",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Look assets, a staff profile, an accordion and a table with a loop.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "arhea6jgzs",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "0t9rldrhy2",
+            "t": "route",
+            "x": 480,
+            "y": 192,
+            "p": {
+                "path": "/team-studio",
+                "method": "GET",
+                "routeName": ""
+            }
+        },
+        {
+            "id": "f4smyxi7cc",
+            "t": "view",
+            "x": 640,
+            "y": 432,
+            "p": {
+                "file": "team",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "xggzihnpfx",
+                        "t": "output",
+                        "x": 360,
+                        "y": 816,
+                        "p": {
+                            "title": "Team Studio"
+                        }
+                    },
+                    {
+                        "id": "3hv42hjf8q",
+                        "t": "viewAsset",
+                        "x": 48,
+                        "y": 192,
+                        "p": {
+                            "assetId": "ms1zsm635x",
+                            "display": "auto",
+                            "alt": "Tala Mwansa",
+                            "className": ""
+                        }
+                    },
+                    {
+                        "id": "atyv68ej32",
+                        "t": "html",
+                        "x": 48,
+                        "y": 480,
+                        "p": {
+                            "code": "<main class=\"tl-staff\">\n  <aside>\n    <div class=\"tl-portrait\">@include:photo@</div>\n    <h1>@var:user.name@</h1>\n    <p>@var:user.role@</p>\n    <a href=\"mailto:@var:user.email@\">Send email ↗</a>\n  </aside>\n  <section>\n    <h2>About me</h2>\n    <p>@var:user.bio@</p>\n    <dl>\n      <dt>Department</dt><dd>@var:user.department@</dd>\n      <dt>Location</dt><dd>@var:user.location@</dd>\n      <dt>Phone</dt><dd>@var:user.phone@</dd>\n      <dt>Joined</dt><dd>@var:user.joined@</dd>\n    </dl>\n  </section>\n</main>",
+                            "css": ".tl-staff{display:grid;grid-template-columns:minmax(200px,36%) 1fr;overflow:hidden;border-radius:24px;border:1px solid var(--border);background:var(--surface);color:var(--text);overflow-wrap:anywhere}\n.tl-staff aside,.tl-staff section{padding:clamp(20px,4vw,40px)}\n.tl-staff aside{text-align:center;background:color-mix(in srgb,var(--primary) 9%,var(--surface))}\n.tl-staff .tl-portrait{display:grid;place-items:center;margin:auto;border-radius:50%;width:108px;height:108px;overflow:hidden;background:var(--primary);color:white;font:700 2rem system-ui}\n.tl-staff .tl-portrait:empty{display:none}.tl-staff .tl-portrait img{width:108px;height:108px;object-fit:cover}\n.tl-staff h1,.tl-staff h2{font-size:1.35rem;margin:14px 0 4px}\n.tl-staff p{margin:4px 0 20px}\n.tl-staff a{display:inline-block;padding:10px 18px;border-radius:12px;background:var(--primary);color:white;text-decoration:none}\n.tl-staff dl{display:grid;grid-template-columns:auto 1fr;gap:14px;margin:0;padding-top:20px;border-top:1px solid var(--border);font-size:.9rem}\n.tl-staff dt{opacity:.72}.tl-staff dd{margin:0;font-weight:600}\n@media(max-width:650px){.tl-staff{grid-template-columns:1fr}}",
+                            "js": ""
+                        },
+                        "label": "Staff profile"
+                    },
+                    {
+                        "id": "qkm0hkwe67",
+                        "t": "html",
+                        "x": 384,
+                        "y": 48,
+                        "p": {
+                            "code": "<tr>\n  <th scope=\"row\">@var:user.name@</th>\n  <td>@var:user.role@</td>\n  <td><a href=\"mailto:@var:user.email@\">@var:user.email@</a></td>\n</tr>",
+                            "css": ".tl-table{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;overflow:auto;margin:16px 0}\n.tl-table table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:.93rem}\n.tl-table caption{padding:22px 20px;text-align:left;font-size:1.2rem;font-weight:700}\n.tl-table th,.tl-table td{padding:14px 20px;border-top:1px solid var(--border)}\n.tl-table thead{background:color-mix(in srgb,var(--primary) 9%,var(--surface));font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}\n.tl-table tbody tr:hover{background:color-mix(in srgb,var(--primary) 5%,var(--surface))}\n.tl-table td:last-child,.tl-table th:last-child{text-align:right}\n.tl-table a,.tl-table tfoot{color:var(--primary)}.tl-table strong{color:var(--success)}",
+                            "js": ""
+                        },
+                        "label": "Team row"
+                    },
+                    {
+                        "id": "opdwbbnvym",
+                        "t": "loop",
+                        "x": 384,
+                        "y": 264,
+                        "p": {
+                            "repeat": "Array",
+                            "count": "3",
+                            "array": "users",
+                            "item": "user",
+                            "index": "index",
+                            "key": "key",
+                            "sample": "[{\"name\":\"Tala Mwansa\",\"initials\":\"TM\",\"role\":\"Product designer\",\"email\":\"tala@example.com\",\"team\":\"Studio North\",\"projects\":\"24\",\"followers\":\"1,280\",\"location\":\"Lusaka, Zambia\",\"bio\":\"I build accessible digital products and mentor new designers.\",\"department\":\"Product design\",\"joined\":\"April 2024\",\"phone\":\"+260 000 000 000\"},{\"name\":\"Luka Banda\",\"role\":\"Developer\",\"email\":\"luka@example.com\"},{\"name\":\"Maya Phiri\",\"role\":\"Illustrator\",\"email\":\"maya@example.com\"}]"
+                        }
+                    },
+                    {
+                        "id": "fhyohljl3k",
+                        "t": "html",
+                        "x": 384,
+                        "y": 504,
+                        "p": {
+                            "code": "<div class=\"tl-table\">\n  <table>\n    <caption>Team directory</caption>\n    <thead><tr><th>Name</th><th>Role</th><th>Email</th></tr></thead>\n    <tbody>@include:rows@</tbody>\n  </table>\n</div>",
+                            "css": ".tl-table{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;overflow:auto;margin:16px 0}\n.tl-table table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:.93rem}\n.tl-table caption{padding:22px 20px;text-align:left;font-size:1.2rem;font-weight:700}\n.tl-table th,.tl-table td{padding:14px 20px;border-top:1px solid var(--border)}\n.tl-table thead{background:color-mix(in srgb,var(--primary) 9%,var(--surface));font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}\n.tl-table tbody tr:hover{background:color-mix(in srgb,var(--primary) 5%,var(--surface))}\n.tl-table td:last-child,.tl-table th:last-child{text-align:right}\n.tl-table a,.tl-table tfoot{color:var(--primary)}.tl-table strong{color:var(--success)}",
+                            "js": ""
+                        },
+                        "label": "Team directory"
+                    },
+                    {
+                        "id": "9zprwu87x7",
+                        "t": "html",
+                        "x": 696,
+                        "y": 528,
+                        "p": {
+                            "code": "<section>\n  <h2>Workshop questions</h2>\n  <details class=\"tl-fold\" open>\n    <summary>Who can attend?</summary>\n    <p>Anyone interested in web development is welcome. We start with the basics.</p>\n  </details>\n  <details class=\"tl-fold\">\n    <summary>What should I bring?</summary>\n    <p>Bring a laptop and a charger. We provide the project files.</p>\n  </details>\n  <details class=\"tl-fold\">\n    <summary>Can I work offline?</summary>\n    <p>Yes. Download the exercises before the session.</p>\n  </details>\n</section>",
+                            "css": ".tl-fold{margin:10px 0;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden}\n.tl-fold summary{cursor:pointer;font-weight:650;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;gap:12px}\n.tl-fold summary::-webkit-details-marker{display:none}\n.tl-fold summary:after{content:\"+\";color:var(--primary);font-size:1.4rem;line-height:1}\n.tl-fold[open] summary:after{content:\"−\"}\n.tl-fold[open]{border-color:var(--primary)}\n.tl-fold[open] summary{color:var(--primary);background:color-mix(in srgb,var(--primary) 6%,var(--surface))}\n.tl-fold p{margin:0;padding:18px 20px;line-height:1.65;overflow-wrap:anywhere}",
+                            "js": ""
+                        },
+                        "label": "Workshop FAQ"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "3hv42hjf8q",
+                        "b": "atyv68ej32",
+                        "port": "include:photo"
+                    },
+                    {
+                        "a": "qkm0hkwe67",
+                        "b": "opdwbbnvym",
+                        "port": "content"
+                    },
+                    {
+                        "a": "opdwbbnvym",
+                        "b": "fhyohljl3k",
+                        "port": "include:rows"
+                    },
+                    {
+                        "a": "atyv68ej32",
+                        "b": "xggzihnpfx",
+                        "port": "content"
+                    },
+                    {
+                        "a": "fhyohljl3k",
+                        "b": "xggzihnpfx",
+                        "port": "content"
+                    },
+                    {
+                        "a": "9zprwu87x7",
+                        "b": "xggzihnpfx",
+                        "port": "content"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "2wtgbw3y3c",
+            "t": "controller",
+            "x": 368,
+            "y": 432,
+            "p": {
+                "file": "team",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "t3f3aak6mt",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "x9am80qz7b",
+                        "t": "setExpression",
+                        "x": 192,
+                        "y": 240,
+                        "p": {
+                            "variable": "users",
+                            "expression": "[['name' => 'Tala Mwansa', 'initials' => 'TM', 'role' => 'Product designer', 'email' => 'tala@example.com', 'team' => 'Studio North', 'projects' => '24', 'followers' => '1,280', 'location' => 'Lusaka, Zambia', 'bio' => 'I build accessible digital products and mentor new designers.', 'department' => 'Product design', 'joined' => 'April 2024', 'phone' => '+260 000 000 000'], ['name' => 'Luka Banda', 'role' => 'Developer', 'email' => 'luka@example.com'], ['name' => 'Maya Phiri', 'role' => 'Illustrator', 'email' => 'maya@example.com']]"
+                        }
+                    },
+                    {
+                        "id": "22uc1w1938",
+                        "t": "value",
+                        "x": 192,
+                        "y": 456,
+                        "p": {
+                            "key": "users",
+                            "value": "Hello, Thunder!"
+                        }
+                    },
+                    {
+                        "id": "iuuoz5jjpn",
+                        "t": "property",
+                        "x": 528,
+                        "y": 456,
+                        "p": {
+                            "path": "0",
+                            "access": "array"
+                        }
+                    },
+                    {
+                        "id": "x790lyxta2",
+                        "t": "value",
+                        "x": 192,
+                        "y": 696,
+                        "p": {
+                            "key": "user",
+                            "value": "Hello, Thunder!"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "t3f3aak6mt",
+                        "b": "x9am80qz7b",
+                        "port": "in"
+                    },
+                    {
+                        "a": "x9am80qz7b",
+                        "b": "22uc1w1938",
+                        "port": "in"
+                    },
+                    {
+                        "a": "x9am80qz7b",
+                        "b": "22uc1w1938",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "22uc1w1938",
+                        "b": "x790lyxta2",
+                        "port": "in"
+                    },
+                    {
+                        "a": "x9am80qz7b",
+                        "b": "iuuoz5jjpn",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "iuuoz5jjpn",
+                        "b": "x790lyxta2",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "ms1zsm635x",
+            "t": "asset",
+            "x": 48,
+            "y": 432,
+            "p": {
+                "filename": "tala.svg"
+            },
+            "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iIzQ5MzQ4MyIvPjxjaXJjbGUgY3g9Ijk4IiBjeT0iMjAiIHI9IjU2IiBmaWxsPSIjNzc1NmNmIi8+PGNpcmNsZSBjeD0iNCIgY3k9IjExMCIgcj0iNDMiIGZpbGw9IiNkNjVhODQiLz48dGV4dCB4PSI2MCIgeT0iNzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjQyIiBmaWxsPSJ3aGl0ZSI+VE08L3RleHQ+PC9zdmc+"
+        }
+    ],
+    "edges": [
+        {
+            "a": "arhea6jgzs",
+            "b": "ms1zsm635x",
+            "port": "in"
+        },
+        {
+            "a": "0t9rldrhy2",
+            "b": "f4smyxi7cc",
+            "port": "in"
+        },
+        {
+            "a": "0t9rldrhy2",
+            "b": "2wtgbw3y3c",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

@@ -12,7 +12,7 @@ require_once __DIR__ . '/functions.php';
 
 set_value([
     'thunder_local_docs' => [
-        'route' => 'docs',
+        'route' => route_base(),
         'content_path' => __DIR__ . '/content',
         'index_path' => __DIR__ . '/storage/search-index.php',
     ],
@@ -29,7 +29,7 @@ set_value([
  * layout a second time.
  */
 add_action('controller', function ($data = []): void {
-    if (page() !== 'docs') {
+    if (page() !== route_base()) {
         return;
     }
 
@@ -37,7 +37,7 @@ add_action('controller', function ($data = []): void {
 }, 10);
 
 add_action('view', function ($data = []): void {
-    if (page() !== 'docs') {
+    if (page() !== route_base()) {
         return;
     }
 

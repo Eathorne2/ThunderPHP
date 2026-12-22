@@ -67,7 +67,7 @@ You can store thumbnails in a different folder instead of placing them next to t
 
 ```php
 $image = new \Core\Image();
-$image->set_thumbnail_dir(ROOTPATH . 'public/uploads/thumbs/');
+$image->set_thumbnail_dir('uploads/thumbs/');
 ```
 
 **Readable or Hashed Thumbnail Names**

@@ -17,9 +17,9 @@ keywords: ["plugin", "discovery", "compatibility", "helpers", "functions", "chec
 
 **`plugin_exists(string $plugin_id)`**
 
-Checks whether an active plugin exists by its plugin id.
+After discovery, checks whether a plugin is active, correctly configured, core-compatible, uniquely identified and has satisfied required dependencies. The provider does not have to match the current route.
 
-It returns either the plugin's `config.json` object or `false`.
+It returns the eligible plugin's configuration object (including discovered path metadata) or `false`. It does not execute the plugin or check a consumer's optional version requirement.
 
 ```php
 $plugin = plugin_exists('basic-admin');
@@ -33,13 +33,13 @@ This is useful when integrating with optional dependencies.
 
 **`missing_plugins()`**
 
-Returns an array describing plugins requested as dependencies but not currently available.
+Returns the required dependency problems blocking the current request, keyed by dependency ID. Each entry preserves the requester and required version and adds `reason`, `installed_version` and `requests` (all requesting plugins). Optional or unrelated problems do not appear here.
 
 ```php
 $missing = missing_plugins();
 ```
 
-This is useful for diagnostics, installer pages, or admin warnings.
+A blocked request stops before plugin entry files run, so normally a successful request sees an empty array. The built-in core diagnostic page handles required failures.
 
 **`outdated_plugins()`**
 
@@ -65,6 +65,8 @@ Because it prints directly, it is best used only during development.
 $plugin = plugin_exists('basic-admin');
 
 if(!$plugin) {
-    message('fail', 'Basic Admin plugin is required for this feature');
+    // Skip the optional admin integration.
+} else {
+    // Check the supported version and hook before using the integration.
 }
 ```

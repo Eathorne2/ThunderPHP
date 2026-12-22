@@ -1,0 +1,296 @@
+{
+    "nodes": [
+        {
+            "id": "90kb9chypa",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Breakpoint Lab",
+                "id": "breakpoint-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Pause at the branch and inspect the selected path.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "xbrygvegks",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "9uvab09m3k",
+            "t": "route",
+            "x": 312,
+            "y": 192,
+            "p": {
+                "path": "/breakpoint-lab",
+                "method": "GET",
+                "routeName": "breakpoint-lab.choose"
+            }
+        },
+        {
+            "id": "l78s3ojw64",
+            "t": "controller",
+            "x": 120,
+            "y": 384,
+            "p": {
+                "file": "choose-path",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "bt5hykj1ab",
+                        "t": "start",
+                        "x": 288,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "0sxj1mil53",
+                        "t": "urlValue",
+                        "x": 24,
+                        "y": 216,
+                        "p": {
+                            "origin": "GET",
+                            "key": "path"
+                        },
+                        "label": "Read path",
+                        "variables": {
+                            "result": "trailChoice"
+                        },
+                        "watch": "trailChoice"
+                    },
+                    {
+                        "id": "z1e1mdhk6n",
+                        "t": "string",
+                        "x": 576,
+                        "y": 216,
+                        "p": {
+                            "text": "river"
+                        }
+                    },
+                    {
+                        "id": "bq78oif88u",
+                        "t": "compare",
+                        "x": 288,
+                        "y": 360,
+                        "p": {
+                            "operator": "==="
+                        },
+                        "label": "Match river",
+                        "variables": {
+                            "result": "isRiver"
+                        },
+                        "watch": "trailChoice, isRiver"
+                    },
+                    {
+                        "id": "akd45yfd3t",
+                        "t": "ifElse",
+                        "x": 288,
+                        "y": 528,
+                        "p": {},
+                        "label": "Take the river route?",
+                        "breakpoint": true,
+                        "watch": "trailChoice, isRiver"
+                    },
+                    {
+                        "id": "u3zbnaxil7",
+                        "t": "value",
+                        "x": 48,
+                        "y": 696,
+                        "p": {
+                            "key": "trail",
+                            "value": "River"
+                        },
+                        "label": "Choose River"
+                    },
+                    {
+                        "id": "fknwxg791a",
+                        "t": "debugLog",
+                        "x": 48,
+                        "y": 1008,
+                        "p": {
+                            "message": "River branch taken"
+                        },
+                        "label": "Log River"
+                    },
+                    {
+                        "id": "h8czcm4v9l",
+                        "t": "pageGet",
+                        "x": 288,
+                        "y": 864,
+                        "p": {
+                            "key": "trail"
+                        },
+                        "label": "Read trail"
+                    },
+                    {
+                        "id": "t2bv0qbsdm",
+                        "t": "value",
+                        "x": 528,
+                        "y": 696,
+                        "p": {
+                            "key": "trail",
+                            "value": "Forest"
+                        },
+                        "label": "Choose Forest"
+                    },
+                    {
+                        "id": "eigwh1ixhx",
+                        "t": "debugLog",
+                        "x": 528,
+                        "y": 1008,
+                        "p": {
+                            "message": "Forest branch taken"
+                        },
+                        "label": "Log Forest"
+                    },
+                    {
+                        "id": "ydoe7zkjkp",
+                        "t": "pageGet",
+                        "x": 768,
+                        "y": 864,
+                        "p": {
+                            "key": "trail"
+                        },
+                        "label": "Read trail"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "0sxj1mil53",
+                        "b": "bq78oif88u",
+                        "port": "left",
+                        "out": "result"
+                    },
+                    {
+                        "a": "z1e1mdhk6n",
+                        "b": "bq78oif88u",
+                        "port": "right",
+                        "out": "result"
+                    },
+                    {
+                        "a": "bq78oif88u",
+                        "b": "akd45yfd3t",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "bt5hykj1ab",
+                        "b": "akd45yfd3t",
+                        "port": "in"
+                    },
+                    {
+                        "a": "akd45yfd3t",
+                        "b": "u3zbnaxil7",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "u3zbnaxil7",
+                        "b": "fknwxg791a",
+                        "port": "in"
+                    },
+                    {
+                        "a": "h8czcm4v9l",
+                        "b": "fknwxg791a",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "akd45yfd3t",
+                        "b": "t2bv0qbsdm",
+                        "port": "in",
+                        "out": "false"
+                    },
+                    {
+                        "a": "t2bv0qbsdm",
+                        "b": "eigwh1ixhx",
+                        "port": "in"
+                    },
+                    {
+                        "a": "ydoe7zkjkp",
+                        "b": "eigwh1ixhx",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "6vvp4jakvv",
+            "t": "view",
+            "x": 504,
+            "y": 384,
+            "p": {
+                "file": "result",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "y99ierpexb",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "Trace Lab"
+                        }
+                    },
+                    {
+                        "id": "x6m13bwu3y",
+                        "t": "html",
+                        "x": 192,
+                        "y": 120,
+                        "p": {
+                            "code": "<main class=\"trace-lab\">\n  <small>THUNDER &nbsp; / &nbsp; BREAKPOINT LAB</small>\n  <h1>@var:trail@ trail</h1>\n  <p>Pick a path, then switch to the IDE and open <strong>Debug</strong>. Inspect $trailChoice and $isRiver, then click Continue if paused.</p>\n  <nav aria-label=\"Choose a trail\">\n    <a href=\"?path=forest\">Forest <span>False</span></a>\n    <a href=\"?path=river\">River <span>True</span></a>\n  </nav>\n</main>",
+                            "css": ".trace-lab{padding:clamp(22px,6vw,54px);background:var(--surface);border:1px solid var(--border);border-radius:24px}\n.trace-lab small{letter-spacing:.15em;font-weight:bold;color:var(--primary)}\n.trace-lab h1{font-size:clamp(34px,7vw,60px);margin:.25em 0;letter-spacing:-.045em}\n.trace-lab nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:2rem}\n.trace-lab a{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;background:var(--success);color:white;border-radius:12px;text-decoration:none;font-weight:bold;padding:15px 20px}\n.trace-lab a:last-child{background:var(--primary)}\n.trace-lab a:hover{text-decoration:underline}\n.trace-lab span{font-size:.75em;padding:2px 8px;border:1px solid;border-radius:20px}",
+                            "js": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "x6m13bwu3y",
+                        "b": "y99ierpexb",
+                        "port": "content"
+                    }
+                ]
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "9uvab09m3k",
+            "b": "l78s3ojw64",
+            "port": "in"
+        },
+        {
+            "a": "9uvab09m3k",
+            "b": "6vvp4jakvv",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

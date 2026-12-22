@@ -21,13 +21,13 @@ use \Core\Image;
 
 $image = new Image();
 
-$image->set_thumbnail_dir(ROOTPATH . 'public/uploads/avatars/thumbs/')
+$image->set_thumbnail_dir('uploads/avatars/thumbs/')
       ->set_webp_quality(80)
       ->allow_upscale(false);
 
 $stored = $image->from_upload(
 	$_FILES['avatar'],
-	ROOTPATH . 'public/uploads/avatars/originals/user_45.jpg'
+	'uploads/avatars/originals/user_45.jpg'
 );
 
 if(!$stored['success'])

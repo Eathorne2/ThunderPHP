@@ -1,0 +1,363 @@
+{
+    "nodes": [
+        {
+            "id": "sfj5bjw2ug",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Custom Form Lab",
+                "id": "custom-form-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Edit a contact form shell and its fields without changing server validation. No data is stored.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "isvzbss28i",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "nejgcizwjl",
+            "t": "route",
+            "x": 48,
+            "y": 336,
+            "p": {
+                "path": "/custom-form-lab",
+                "method": "GET",
+                "routeName": "custom-form-lab.form"
+            }
+        },
+        {
+            "id": "3b0glshfv1",
+            "t": "route",
+            "x": 360,
+            "y": 336,
+            "p": {
+                "path": "/custom-form-lab",
+                "method": "POST",
+                "routeName": "custom-form-lab.check"
+            }
+        },
+        {
+            "id": "aq048adb17",
+            "t": "view",
+            "x": 48,
+            "y": 792,
+            "p": {
+                "file": "contact",
+                "look": "main",
+                "hook": "view",
+                "priority": "10",
+                "layout": "auto",
+                "sharedHook": "false",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "qdr8glpxbh",
+                        "t": "output",
+                        "x": 360,
+                        "y": 1008,
+                        "p": {
+                            "title": "Custom Form Lab"
+                        }
+                    },
+                    {
+                        "id": "ijol3avwh3",
+                        "t": "form",
+                        "x": 360,
+                        "y": 504,
+                        "p": {
+                            "action": "",
+                            "method": "POST",
+                            "class": "contact-panel",
+                            "enctype": "auto",
+                            "showButton": "true",
+                            "button": "Check details"
+                        },
+                        "formTemplate": "<form @form@ class=\"support\" id=\"contact\">\n  @csrf@\n  <header>\n    <span>CONTACT LAB</span>\n    <h1>How can we help?</h1>\n    <p>Try leaving a field empty to see the validation messages. This demo does not save submissions.</p>\n  </header>\n  <div class=\"details\">\n    @include:content@\n  </div>\n  <footer>\n    @submit@\n    @include:buttons@\n  </footer>\n</form>",
+                        "formCss": ".support {max-width:36rem; margin:3rem auto; padding:clamp(1rem,4vw,2.4rem); border-top:5px solid #18887c; background:var(--surface); box-shadow:0 15px 50px #132d4620}\n.support header span {color:#18887c; font-size:.76rem; font-weight:750; letter-spacing:.15em}\n.support h1 {font-size:1.8rem; line-height:1.15; margin:.5rem 0}\n.support header p {font-size:.95rem}\n.support footer {display:flex;flex-wrap:wrap;gap:.7rem}\n.support button {font:inherit;font-weight:600;cursor:pointer;padding:.65rem 1rem;background:#126e62;color:white;border:1px solid #126e62;border-radius:.4rem}\n.support .clear-fields {color:#126e62;background:transparent}"
+                    },
+                    {
+                        "id": "f162ybmzeu",
+                        "t": "input",
+                        "x": 48,
+                        "y": 48,
+                        "p": {
+                            "label": "Name",
+                            "name": "name",
+                            "class": "",
+                            "type": "text",
+                            "rows": "4",
+                            "defaultValue": "old.name",
+                            "errorKey": "errors.name",
+                            "width": "12",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "custom": "",
+                                    "message": "Please enter your name."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "n1qa3jk9p6",
+                        "t": "input",
+                        "x": 360,
+                        "y": 96,
+                        "p": {
+                            "label": "Email",
+                            "name": "email",
+                            "class": "contact-email",
+                            "type": "email",
+                            "rows": "4",
+                            "defaultValue": "old.email",
+                            "errorKey": "errors.email",
+                            "width": "12",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "custom": "",
+                                    "message": "Please enter your email."
+                                }
+                            ]
+                        },
+                        "inputTemplate": "<div class=\"contact-field\">\n  <label for=\"contact-@name@\">@label@</label>\n  <div class=\"mail-box\">\n    <span aria-hidden=\"true\">✉</span>\n    <input @field@ id=\"contact-@name@\" class=\"address\" autocomplete=\"email\" placeholder=\"you@example.com\" aria-describedby=\"email-error\">\n  </div>\n  <small id=\"email-error\" role=\"alert\">@error@</small>\n</div>",
+                        "inputCss": ".contact-field {margin:1.25rem 0}\n.contact-field label {display:block; font-weight:650; margin-bottom:.45rem}\n.contact-field small {color:var(--danger); display:block}\n.mail-box {display:flex; gap:.7rem; align-items:center; border-bottom:2px solid #18887c; padding:.6rem; color:#18887c}\n.mail-box:focus-within {outline:2px solid #18887c}\n.contact-email {flex:1; min-width:0; background:transparent; border:0; font:inherit; color:var(--text)}"
+                    },
+                    {
+                        "id": "qehfu8bdg4",
+                        "t": "input",
+                        "x": 672,
+                        "y": 144,
+                        "p": {
+                            "label": "Message",
+                            "name": "message",
+                            "class": "",
+                            "type": "textarea",
+                            "rows": "4",
+                            "defaultValue": "old.message",
+                            "errorKey": "errors.message",
+                            "width": "12",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "custom": "",
+                                    "message": "Please enter your message."
+                                }
+                            ]
+                        },
+                        "inputTemplate": "<section class=\"note-field\">\n  <label for=\"note\">@label@</label>\n  <textarea @field@ id=\"note\" placeholder=\"What can we help with?\"></textarea>\n  <small role=\"alert\">@error@</small>\n</section>",
+                        "inputCss": ".note-field {margin-bottom:1.4rem}\n.note-field textarea {display:block; box-sizing:border-box; width:100%; margin-top:.5rem; padding:1rem; border:1px solid #18887c; border-left:4px solid #18887c; font:inherit; background:transparent; color:inherit}\n.note-field small {color:var(--danger)}"
+                    },
+                    {
+                        "id": "aujvqx3eja",
+                        "t": "html",
+                        "x": 360,
+                        "y": 768,
+                        "p": {
+                            "code": "<main><p role=\"status\">{{ notice }}</p>@include:form@</main>",
+                            "css": "",
+                            "js": ""
+                        }
+                    },
+                    {
+                        "id": "7d1l4imaoe",
+                        "t": "html",
+                        "x": 1032,
+                        "y": 216,
+                        "p": {
+                            "code": "<button type=\"reset\" class=\"clear-fields\">Clear form</button>",
+                            "css": "",
+                            "js": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "f162ybmzeu",
+                        "b": "ijol3avwh3",
+                        "port": "content"
+                    },
+                    {
+                        "a": "n1qa3jk9p6",
+                        "b": "ijol3avwh3",
+                        "port": "content"
+                    },
+                    {
+                        "a": "qehfu8bdg4",
+                        "b": "ijol3avwh3",
+                        "port": "content"
+                    },
+                    {
+                        "a": "ijol3avwh3",
+                        "b": "aujvqx3eja",
+                        "port": "include:form"
+                    },
+                    {
+                        "a": "aujvqx3eja",
+                        "b": "qdr8glpxbh",
+                        "port": "content"
+                    },
+                    {
+                        "a": "7d1l4imaoe",
+                        "b": "ijol3avwh3",
+                        "port": "buttons"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "hqevp03wmw",
+            "t": "controller",
+            "x": 360,
+            "y": 552,
+            "p": {
+                "file": "contact",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "ekivu7h6zj",
+                        "t": "start",
+                        "x": 384,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "p4rzlbna0w",
+                        "t": "csrfVerify",
+                        "x": 384,
+                        "y": 240,
+                        "p": {
+                            "sessionKey": "csrf"
+                        }
+                    },
+                    {
+                        "id": "k8umgwihw5",
+                        "t": "value",
+                        "x": 672,
+                        "y": 480,
+                        "p": {
+                            "key": "notice",
+                            "value": "Refresh the form and try again."
+                        }
+                    },
+                    {
+                        "id": "cngpfypy59",
+                        "t": "requestInput",
+                        "x": 24,
+                        "y": 240,
+                        "p": {
+                            "source": "post",
+                            "key": "",
+                            "fallback": "null"
+                        }
+                    },
+                    {
+                        "id": "0341x0y2p2",
+                        "t": "validateForm",
+                        "x": 336,
+                        "y": 480,
+                        "p": {
+                            "formId": "aq048adb17:ijol3avwh3",
+                            "errorsKey": "errors",
+                            "valuesKey": "old"
+                        }
+                    },
+                    {
+                        "id": "kugk4nadlp",
+                        "t": "value",
+                        "x": 336,
+                        "y": 792,
+                        "p": {
+                            "key": "notice",
+                            "value": "Your details passed validation."
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "ekivu7h6zj",
+                        "b": "p4rzlbna0w",
+                        "port": "in"
+                    },
+                    {
+                        "a": "p4rzlbna0w",
+                        "b": "k8umgwihw5",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "p4rzlbna0w",
+                        "b": "0341x0y2p2",
+                        "port": "in",
+                        "out": "pass"
+                    },
+                    {
+                        "a": "cngpfypy59",
+                        "b": "0341x0y2p2",
+                        "port": "data",
+                        "out": "result"
+                    },
+                    {
+                        "a": "0341x0y2p2",
+                        "b": "kugk4nadlp",
+                        "port": "in",
+                        "out": "pass"
+                    }
+                ]
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "nejgcizwjl",
+            "b": "aq048adb17",
+            "port": "in"
+        },
+        {
+            "a": "3b0glshfv1",
+            "b": "aq048adb17",
+            "port": "in"
+        },
+        {
+            "a": "3b0glshfv1",
+            "b": "hqevp03wmw",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

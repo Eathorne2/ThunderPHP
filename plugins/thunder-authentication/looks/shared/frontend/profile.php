@@ -20,12 +20,12 @@ do_action('auth_before_profile', ['user' => $user]);
             <?php if (auth_session()->is_logged_in()): ?>
                 <div class="th-auth-profile-actions">
                     <?php if ((int)$user->id === auth_current_user_id()): ?>
-                        <a class="th-auth-button th-auth-button--secondary" href="<?=esc(ROOT . '/account')?>"><i class="fa-solid fa-user-pen"></i> My account</a>
+                        <a class="th-auth-button th-auth-button--secondary" href="<?=esc(route_url('auth.account'))?>"><i class="fa-solid fa-user-pen"></i> My account</a>
                     <?php endif; ?>
                     <?php if (auth_can_access_admin()): ?>
-                        <a class="th-auth-button th-auth-button--secondary" href="<?=esc(ROOT . '/admin')?>"><i class="fa-solid fa-gauge-high"></i> Admin</a>
+                        <a class="th-auth-button th-auth-button--secondary" href="<?=esc(route_url('admin.dashboard'))?>"><i class="fa-solid fa-gauge-high"></i> Admin</a>
                     <?php endif; ?>
-                    <a class="th-auth-button th-auth-button--secondary" href="<?=esc(ROOT . '/logout')?>"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                    <a class="th-auth-button th-auth-button--secondary" href="<?=esc(route_url('auth.logout'))?>"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
                 </div>
             <?php endif; ?>
         </div>

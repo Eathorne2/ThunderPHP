@@ -8,85 +8,48 @@ source_id: 133
 keywords: ["make", "plugin", "generate", "new", "skeleton", "thunder", "including", "folder", "structure", "stubs", "force", "overwrite", "option", "command", "line", "tool", "cli", "usage", "commands", "purpose", "gets", "created", "starter", "files"]
 ---
 
-**Purpose**
+## Create a plugin
 
-The `make:plugin` command creates a new plugin folder with the standard ThunderPHP structure and starter files.
-
-**Usage**
-
-```php
+```sh
 php thunder make:plugin blog
 ```
 
-To overwrite an existing plugin folder:
+This creates a working route-scoped starter page at `/blog`. The manifest includes a named GET route `blog.index`, an example permission, the active `main` look, and empty lazy callback declarations.
 
-```php
+```text
+plugins/blog/
+  config.json
+  plugin.php
+  functions.php
+  controllers/frontend/index.php
+  controllers/admin/
+  models/
+  migrations/
+  looks/main/
+    look.json
+    frontend/home.php
+    admin/
+    assets/css/style.css
+    assets/js/plugin.js
+    assets/fonts/
+    assets/images/
+```
+
+The entry file registers the controller and view with the named route, and the files share the `Blog` namespace. The view uses `get_val()`, `esc()`, and `current_look_http()`. The example permission is not enforced automatically: add authorization checks to protected handlers. The starter page is public.
+
+Model and migration files can be generated separately:
+
+```sh
+php thunder make:model blog Post --table=posts
+php thunder make:migration blog create-posts-table
+```
+
+No database operations are run by the generators. A plugin named `home` uses the root route because of Thunder's special home handling. Other generated plugins use `/@base` with `routes.base.default` set to the plugin ID. Change the default to rename the page. The starter heading links to the named route using `route_url()`.
+
+## Force mode
+
+```sh
 php thunder make:plugin blog --force
 ```
 
-**What gets created**
-
-The command creates the plugin base directory and common subfolders, including:
-
-```php
-plugins/blog/
-plugins/blog/controllers/
-plugins/blog/models/
-plugins/blog/migrations/
-plugins/blog/looks/
-plugins/blog/looks/main/
-plugins/blog/looks/main/assets/css/
-plugins/blog/looks/main/assets/js/
-plugins/blog/looks/main/assets/fonts/
-plugins/blog/looks/main/assets/images/
-```
-
-**Starter files**
-
-The command also attempts to copy sample stub files into the plugin. These include starter files for things like:
-
-- `plugin.php`
-- `config.json`
-- `look.json`
-- starter CSS
-- starter JavaScript
-- starter home view
-- starter controller
-
-**Placeholder replacement**
-
-When stub files are copied, the CLI replaces placeholders such as:
-
-- `{NAMESPACE}`
-
-This allows generated code to match the plugin's namespace automatically.
-
-For example, a plugin id like `basic-user` becomes a namespace like:
-
-```php
-BasicUser
-```
-
-**Force mode**
-
-If the target plugin already exists:
-
-- without `--force`, the CLI stops and warns you
-- with `--force`, it continues and overwrites scaffold files
-
-**Practical recipe**
-
-```php
-// Create a new plugin called school-fees
-php thunder make:plugin school-fees
-
-// Then add a model
-php thunder make:model school-fees invoice
-
-// Then add a migration
-php thunder make:migration school-fees create-invoices-table
-```
-
-**Important note**
-
-`make:plugin` creates the folder structure and starter files, but it does not register routes, run migrations, or seed data automatically. Those steps still depend on your plugin code and migration execution.
+This explicitly overwrites the known scaffold files, preserving other files. It refuses plugins with existing lazy callbacks. Back up your plugin before using force. Without force, an existing plugin is never overwritten.

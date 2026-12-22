@@ -67,3 +67,7 @@ If a route contains placeholders such as `{slug}` or `{id}`, their values can be
 ```php
 $slug = get_param('slug');
 ```
+
+## Configurable paths
+
+Use `routes.base` for reusable segments. A pattern like `/@basic-admin.admin/@base.settings/` combines another plugin's admin segment with the current plugin's settings segment. See **Route Aliases and URL Generation** in Plugin Reference for complete examples.

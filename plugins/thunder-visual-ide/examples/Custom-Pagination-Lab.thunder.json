@@ -1,0 +1,247 @@
+{
+    "nodes": [
+        {
+            "id": "ooxwcy2365",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Custom Pagination Lab",
+                "id": "custom-pagination-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Compare two editable HTML pagers using one Pager and no database.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "dwsjt37hqi",
+            "t": "look",
+            "x": 24,
+            "y": 48,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#4550ba",
+                    "background": "#f1f4fc",
+                    "surface": "#ffffff",
+                    "text": "#1a2844",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "jb11zwl6gt",
+            "t": "route",
+            "x": 480,
+            "y": 288,
+            "p": {
+                "path": "/pagination-lab",
+                "method": "GET",
+                "routeName": "custom-pagination-lab.list"
+            }
+        },
+        {
+            "id": "nmkkr9ogjs",
+            "t": "view",
+            "x": 744,
+            "y": 576,
+            "p": {
+                "file": "demo",
+                "look": "main",
+                "hook": "view",
+                "priority": "10",
+                "layout": "auto",
+                "sharedHook": "false",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "j8llq4gx4m",
+                        "t": "output",
+                        "x": 336,
+                        "y": 744,
+                        "p": {
+                            "title": "Custom Pagination Lab"
+                        }
+                    },
+                    {
+                        "id": "elamideafj",
+                        "t": "html",
+                        "x": 336,
+                        "y": 408,
+                        "p": {
+                            "code": "<main>\n  <small>THUNDER VISUAL IDE &nbsp; / &nbsp; PAGINATION</small>\n  <h1>One list, two pagers</h1>\n  <p>Page <strong>{{ currentPage }}</strong> of 12 · Choose a page to update both examples.</p>\n  <section><h2>01 &nbsp; Outline</h2>@include:one@</section>\n  <section><h2>02 &nbsp; Ink</h2>@include:two@</section>\n</main>",
+                            "css": "main{max-width:760px;margin:auto}main small{color:var(--primary);font-weight:bold;letter-spacing:.1em}section{padding:1.2rem;background:var(--surface);border-radius:1rem;margin-top:1.3rem}h2{font-size:1rem;margin:0}h1{margin:.6rem 0}",
+                            "js": ""
+                        }
+                    },
+                    {
+                        "id": "0gza43c9yp",
+                        "t": "viewPager",
+                        "x": 48,
+                        "y": 96,
+                        "p": {
+                            "key": "pager",
+                            "template": "inherit"
+                        }
+                    },
+                    {
+                        "id": "eoa3t9ioly",
+                        "t": "viewPager",
+                        "x": 456,
+                        "y": 96,
+                        "p": {
+                            "key": "pager",
+                            "template": "2p9k93w8z9"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "0gza43c9yp",
+                        "b": "elamideafj",
+                        "port": "include:one"
+                    },
+                    {
+                        "a": "eoa3t9ioly",
+                        "b": "elamideafj",
+                        "port": "include:two"
+                    },
+                    {
+                        "a": "elamideafj",
+                        "b": "j8llq4gx4m",
+                        "port": "content"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "9oviu882yy",
+            "t": "controller",
+            "x": 432,
+            "y": 576,
+            "p": {
+                "file": "demo",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "x46zw81dkf",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "w3kqzxhhpl",
+                        "t": "pager",
+                        "x": 192,
+                        "y": 264,
+                        "p": {
+                            "limit": "10",
+                            "extras": "2",
+                            "total": "120",
+                            "pageKey": "pager"
+                        }
+                    },
+                    {
+                        "id": "dcknj5of7c",
+                        "t": "value",
+                        "x": 192,
+                        "y": 648,
+                        "p": {
+                            "key": "currentPage",
+                            "value": "Hello, Thunder!"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "x46zw81dkf",
+                        "b": "w3kqzxhhpl",
+                        "port": "in"
+                    },
+                    {
+                        "a": "w3kqzxhhpl",
+                        "b": "dcknj5of7c",
+                        "port": "in"
+                    },
+                    {
+                        "a": "w3kqzxhhpl",
+                        "b": "dcknj5of7c",
+                        "port": "value",
+                        "out": "page"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "6o7v91rwsw",
+            "t": "pagination",
+            "x": 24,
+            "y": 288,
+            "p": {
+                "file": "outline",
+                "design": "Pills"
+            },
+            "pagerParts": {
+                "layout": "<nav class=\"@scope@\" aria-label=\"Pagination\">\n  <span class=\"summary\">@summary@</span>\n  <div class=\"pages\">@items@</div>\n</nav>",
+                "link": "<a class=\"page @type@\" href=\"@url@\">@label@</a>",
+                "current": "<span class=\"page current\" aria-current=\"page\">@label@</span>",
+                "disabled": "<span class=\"page muted @type@\" aria-disabled=\"true\">@label@</span>",
+                "gap": "<span class=\"gap\">@label@</span>",
+                "css": ".@scope@ {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin:1.2rem 0; color:var(--text)}\n.@scope@ .summary {font-size:.85em}\n.@scope@ .summary:empty {display:none}\n.@scope@ .pages {display:flex; align-items:center; flex-wrap:wrap; gap:.3rem}\n.@scope@ .page {padding:.45em .8em; border-radius:.5em; background:var(--surface); border:1px solid var(--border); color:var(--text); text-decoration:none}\n.@scope@ a:hover, .@scope@ .current {background:var(--primary); color:var(--surface); border-color:var(--primary)}\n.@scope@ .muted {opacity:.48}\n.@scope@ .gap {padding:.3em}"
+            }
+        },
+        {
+            "id": "2p9k93w8z9",
+            "t": "pagination",
+            "x": 24,
+            "y": 576,
+            "p": {
+                "file": "ink",
+                "design": "Pills"
+            },
+            "pagerParts": {
+                "layout": "<nav class=\"@scope@\" aria-label=\"Pagination\"><div class=\"pages\">@items@</div></nav>",
+                "link": "<a href=\"@url@\" class=\"@type@\"><b>@label@</b></a>",
+                "current": "<strong aria-current=\"page\">@label@</strong>",
+                "disabled": "<span class=\"page muted @type@\" aria-disabled=\"true\">@label@</span>",
+                "gap": "<span class=\"gap\">@label@</span>",
+                "css": ".@scope@ .pages {display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:1rem; background:var(--text); color:var(--surface); border-radius:.7rem; padding:.85rem}\n.@scope@ a,.@scope@ span,.@scope@ strong {padding:.35rem .65rem; text-decoration:none; color:inherit; border-radius:5px}\n.@scope@ .muted {opacity:.48}\n.@scope@ strong,.@scope@ a:hover {background:var(--surface); color:var(--primary)}"
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "jb11zwl6gt",
+            "b": "9oviu882yy",
+            "port": "in"
+        },
+        {
+            "a": "jb11zwl6gt",
+            "b": "nmkkr9ogjs",
+            "port": "in"
+        },
+        {
+            "a": "dwsjt37hqi",
+            "b": "6o7v91rwsw",
+            "port": "in"
+        },
+        {
+            "a": "dwsjt37hqi",
+            "b": "2p9k93w8z9",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

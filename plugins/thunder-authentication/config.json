@@ -1,7 +1,7 @@
 {
     "name": "Thunder Authentication",
     "type": "Companion",
-    "version": "1.1.0",
+    "version": "1.1.2",
     "core_requires": "^1.0.0",
     "id": "thunder-authentication",
     "description": "Authentication, registration, profiles, users, roles, permissions and custom user fields for ThunderPHP.",
@@ -10,7 +10,7 @@
     "thumbnail": "thumbnail.jpg",
     "active": true,
     "look": "clean-card",
-    "index": 2,
+    "index": 1,
     "permissions": [
         {
             "name": "View Users",
@@ -165,176 +165,199 @@
         "routes": [
             {
                 "method": "GET",
-                "pattern": "/login",
+                "pattern": "/@base.login",
                 "name": "auth.login"
             },
             {
                 "method": "POST",
-                "pattern": "/login",
+                "pattern": "/@base.login",
                 "name": "auth.login.submit"
             },
             {
                 "method": "GET",
-                "pattern": "/logout",
+                "pattern": "/@base.logout",
                 "name": "auth.logout"
             },
             {
                 "method": "GET",
-                "pattern": "/signup",
+                "pattern": "/@base.signup",
                 "name": "auth.signup"
             },
             {
                 "method": "POST",
-                "pattern": "/signup",
+                "pattern": "/@base.signup",
                 "name": "auth.signup.submit"
             },
             {
                 "method": "GET",
-                "pattern": "/account",
+                "pattern": "/@base.account",
                 "name": "auth.account"
             },
             {
                 "method": "POST",
-                "pattern": "/account/profile",
+                "pattern": "/@base.account/@base.profile",
                 "name": "auth.account.profile"
             },
             {
                 "method": "POST",
-                "pattern": "/account/password",
+                "pattern": "/@base.account/password",
                 "name": "auth.account.password"
             },
             {
                 "method": "GET",
-                "pattern": "/profile/{username}",
+                "pattern": "/@base.profile/{username}",
                 "name": "auth.profile"
             },
             {
                 "method": "GET",
-                "pattern": "/admin/auth/users",
+                "pattern": "/@thunder-admin.admin/@base/@base.users",
                 "name": "auth.admin.users"
             },
             {
                 "method": "GET",
-                "pattern": "/admin/auth/users/export",
+                "pattern": "/@thunder-admin.admin/@base/@base.users/export",
                 "name": "auth.admin.users.export"
             },
             {
                 "method": "GET",
-                "pattern": "/admin/auth/users/create",
+                "pattern": "/@thunder-admin.admin/@base/@base.users/create",
                 "name": "auth.admin.users.create"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/users/create",
+                "pattern": "/@thunder-admin.admin/@base/@base.users/create",
                 "name": "auth.admin.users.store"
             },
             {
                 "method": "GET",
-                "pattern": "/admin/auth/users/{id}",
+                "pattern": "/@thunder-admin.admin/@base/@base.users/{id}",
                 "name": "auth.admin.users.edit"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/users/{id}",
+                "pattern": "/@thunder-admin.admin/@base/@base.users/{id}",
                 "name": "auth.admin.users.update"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/users/{id}/toggle",
+                "pattern": "/@thunder-admin.admin/@base/@base.users/{id}/toggle",
                 "name": "auth.admin.users.toggle"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/users/{id}/delete",
+                "pattern": "/@thunder-admin.admin/@base/@base.users/{id}/delete",
                 "name": "auth.admin.users.delete"
             },
             {
                 "method": "GET",
-                "pattern": "/admin/auth/roles",
+                "pattern": "/@thunder-admin.admin/@base/@base.roles",
                 "name": "auth.admin.roles"
             },
             {
                 "method": "GET",
-                "pattern": "/admin/auth/roles/create",
+                "pattern": "/@thunder-admin.admin/@base/@base.roles/create",
                 "name": "auth.admin.roles.create"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/roles/create",
+                "pattern": "/@thunder-admin.admin/@base/@base.roles/create",
                 "name": "auth.admin.roles.store"
             },
             {
                 "method": "GET",
-                "pattern": "/admin/auth/roles/{id}",
+                "pattern": "/@thunder-admin.admin/@base/@base.roles/{id}",
                 "name": "auth.admin.roles.edit"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/roles/{id}",
+                "pattern": "/@thunder-admin.admin/@base/@base.roles/{id}",
                 "name": "auth.admin.roles.update"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/roles/{id}/duplicate",
+                "pattern": "/@thunder-admin.admin/@base/@base.roles/{id}/duplicate",
                 "name": "auth.admin.roles.duplicate"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/roles/{id}/delete",
+                "pattern": "/@thunder-admin.admin/@base/@base.roles/{id}/delete",
                 "name": "auth.admin.roles.delete"
             },
             {
                 "method": "GET",
-                "pattern": "/admin/auth/fields",
+                "pattern": "/@thunder-admin.admin/@base/@base.fields",
                 "name": "auth.admin.fields"
             },
             {
                 "method": "GET",
-                "pattern": "/admin/auth/fields/create",
+                "pattern": "/@thunder-admin.admin/@base/@base.fields/create",
                 "name": "auth.admin.fields.create"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/fields/create",
+                "pattern": "/@thunder-admin.admin/@base/@base.fields/create",
                 "name": "auth.admin.fields.store"
             },
             {
                 "method": "GET",
-                "pattern": "/admin/auth/fields/{id}",
+                "pattern": "/@thunder-admin.admin/@base/@base.fields/{id}",
                 "name": "auth.admin.fields.edit"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/fields/{id}",
+                "pattern": "/@thunder-admin.admin/@base/@base.fields/{id}",
                 "name": "auth.admin.fields.update"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/fields/{id}/move",
+                "pattern": "/@thunder-admin.admin/@base/@base.fields/{id}/move",
                 "name": "auth.admin.fields.move"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/fields/{id}/delete",
+                "pattern": "/@thunder-admin.admin/@base/@base.fields/{id}/delete",
                 "name": "auth.admin.fields.delete"
             },
             {
                 "method": "GET",
-                "pattern": "/admin/auth/settings",
+                "pattern": "/@thunder-admin.admin/@base/@base.settings",
                 "name": "auth.admin.settings"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/auth/settings",
+                "pattern": "/@thunder-admin.admin/@base/@base.settings",
                 "name": "auth.admin.settings.update"
             }
-        ]
+        ],
+        "base": {
+            "default": "auth",
+            "login": "login",
+            "signup": "signup",
+            "logout": "logout",
+            "account": "account",
+            "profile": "profile",
+            "users": "users",
+            "fields": "fields",
+            "roles": "roles",
+            "settings": "settings"
+        }
     },
     "dependencies": {
         "thunder-admin": {
             "name": "Thunder Admin",
-            "version": "1.5.0",
-            "required": false
+            "version": "1.5.1",
+            "required": true
         }
+    },
+    "callbacks": {
+        "actions": [
+            "admin_dashboard_widgets"
+        ],
+        "filters": [
+            "admin_before_links",
+            "admin_user_info",
+            "admin_notifications",
+            "admin_page_title"
+        ]
     }
 }

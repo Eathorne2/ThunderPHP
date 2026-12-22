@@ -28,10 +28,10 @@ The `fit_contain()` method resizes an image so that the whole image fits inside 
 $image = new \Core\Image();
 
 $image->fit_contain(
-	ROOTPATH . 'public/uploads/logo.png',
+	'uploads/logo.png',
 	400,
 	300,
-	ROOTPATH . 'public/uploads/logo_preview.png'
+	'uploads/logo_preview.png'
 );
 ```
 
@@ -43,10 +43,10 @@ For JPEG output, a white background is common.
 $image = new \Core\Image();
 
 $image->fit_contain(
-	ROOTPATH . 'public/uploads/product.png',
+	'uploads/product.png',
 	500,
 	500,
-	ROOTPATH . 'public/uploads/product_box.jpg',
+	'uploads/product_box.jpg',
 	[255,255,255]
 );
 ```
@@ -57,10 +57,10 @@ For transparent-capable output like `png` or `webp`, you can provide alpha value
 $image = new \Core\Image();
 
 $image->fit_contain(
-	ROOTPATH . 'public/uploads/logo.png',
+	'uploads/logo.png',
 	400,
 	300,
-	ROOTPATH . 'public/uploads/logo_box.webp',
+	'uploads/logo_box.webp',
 	[0,0,0,127]
 );
 ```

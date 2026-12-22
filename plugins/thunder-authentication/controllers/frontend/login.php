@@ -8,7 +8,7 @@ $session = auth_session();
 
 if (is_route('auth.login')) {
     if ($session->is_logged_in()) {
-        redirect(auth_safe_redirect((string)auth_setting('login_redirect', 'account'), 'account'));
+        redirect(auth_safe_redirect((string)auth_setting('login_redirect', route_path('auth.account')), route_path('auth.account')));
         exit;
     }
     set_value([
@@ -28,7 +28,7 @@ $request = auth_request();
 $post = $request->post();
 if (!is_array($post) || !csrf_verify($post)) {
     auth_flash('fail', 'Your session expired. Please try again.');
-    redirect('login');
+    redirect(route_path('auth.login'));
     exit;
 }
 
@@ -53,14 +53,14 @@ if ($identifier === '' || $password === '') {
     auth_record_login_attempt($identifier, false, 'missing_credentials');
     do_action('auth_login_failed', ['identifier' => $identifier, 'reason' => 'missing_credentials']);
     auth_flash('fail', 'Enter your login details.');
-    redirect('login');
+    redirect(route_path('auth.login'));
     exit;
 }
 
 if (auth_login_is_locked($identifier)) {
     do_action('auth_login_failed', ['identifier' => $identifier, 'reason' => 'throttled']);
     auth_flash('fail', 'Too many failed attempts. Please try again later.');
-    redirect('login');
+    redirect(route_path('auth.login'));
     exit;
 }
 
@@ -71,7 +71,7 @@ if (!$valid) {
     do_action('auth_login_failed', ['identifier' => $identifier, 'reason' => 'invalid_credentials']);
     $payload = do_filter('auth_login_error', ['message' => 'The username, email, or password is incorrect.', 'reason' => 'invalid_credentials']);
     auth_flash('fail', (string)($payload['message'] ?? 'The username, email, or password is incorrect.'));
-    redirect('login');
+    redirect(route_path('auth.login'));
     exit;
 }
 
@@ -82,7 +82,7 @@ if ((string)$user->status !== 'active') {
         ? 'Your account is waiting for administrator approval.'
         : 'This account is not currently active.';
     auth_flash('fail', $message);
-    redirect('login');
+    redirect(route_path('auth.login'));
     exit;
 }
 
@@ -91,7 +91,7 @@ if (is_array($canLogin) && empty($canLogin['allowed'])) {
     auth_record_login_attempt($identifier, false, 'blocked_by_plugin');
     do_action('auth_login_failed', ['identifier' => $identifier, 'reason' => 'blocked_by_plugin']);
     auth_flash('fail', (string)($canLogin['message'] ?? 'Login is not available for this account.'));
-    redirect('login');
+    redirect(route_path('auth.login'));
     exit;
 }
 
@@ -113,8 +113,9 @@ auth_audit('auth.login', 'User logged in.', (int)$user->id);
 do_action('auth_login_success', ['user' => auth_get_user_by_id((int)$user->id), 'remembered' => $remember]);
 
 $redirectPayload = do_filter('auth_login_redirect', [
-    'url' => auth_safe_redirect((string)($post['return_to'] ?? auth_setting('login_redirect', 'account')), 'account'),
+    'url' => (string)auth_safe_redirect(!empty($post['return_to']) ? $post['return_to'] : auth_setting('login_redirect', route_path('auth.account')), route_path('auth.account')),
     'user' => $user
 ]);
-redirect(auth_safe_redirect((string)($redirectPayload['url'] ?? 'account'), 'account'));
+ 
+redirect(auth_safe_redirect((string)($redirectPayload['url'] ?? route_path('auth.account')), route_path('auth.account')));
 exit;

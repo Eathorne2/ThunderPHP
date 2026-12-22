@@ -41,6 +41,9 @@ class Thunder
         echo $this->color(" make:migration <plugin> <name>       ", "32") . ":Create a migration file in plugin\n";
         echo $this->color(" make:pager <plugin> <name>           ", "32") . ":Create a pagination file in plugin\n";
         echo $this->color(" make:view <plugin> <name>            ", "32") . ":Create a view file in plugin\n";
+        echo $this->color(" make:validator <plugin> <name>       ", "32") . ":Create a custom validator\n";
+        echo $this->color(" make:hook <plugin> <action|filter> <hook>", "32") . ":Register a hook or lazy callback\n";
+        echo $this->color(" make:hook --help                     ", "32") . ":Show hook, route and attachment options\n";
         echo $this->color(" help                                 ", "32") . ":Show this help message\n";
         echo "----------------------------------\n";
 
@@ -71,187 +74,13 @@ class Thunder
 
     public function make(array $args)
     {
-        $action = $args[1] ?? '';
-        $param1 = $args[2] ?? '';
-        $param2 = $args[3] ?? '';
-        $force  = in_array('--force', $args);
-
-        if (!$action) {
-            return $this->help();
+        require_once __DIR__ . '/Scaffolder.php';
+        try {
+            (new Scaffolder())->run($args);
+        } catch (\Throwable $error) {
+            echo $this->color('Generator error: ' . $error->getMessage(), '31') . "\n";
+            if (PHP_SAPI === 'cli') exit(1);
         }
-
-        switch ($action) {
-            case 'make:plugin':
-                $this->makePlugin($param1, $force);
-                break;
-            case 'make:controller':
-                $this->makeFile($param1, 'controllers', $param2, 'controller-sample.php');
-                break;
-            case 'make:model':
-                $this->makeFile($param1, 'models', $param2, 'model-sample.php');
-                break;
-            case 'make:pager':
-                $this->makeFile($param1, 'models', $param2, 'pager-sample.php');
-                break;
-            case 'make:migration':
-                $this->makeFile($param1, 'migrations', $param2, 'migration-sample.php');
-                break;
-            case 'make:validator':
-                $this->makeFile($param1, 'models', $param2, 'validator-sample.php');
-                break;
-            case 'make:view':
-                $this->makeFile($param1, 'looks', $param2, 'view-sample.php');
-                break;
-            default:
-                echo "\n";
-                echo $this->bgcolor(" UNKNOWN COMMAND: $action ", "41")."\n";
-                $this->help();
-                break;
-        }
-    }
-
-    private function makePlugin(string $name, bool $force = false)
-    {
-        echo "\n";
-        if (!$name) {
-            echo $this->color("\nPlease provide a plugin name.", "33")."\n";
-            return;
-        }
-
-        $base = "plugins/$name";
-
-        if (file_exists($base)) {
-            if ($force) {
-                echo $this->color("Overwriting existing plugin: $name", "33")."\n";
-            } else {
-                echo $this->color("That plugin already exists. Use --force to overwrite.", "33")."\n";
-                return;
-            }
-        }
-
-        @mkdir($base, 0777, true);
-        foreach (['looks/main/assets/css', 'looks/main/assets/js', 'looks/main/assets/fonts', 'looks/main/assets/images', 'controllers', 'looks', 'migrations', 'models'] as $sub) {
-            @mkdir("$base/$sub", 0777, true);
-        }
-
-        $notFound = [];
-        $sampleFiles = [
-            'php'=>[
-                'plugin'=>'',
-                'controller'=>'controllers',
-                'home'=>'looks/main',
-            ],
-            'json'=>[
-                'config'=>'',
-                'look'=>'looks/main',
-            ],
-            'js'=>[
-                'plugin'=>'looks/main/assets/js',
-            ],
-            'png'=>[
-                'thumbnail'=>'',
-            ],
-            'css'=>[
-                'style'=>'looks/main/assets/css',
-            ],
-
-        ];
-
-        foreach ($sampleFiles as $type => $filesArr) {
-            
-            foreach ($filesArr as $myFile => $myFolder) {
-                
-                $sample = FCPATH . "app/thunder/samples/$myFile-sample.".$type;
-                $target = "$base/".$myFolder."/$myFile.$type";
-                if (file_exists($sample)) {
-                    copy($sample, $target);
-
-                    //replace placeholders if any
-                    $conte = file_get_contents($target);
-                    $namespace = str_replace("-", " ", $name);
-                    $namespace = ucwords($namespace);
-                    $namespace = str_replace(" ", "", $namespace);
-                    $conte = str_replace("{NAMESPACE}", $namespace, $conte);
-                    file_put_contents($target, $conte);
-
-                }else{
-                    $notFound[] = $sample;
-                }
-            }
-        }
-
-
-        echo "\n";
-        if(!empty($notFound))
-        {
-            echo $this->bgcolor(" MISSING FILES: ", "41")."\n";
-            foreach ($notFound as $file) {
-                
-                echo $this->color(" $file ", "33")."\n";
-            }
-            echo "\n";
-        }
-
-        echo $this->bgcolor(" PLUGIN CREATED: $name ", "42")."\n";
-    }
-
-    private function makeFile(string $plugin, string $folder, string $name, string $sampleFile)
-    {
-        if (!$plugin || !$name) {
-            echo "\n" . $this->color("Usage: make:$folder <plugin> <name>", "33")."\n";
-            return;
-        }
-
-        $base = "plugins/$plugin/$folder/";
-        if(!file_exists($base))
-            @mkdir($base, 0777, true);
-
-        $subfolder = dirname($name);
-        if($subfolder != '.')
-        {
-            $base .= $subfolder . '/'; 
-            if(!file_exists($base))
-                @mkdir($base, 0777, true);
-
-            $name = basename($name);
-        }
-
-        $filename = $base.$name.".php";
-        if($folder == 'models')
-            $filename = $base.ucfirst($name).".php";
-
-        if($folder == 'migrations')
-            $filename = $base . date("Y-m-d_His_") . $name . '.php';
-
-        if (file_exists($filename)) {
-            echo $this->color("File already exists: $filename", "33")."\n";
-            return;
-        }
-
-        $stub = "<?php\n\n// $folder: $name\n\n";
-        $sampleFile = __DIR__."/samples/".$sampleFile;
-
-        if(file_exists($sampleFile))
-        {
-            $stub = file_get_contents($sampleFile);
-           
-            $class_name = preg_replace("/[^a-zA-Z_\-]/", "", $name);
-            $class_name = str_replace("-", "_", $class_name);
-            $class_name = ucfirst($class_name);
-
-            $table_name = strtolower($class_name);
-            $stub = str_replace("{TABLE_NAME}", $table_name, $stub);
-            $stub = str_replace("{CLASS_NAME}", $class_name, $stub);
-
-            $namespace = str_replace("-", " ", $plugin);
-            $namespace = ucwords($namespace);
-            $namespace = str_replace(" ", "", $namespace);
-            $stub = str_replace("{NAMESPACE}", $namespace, $stub);
-
-        }
-
-        file_put_contents($filename, $stub);
-        echo "\n".$this->bgcolor(strtoupper($folder) . " CREATED: $filename", "42")."\n";
     }
 
     public function list(array $args = [])
@@ -468,6 +297,22 @@ class Thunder
                 echo $this->color("❌ $name — missing fields: " . implode(', ', $missing), "31")."\n";
                 $invalid++;
                 continue;
+            }
+
+            $manifest = json_decode($json);
+            $callbackErrors = array_merge(\Core\validate_plugin_routes($manifest), \Core\LazyCallbacks::validate($manifest));
+            $callbacks = $meta['callbacks'] ?? [];
+            if (is_array($callbacks) && (!empty($callbacks['actions']) || !empty($callbacks['filters']))
+                && !is_file($dir . '/callbacks.php')) {
+                $callbackErrors[] = 'Declared hooks require callbacks.php';
+            }
+            if ($callbackErrors) {
+                echo $this->color("❌ $name — " . implode('; ', $callbackErrors), "31")."\n";
+                $invalid++;
+                continue;
+            }
+            if (is_file($dir . '/callbacks.php') && empty($callbacks['actions']) && empty($callbacks['filters'])) {
+                echo $this->color("⚠ $name — callbacks.php has no declarations and will not be loaded", "33")."\n";
             }
 
             echo $this->color("✅ $name — valid", "32")."\n";

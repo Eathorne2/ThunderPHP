@@ -1,0 +1,481 @@
+{
+    "nodes": [
+        {
+            "id": "9temfsz5er",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Invoice PDF Lab",
+                "id": "pdf-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Capture a Look view and pass HTML to an mPDF function.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "mbzqqrjlde",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#096453",
+                    "background": "#e6eeed",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#17354b",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "eu6lrqspp9",
+            "t": "route",
+            "x": 312,
+            "y": 216,
+            "p": {
+                "path": "/pdf-lab",
+                "method": "GET",
+                "routeName": "pdf-lab.preview"
+            }
+        },
+        {
+            "id": "bn8vr5dpkb",
+            "t": "route",
+            "x": 600,
+            "y": 216,
+            "p": {
+                "path": "/pdf-lab/invoice",
+                "method": "GET",
+                "routeName": "pdf-lab.invoice"
+            }
+        },
+        {
+            "id": "u4sc8zd8cr",
+            "t": "controller",
+            "x": 24,
+            "y": 432,
+            "p": {
+                "file": "sample",
+                "hookVariable": "data",
+                "priority": "5"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "yws768pkyc",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "7ygnzj0hcj",
+                        "t": "value",
+                        "x": 192,
+                        "y": 240,
+                        "p": {
+                            "key": "client",
+                            "value": "Lusaka Studio"
+                        }
+                    },
+                    {
+                        "id": "m35rduer7b",
+                        "t": "value",
+                        "x": 192,
+                        "y": 432,
+                        "p": {
+                            "key": "reference",
+                            "value": "INV-0042"
+                        }
+                    },
+                    {
+                        "id": "0k3xivft9x",
+                        "t": "value",
+                        "x": 192,
+                        "y": 624,
+                        "p": {
+                            "key": "total",
+                            "value": "K1,500.00"
+                        }
+                    },
+                    {
+                        "id": "eiwrjpqina",
+                        "t": "setExpression",
+                        "x": 192,
+                        "y": 816,
+                        "p": {
+                            "variable": "items",
+                            "expression": "[\n    ['description' => 'Website design', 'amount' => 'K1,000.00'],\n    ['description' => 'Hosting', 'amount' => 'K500.00'],\n]"
+                        }
+                    },
+                    {
+                        "id": "yi6tnofjwo",
+                        "t": "value",
+                        "x": 192,
+                        "y": 1008,
+                        "p": {
+                            "key": "items",
+                            "value": "Hello, Thunder!"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "yws768pkyc",
+                        "b": "7ygnzj0hcj",
+                        "port": "in"
+                    },
+                    {
+                        "a": "7ygnzj0hcj",
+                        "b": "m35rduer7b",
+                        "port": "in"
+                    },
+                    {
+                        "a": "m35rduer7b",
+                        "b": "0k3xivft9x",
+                        "port": "in"
+                    },
+                    {
+                        "a": "0k3xivft9x",
+                        "b": "eiwrjpqina",
+                        "port": "in"
+                    },
+                    {
+                        "a": "eiwrjpqina",
+                        "b": "yi6tnofjwo",
+                        "port": "in"
+                    },
+                    {
+                        "a": "eiwrjpqina",
+                        "b": "yi6tnofjwo",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            },
+            "label": "Invoice data"
+        },
+        {
+            "id": "jfii0zru0a",
+            "t": "controller",
+            "x": 312,
+            "y": 432,
+            "p": {
+                "file": "preview",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "3h88xmzkgy",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "az0zleuu3o",
+                        "t": "value",
+                        "x": 192,
+                        "y": 240,
+                        "p": {
+                            "key": "preview",
+                            "value": "yes"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "3h88xmzkgy",
+                        "b": "az0zleuu3o",
+                        "port": "in"
+                    }
+                ]
+            },
+            "label": "Preview controls"
+        },
+        {
+            "id": "8jxafs8d26",
+            "t": "controller",
+            "x": 600,
+            "y": 432,
+            "p": {
+                "file": "export-invoice",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "jve3n22m2b",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "eplxcp1kff",
+                        "t": "viewHtml",
+                        "x": 192,
+                        "y": 240,
+                        "p": {
+                            "viewId": "pvuxbynzir",
+                            "includeStyles": "true"
+                        },
+                        "variables": {
+                            "html": "html"
+                        }
+                    },
+                    {
+                        "id": "9w52zedq80",
+                        "t": "invoke",
+                        "x": 192,
+                        "y": 456,
+                        "p": {
+                            "functionId": "pykcd0sp34",
+                            "args": "",
+                            "result": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "jve3n22m2b",
+                        "b": "eplxcp1kff",
+                        "port": "in"
+                    },
+                    {
+                        "a": "eplxcp1kff",
+                        "b": "9w52zedq80",
+                        "port": "in"
+                    },
+                    {
+                        "a": "eplxcp1kff",
+                        "b": "9w52zedq80",
+                        "port": "arg_html",
+                        "out": "html"
+                    }
+                ]
+            },
+            "label": "Capture and send"
+        },
+        {
+            "id": "pvuxbynzir",
+            "t": "view",
+            "x": 312,
+            "y": 648,
+            "p": {
+                "file": "invoice",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "epsu3jrug8",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "Invoice preview"
+                        }
+                    },
+                    {
+                        "id": "6avud13fpt",
+                        "t": "html",
+                        "x": 192,
+                        "y": 216,
+                        "p": {
+                            "code": "@if (!empty($preview))\n<p class=\"preview\"><a href=\"<?=esc(rtrim(ROOT, '/'))?>/pdf-lab/invoice\">Open PDF ↗</a>Browser preview</p>\n@endif\n<div class=\"invoice\">\n  <p class=\"brand\">NORTHLINE &nbsp; / &nbsp; CREATIVE</p>\n  <h1>Invoice</h1>\n  <p>{{ reference }} &nbsp; · &nbsp; Billed to <b>{{ client }}</b></p>\n  <table>\n    <thead><tr><th>Service</th><th class=\"amount\">Amount</th></tr></thead>\n    <tbody>\n      @foreach ($items as $item)\n        <tr><td>{{ item.description }}</td><td class=\"amount\">{{ item.amount }}</td></tr>\n      @endforeach\n    </tbody>\n  </table>\n  <p class=\"total\">Total due &nbsp; {{ total }}</p>\n  <p>Thank you for your business.</p>\n</div>",
+                            "css": ".invoice { font-family: sans-serif; padding: 32px; background: #ffffff; color: var(--secondary); border-top: 6px solid var(--primary); }\n.invoice h1 { font-size: 34px; margin: 30px 0 8px; }\n.brand { color: var(--primary); font-size: 12px; font-weight: bold; letter-spacing: 2px; }\n.invoice table { border-collapse: collapse; width: 100%; margin: 36px 0 12px; }\n.invoice th { background: var(--secondary); color: white; text-align: left; padding: 12px; }\n.invoice td { border-bottom: 1px solid #dce6e5; padding: 14px 12px; }\n.invoice .amount { text-align: right; }\n.total { color: var(--primary); text-align: right; font-weight: bold; font-size: 21px; margin-bottom: 60px; }\n.preview { color: var(--secondary); font-size: 14px; margin-bottom: 28px; }\n.preview a { float: right; color: white; background: var(--primary); padding: 9px 15px; border-radius: 8px; text-decoration: none; }",
+                            "js": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "6avud13fpt",
+                        "b": "epsu3jrug8",
+                        "port": "content"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "pykcd0sp34",
+            "t": "functionDef",
+            "x": 600,
+            "y": 648,
+            "p": {
+                "name": "sendInvoice",
+                "parameters": "string $html"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "s29tyole8a",
+                        "t": "start",
+                        "x": 312,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "jx3exbi9",
+                        "t": "pdfCreate",
+                        "x": 312,
+                        "y": 240,
+                        "p": {
+                            "paper": "A4",
+                            "orientation": "P",
+                            "pdfTitle": "Northline Invoice"
+                        },
+                        "variables": {
+                            "pdf": "mpdf"
+                        }
+                    },
+                    {
+                        "id": "dgpktwwyz2",
+                        "t": "variableRef",
+                        "x": 24,
+                        "y": 240,
+                        "p": {
+                            "kind": "variable",
+                            "symbol": "html",
+                            "path": "",
+                            "access": "auto"
+                        },
+                        "variables": {
+                            "result": "invoice"
+                        }
+                    },
+                    {
+                        "id": "kpnie5qbh6",
+                        "t": "pdfWrite",
+                        "x": 312,
+                        "y": 456,
+                        "p": {}
+                    },
+                    {
+                        "id": "aojqt6wm09",
+                        "t": "htmlString",
+                        "x": 24,
+                        "y": 456,
+                        "p": {
+                            "code": "<p style=\"color:#627876;font-size:10px\">Reference &middot; {{ reference }}</p>"
+                        },
+                        "variables": {
+                            "html": "footer"
+                        }
+                    },
+                    {
+                        "id": "htshus2spb",
+                        "t": "pdfWrite",
+                        "x": 312,
+                        "y": 672,
+                        "p": {}
+                    },
+                    {
+                        "id": "6ft5nut6by",
+                        "t": "pdfOutput",
+                        "x": 312,
+                        "y": 888,
+                        "p": {
+                            "filename": "invoice.pdf",
+                            "pdfMode": "I"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "s29tyole8a",
+                        "b": "jx3exbi9",
+                        "port": "in"
+                    },
+                    {
+                        "a": "jx3exbi9",
+                        "b": "kpnie5qbh6",
+                        "port": "in"
+                    },
+                    {
+                        "a": "jx3exbi9",
+                        "b": "kpnie5qbh6",
+                        "port": "pdf",
+                        "out": "pdf"
+                    },
+                    {
+                        "a": "dgpktwwyz2",
+                        "b": "kpnie5qbh6",
+                        "port": "html",
+                        "out": "result"
+                    },
+                    {
+                        "a": "kpnie5qbh6",
+                        "b": "htshus2spb",
+                        "port": "in"
+                    },
+                    {
+                        "a": "kpnie5qbh6",
+                        "b": "htshus2spb",
+                        "port": "pdf",
+                        "out": "pdf"
+                    },
+                    {
+                        "a": "aojqt6wm09",
+                        "b": "htshus2spb",
+                        "port": "html",
+                        "out": "html"
+                    },
+                    {
+                        "a": "htshus2spb",
+                        "b": "6ft5nut6by",
+                        "port": "in"
+                    },
+                    {
+                        "a": "htshus2spb",
+                        "b": "6ft5nut6by",
+                        "port": "pdf",
+                        "out": "pdf"
+                    }
+                ]
+            },
+            "label": "sendInvoice"
+        }
+    ],
+    "edges": [
+        {
+            "a": "eu6lrqspp9",
+            "b": "u4sc8zd8cr",
+            "port": "in"
+        },
+        {
+            "a": "bn8vr5dpkb",
+            "b": "u4sc8zd8cr",
+            "port": "in"
+        },
+        {
+            "a": "eu6lrqspp9",
+            "b": "jfii0zru0a",
+            "port": "in"
+        },
+        {
+            "a": "eu6lrqspp9",
+            "b": "pvuxbynzir",
+            "port": "in"
+        },
+        {
+            "a": "bn8vr5dpkb",
+            "b": "8jxafs8d26",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

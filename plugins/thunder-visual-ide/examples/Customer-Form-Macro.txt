@@ -1,0 +1,76 @@
+Validation
+required | max:100
+required | email => Please enter your email | max:180
+nullable | integer | min_value:1
+nullable | date
+required | min:8 | max:50
+
+Label
+Full name
+Email
+Age
+Birthday
+Password
+
+Name
+full_name
+email
+age
+birthday
+password
+
+Type
+text
+email
+number
+date
+password
+
+Default value
+old.full_name
+old.email
+old.age
+old.birthday
+""
+
+Error key
+errors.full_name
+errors.email
+errors.age
+errors.birthday
+errors.password
+
+Desktop · 900px and up
+12
+12
+12
+12
+12
+
+Tablet · 600–899px
+auto
+auto
+auto
+auto
+auto
+
+Phone · under 600px
+12
+12
+12
+12
+12
+
+Node name
+""
+""
+""
+""
+""
+
+Error variable
+""
+""
+""
+""
+""

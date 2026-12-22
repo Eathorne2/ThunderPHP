@@ -6,12 +6,12 @@ defined('ROOTPATH') or die('Direct script access denied');
 
 $role = $editing_role;
 $isEdit = (bool)$role;
-$action = $isEdit ? ROOT . '/admin/auth/roles/' . $role->id : ROOT . '/admin/auth/roles/create';
+$action = $isEdit ? route_url('auth.admin.roles.update', ['id' => $role->id]) : route_url('auth.admin.roles.store');
 ?>
 <div class="th-auth-admin">
     <div class="th-auth-admin__header">
         <div>
-            <a class="th-auth-admin__back" href="<?=esc(ROOT . '/admin/auth/roles')?>"><i class="fa-solid fa-arrow-left"></i> Roles</a>
+            <a class="th-auth-admin__back" href="<?=esc(route_url('auth.admin.roles'))?>"><i class="fa-solid fa-arrow-left"></i> Roles</a>
             <h1 class="th-auth-admin__title"><?=$isEdit ? 'Edit role' : 'Create role'?></h1>
             <p class="th-auth-admin__subtitle">Assign only permissions registered by installed plugins.</p>
         </div>
@@ -35,7 +35,7 @@ $action = $isEdit ? ROOT . '/admin/auth/roles/' . $role->id : ROOT . '/admin/aut
             </div>
             <button class="th-auth-admin__button th-auth-admin__button--block" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save role</button>
             <?php if ($isEdit): ?>
-                <button class="th-auth-admin__button th-auth-admin__button--secondary th-auth-admin__button--block" type="submit" formaction="<?=esc(ROOT . '/admin/auth/roles/' . $role->id . '/duplicate')?>"><i class="fa-solid fa-copy"></i> Duplicate role</button>
+                <button class="th-auth-admin__button th-auth-admin__button--secondary th-auth-admin__button--block" type="submit" formaction="<?=esc(route_url('auth.admin.roles.duplicate', ['id' => $role->id]))?>"><i class="fa-solid fa-copy"></i> Duplicate role</button>
             <?php endif; ?>
         </aside>
 
@@ -85,7 +85,7 @@ $action = $isEdit ? ROOT . '/admin/auth/roles/' . $role->id : ROOT . '/admin/aut
     </form>
 
     <?php if ($isEdit && (int)$role->is_protected !== 1 && (auth_current_user_id() === 1 || user_can('auth.delete_roles'))): ?>
-        <form class="th-auth-admin__danger-zone" method="post" action="<?=esc(ROOT . '/admin/auth/roles/' . $role->id . '/delete')?>" data-confirm="Delete this role? It must not be assigned to any users.">
+        <form class="th-auth-admin__danger-zone" method="post" action="<?=esc(route_url('auth.admin.roles.delete', ['id' => $role->id]))?>" data-confirm="Delete this role? It must not be assigned to any users.">
             <?=csrf()?>
             <button class="th-auth-admin__button th-auth-admin__button--danger" type="submit"><i class="fa-solid fa-trash"></i> Delete role</button>
         </form>

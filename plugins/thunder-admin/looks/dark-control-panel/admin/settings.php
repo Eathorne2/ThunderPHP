@@ -10,7 +10,7 @@ $admin_active_look = $admin_active_look ?? active_admin_look();
 $admin_look_settings = $admin_look_settings ?? [];
 $admin_palette_fields = $admin_palette_fields ?? palette_fields();
 ?>
-<form class="ta-admin-settings" method="post" action="<?= e(admin_url('settings')) ?>" data-ta-admin-settings>
+<form class="ta-admin-settings" method="post" action="<?= e(route_url('admin.settings')) ?>" data-ta-admin-settings>
     <?= function_exists('csrf') ? \csrf('thunder_admin_settings') : '' ?>
 
     <section class="ta-card ta-admin-settings__section">

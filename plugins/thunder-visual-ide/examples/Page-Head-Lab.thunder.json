@@ -1,0 +1,264 @@
+{
+    "nodes": [
+        {
+            "id": "12gdr5xrru",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Page Head Lab",
+                "id": "page-head-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "My first ThunderPHP plugin",
+                "look": "main"
+            }
+        },
+        {
+            "id": "28cw83fe27",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "w6n0lmr2ud",
+            "t": "route",
+            "x": 288,
+            "y": 192,
+            "p": {
+                "path": "/page-head-lab",
+                "method": "GET",
+                "routeName": ""
+            }
+        },
+        {
+            "id": "2n6fiqju4p",
+            "t": "controller",
+            "x": 24,
+            "y": 384,
+            "p": {
+                "file": "hello",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "jqjs4j5pbq",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "27i017wvis",
+                        "t": "value",
+                        "x": 192,
+                        "y": 192,
+                        "p": {
+                            "key": "message",
+                            "value": "Welcome to Page Head Lab"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "jqjs4j5pbq",
+                        "b": "27i017wvis",
+                        "port": "in"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "bh5mvu6u5m",
+            "t": "view",
+            "x": 552,
+            "y": 384,
+            "p": {
+                "file": "welcome",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "wv65ik39tf",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "Page Head Lab"
+                        }
+                    },
+                    {
+                        "id": "4nmd739vlp",
+                        "t": "html",
+                        "x": 192,
+                        "y": 240,
+                        "p": {
+                            "code": "<article class=\"welcome\">\n  @include:header@\n  <p>@var:message@</p>\n  <button id=\"hello\">Say hello</button>\n</article>",
+                            "css": ".welcome {text-align:center; padding:3rem; background:var(--surface);border-radius:22px}",
+                            "js": ""
+                        }
+                    },
+                    {
+                        "id": "vcgt3lcg2a",
+                        "t": "heading",
+                        "x": 48,
+                        "y": 48,
+                        "p": {
+                            "text": "Look at the browser tab",
+                            "level": "h1"
+                        }
+                    },
+                    {
+                        "id": "aasdc16qdo",
+                        "t": "variable",
+                        "x": 336,
+                        "y": 48,
+                        "p": {
+                            "key": "message"
+                        }
+                    },
+                    {
+                        "id": "dqtuaz3mot",
+                        "t": "html",
+                        "x": 840,
+                        "y": 240,
+                        "p": {
+                            "code": "<meta name=\"description\" content=\"@var:message@\">",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Page description"
+                    },
+                    {
+                        "id": "4k2cc3nikc",
+                        "t": "html",
+                        "x": 840,
+                        "y": 432,
+                        "p": {
+                            "code": "<style>body{padding:2rem}</style>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Extra head styles"
+                    },
+                    {
+                        "id": "nri3ht6u7k",
+                        "t": "variable",
+                        "x": 552,
+                        "y": 240,
+                        "p": {
+                            "key": "message"
+                        },
+                        "label": "Browser tab title"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "vcgt3lcg2a",
+                        "b": "4nmd739vlp",
+                        "port": "include:header"
+                    },
+                    {
+                        "a": "aasdc16qdo",
+                        "b": "4nmd739vlp",
+                        "port": "var:message"
+                    },
+                    {
+                        "a": "4nmd739vlp",
+                        "b": "wv65ik39tf",
+                        "port": "content"
+                    },
+                    {
+                        "a": "4k2cc3nikc",
+                        "b": "wv65ik39tf",
+                        "port": "head"
+                    },
+                    {
+                        "a": "dqtuaz3mot",
+                        "b": "wv65ik39tf",
+                        "port": "head"
+                    },
+                    {
+                        "a": "nri3ht6u7k",
+                        "b": "wv65ik39tf",
+                        "port": "title"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "we400ez6xd",
+            "t": "script",
+            "x": 552,
+            "y": 552,
+            "p": {
+                "file": "welcome"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "s5jla629w1",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "ubrriubr3a",
+                        "t": "event",
+                        "x": 192,
+                        "y": 192,
+                        "p": {
+                            "selector": "#hello",
+                            "code": "alert('Hello!');"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "s5jla629w1",
+                        "b": "ubrriubr3a",
+                        "port": "in"
+                    }
+                ]
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "w6n0lmr2ud",
+            "b": "2n6fiqju4p",
+            "port": "in"
+        },
+        {
+            "a": "w6n0lmr2ud",
+            "b": "bh5mvu6u5m",
+            "port": "in"
+        },
+        {
+            "a": "bh5mvu6u5m",
+            "b": "we400ez6xd",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

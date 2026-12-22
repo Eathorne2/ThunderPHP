@@ -1,0 +1,741 @@
+{
+    "nodes": [
+        {
+            "id": "701ivd4x3j",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "JSON Inbox · Filter Array Keys",
+                "id": "json-inbox",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Append a POST submission to entries.json",
+                "look": "main"
+            }
+        },
+        {
+            "id": "2ox3y61ihk",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "oaqiql3ce3",
+            "t": "route",
+            "x": 336,
+            "y": 216,
+            "p": {
+                "path": "/json-inbox",
+                "method": "GET",
+                "routeName": "json-inbox.form"
+            }
+        },
+        {
+            "id": "0s0wwsu2k5",
+            "t": "route",
+            "x": 48,
+            "y": 216,
+            "p": {
+                "path": "/json-inbox",
+                "method": "POST",
+                "routeName": "json-inbox.save"
+            }
+        },
+        {
+            "id": "mr36hot1p9",
+            "t": "controller",
+            "x": 48,
+            "y": 432,
+            "p": {
+                "file": "save",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "3o4whuq3ap",
+                        "t": "start",
+                        "x": 312,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "1t5i8a2cfs",
+                        "t": "csrfVerify",
+                        "x": 312,
+                        "y": 216,
+                        "p": {
+                            "sessionKey": "csrf"
+                        },
+                        "label": "Verify form"
+                    },
+                    {
+                        "id": "hn5ayxt6o7",
+                        "t": "value",
+                        "x": 912,
+                        "y": 216,
+                        "p": {
+                            "key": "notice",
+                            "value": "Your form expired. Reload and try again."
+                        },
+                        "label": "Show error"
+                    },
+                    {
+                        "id": "46pqsewcka",
+                        "t": "returnValue",
+                        "x": 912,
+                        "y": 384,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Stop here"
+                    },
+                    {
+                        "id": "48d8f31r7w",
+                        "t": "setExpression",
+                        "x": 312,
+                        "y": 432,
+                        "p": {
+                            "variable": "file",
+                            "expression": "plugin_path('entries.json')"
+                        },
+                        "label": "Storage path"
+                    },
+                    {
+                        "id": "8g0i8ho3vy",
+                        "t": "fileExists",
+                        "x": 312,
+                        "y": 624,
+                        "p": {
+                            "path": "example.txt"
+                        },
+                        "label": "Check entries.json",
+                        "variables": {
+                            "result": "exists"
+                        }
+                    },
+                    {
+                        "id": "k5mbe7d2gq",
+                        "t": "readFile",
+                        "x": 24,
+                        "y": 816,
+                        "p": {
+                            "path": "example.txt"
+                        },
+                        "label": "Read saved entries",
+                        "variables": {
+                            "result": "contents",
+                            "success": "readOK"
+                        }
+                    },
+                    {
+                        "id": "8calnl7obs",
+                        "t": "string",
+                        "x": 600,
+                        "y": 816,
+                        "p": {
+                            "text": "[]"
+                        },
+                        "label": "Empty JSON list",
+                        "variables": {
+                            "result": "emptyList"
+                        }
+                    },
+                    {
+                        "id": "v72w4cy3j3",
+                        "t": "selectValue",
+                        "x": 312,
+                        "y": 1032,
+                        "p": {},
+                        "label": "File or empty list",
+                        "variables": {
+                            "result": "jsonText"
+                        }
+                    },
+                    {
+                        "id": "tixqd9lyej",
+                        "t": "jsonDecode",
+                        "x": 312,
+                        "y": 1248,
+                        "p": {
+                            "assoc": "true",
+                            "bigIntegersAsStrings": "true"
+                        },
+                        "label": "Parse entries",
+                        "variables": {
+                            "result": "rows",
+                            "success": "decoded",
+                            "error": "decodeError"
+                        }
+                    },
+                    {
+                        "id": "qnisp6mp9g",
+                        "t": "ifElse",
+                        "x": 312,
+                        "y": 1440,
+                        "p": {},
+                        "label": "Readable JSON?"
+                    },
+                    {
+                        "id": "jmlamjfch3",
+                        "t": "value",
+                        "x": 912,
+                        "y": 1440,
+                        "p": {
+                            "key": "notice",
+                            "value": "Cannot read or parse entries.json. File left untouched."
+                        },
+                        "label": "Show error"
+                    },
+                    {
+                        "id": "k1kow23ymj",
+                        "t": "returnValue",
+                        "x": 912,
+                        "y": 1608,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Stop here"
+                    },
+                    {
+                        "id": "9kxtgifh5i",
+                        "t": "setExpression",
+                        "x": 312,
+                        "y": 1632,
+                        "p": {
+                            "variable": "isList",
+                            "expression": "is_array($rows) && str_starts_with(ltrim($jsonText), '[')"
+                        },
+                        "label": "Check top-level list"
+                    },
+                    {
+                        "id": "i6qsimt5as",
+                        "t": "ifElse",
+                        "x": 312,
+                        "y": 1848,
+                        "p": {},
+                        "label": "Is a JSON list?"
+                    },
+                    {
+                        "id": "p2wxpjg94y",
+                        "t": "value",
+                        "x": 912,
+                        "y": 1848,
+                        "p": {
+                            "key": "notice",
+                            "value": "Expected a JSON list. File left untouched."
+                        },
+                        "label": "Show error"
+                    },
+                    {
+                        "id": "jn3pc48wb6",
+                        "t": "returnValue",
+                        "x": 912,
+                        "y": 2016,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Stop here"
+                    },
+                    {
+                        "id": "fs23054c4p",
+                        "t": "variableRef",
+                        "x": 24,
+                        "y": 1848,
+                        "p": {
+                            "kind": "variable",
+                            "symbol": "_POST",
+                            "path": "",
+                            "access": "auto"
+                        },
+                        "label": "Submitted fields",
+                        "variables": {
+                            "result": "fields"
+                        }
+                    },
+                    {
+                        "id": "y1hexjo2hq",
+                        "t": "filterKeys",
+                        "x": 24,
+                        "y": 2040,
+                        "p": {
+                            "keyAction": "keep",
+                            "keyList": "name, note",
+                            "numericKeys": "preserve"
+                        },
+                        "label": "Keep form fields",
+                        "variables": {
+                            "result": "submission"
+                        }
+                    },
+                    {
+                        "id": "47m7jpr6im",
+                        "t": "push",
+                        "x": 24,
+                        "y": 2232,
+                        "p": {
+                            "variable": "item"
+                        },
+                        "label": "Append submission",
+                        "variables": {
+                            "result": "updated"
+                        }
+                    },
+                    {
+                        "id": "lu9o02tt6w",
+                        "t": "jsonEncode",
+                        "x": 312,
+                        "y": 2424,
+                        "p": {
+                            "prettyPrint": "true",
+                            "unescapedUnicode": "true",
+                            "unescapedSlashes": "false"
+                        },
+                        "label": "Format JSON",
+                        "variables": {
+                            "json": "json",
+                            "success": "encoded",
+                            "error": "encodeError"
+                        }
+                    },
+                    {
+                        "id": "hul8op6xcg",
+                        "t": "ifElse",
+                        "x": 312,
+                        "y": 2616,
+                        "p": {},
+                        "label": "Encoded safely?"
+                    },
+                    {
+                        "id": "ox5vh3ka1m",
+                        "t": "value",
+                        "x": 912,
+                        "y": 2616,
+                        "p": {
+                            "key": "notice",
+                            "value": "Encoding failed. File left untouched."
+                        },
+                        "label": "Show error"
+                    },
+                    {
+                        "id": "8eui9ro6mk",
+                        "t": "returnValue",
+                        "x": 912,
+                        "y": 2784,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Stop here"
+                    },
+                    {
+                        "id": "k551d1fao8",
+                        "t": "writeFile",
+                        "x": 312,
+                        "y": 2808,
+                        "p": {
+                            "path": "example.txt",
+                            "append": "false"
+                        },
+                        "label": "Overwrite entries.json",
+                        "variables": {
+                            "bytes": "bytes",
+                            "success": "saved"
+                        }
+                    },
+                    {
+                        "id": "sxkbkum1z9",
+                        "t": "variableRef",
+                        "x": 24,
+                        "y": 2616,
+                        "p": {
+                            "kind": "variable",
+                            "symbol": "file",
+                            "path": "",
+                            "access": "auto"
+                        },
+                        "label": "Same storage path",
+                        "variables": {
+                            "result": "destination"
+                        }
+                    },
+                    {
+                        "id": "slyu1gqj0o",
+                        "t": "ifElse",
+                        "x": 312,
+                        "y": 3000,
+                        "p": {},
+                        "label": "Write successful?"
+                    },
+                    {
+                        "id": "zwcqgqt2hb",
+                        "t": "value",
+                        "x": 24,
+                        "y": 3192,
+                        "p": {
+                            "key": "notice",
+                            "value": "Entry added to entries.json."
+                        },
+                        "label": "Show confirmation"
+                    },
+                    {
+                        "id": "t1ljrz1sb8",
+                        "t": "value",
+                        "x": 600,
+                        "y": 3192,
+                        "p": {
+                            "key": "notice",
+                            "value": "Write failed. Check the plugin folder permissions."
+                        },
+                        "label": "Show write error"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "3o4whuq3ap",
+                        "b": "1t5i8a2cfs",
+                        "port": "in"
+                    },
+                    {
+                        "a": "1t5i8a2cfs",
+                        "b": "hn5ayxt6o7",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "hn5ayxt6o7",
+                        "b": "46pqsewcka",
+                        "port": "in"
+                    },
+                    {
+                        "a": "1t5i8a2cfs",
+                        "b": "48d8f31r7w",
+                        "port": "in"
+                    },
+                    {
+                        "a": "48d8f31r7w",
+                        "b": "8g0i8ho3vy",
+                        "port": "in"
+                    },
+                    {
+                        "a": "48d8f31r7w",
+                        "b": "8g0i8ho3vy",
+                        "port": "path",
+                        "out": "result"
+                    },
+                    {
+                        "a": "48d8f31r7w",
+                        "b": "k5mbe7d2gq",
+                        "port": "path",
+                        "out": "result"
+                    },
+                    {
+                        "a": "8g0i8ho3vy",
+                        "b": "v72w4cy3j3",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "k5mbe7d2gq",
+                        "b": "v72w4cy3j3",
+                        "port": "ifTrue",
+                        "out": "result"
+                    },
+                    {
+                        "a": "8calnl7obs",
+                        "b": "v72w4cy3j3",
+                        "port": "ifFalse",
+                        "out": "result"
+                    },
+                    {
+                        "a": "8g0i8ho3vy",
+                        "b": "tixqd9lyej",
+                        "port": "in"
+                    },
+                    {
+                        "a": "v72w4cy3j3",
+                        "b": "tixqd9lyej",
+                        "port": "json",
+                        "out": "result"
+                    },
+                    {
+                        "a": "tixqd9lyej",
+                        "b": "qnisp6mp9g",
+                        "port": "in"
+                    },
+                    {
+                        "a": "tixqd9lyej",
+                        "b": "qnisp6mp9g",
+                        "port": "condition",
+                        "out": "success"
+                    },
+                    {
+                        "a": "qnisp6mp9g",
+                        "b": "jmlamjfch3",
+                        "port": "in",
+                        "out": "false"
+                    },
+                    {
+                        "a": "jmlamjfch3",
+                        "b": "k1kow23ymj",
+                        "port": "in"
+                    },
+                    {
+                        "a": "qnisp6mp9g",
+                        "b": "9kxtgifh5i",
+                        "port": "in"
+                    },
+                    {
+                        "a": "9kxtgifh5i",
+                        "b": "i6qsimt5as",
+                        "port": "in"
+                    },
+                    {
+                        "a": "9kxtgifh5i",
+                        "b": "i6qsimt5as",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "i6qsimt5as",
+                        "b": "p2wxpjg94y",
+                        "port": "in",
+                        "out": "false"
+                    },
+                    {
+                        "a": "p2wxpjg94y",
+                        "b": "jn3pc48wb6",
+                        "port": "in"
+                    },
+                    {
+                        "a": "fs23054c4p",
+                        "b": "y1hexjo2hq",
+                        "port": "array",
+                        "out": "result"
+                    },
+                    {
+                        "a": "y1hexjo2hq",
+                        "b": "47m7jpr6im",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "tixqd9lyej",
+                        "b": "47m7jpr6im",
+                        "port": "array",
+                        "out": "result"
+                    },
+                    {
+                        "a": "i6qsimt5as",
+                        "b": "lu9o02tt6w",
+                        "port": "in"
+                    },
+                    {
+                        "a": "47m7jpr6im",
+                        "b": "lu9o02tt6w",
+                        "port": "data",
+                        "out": "result"
+                    },
+                    {
+                        "a": "lu9o02tt6w",
+                        "b": "hul8op6xcg",
+                        "port": "in"
+                    },
+                    {
+                        "a": "lu9o02tt6w",
+                        "b": "hul8op6xcg",
+                        "port": "condition",
+                        "out": "success"
+                    },
+                    {
+                        "a": "hul8op6xcg",
+                        "b": "ox5vh3ka1m",
+                        "port": "in",
+                        "out": "false"
+                    },
+                    {
+                        "a": "ox5vh3ka1m",
+                        "b": "8eui9ro6mk",
+                        "port": "in"
+                    },
+                    {
+                        "a": "hul8op6xcg",
+                        "b": "k551d1fao8",
+                        "port": "in"
+                    },
+                    {
+                        "a": "sxkbkum1z9",
+                        "b": "k551d1fao8",
+                        "port": "path",
+                        "out": "result"
+                    },
+                    {
+                        "a": "lu9o02tt6w",
+                        "b": "k551d1fao8",
+                        "port": "data",
+                        "out": "json"
+                    },
+                    {
+                        "a": "k551d1fao8",
+                        "b": "slyu1gqj0o",
+                        "port": "in"
+                    },
+                    {
+                        "a": "k551d1fao8",
+                        "b": "slyu1gqj0o",
+                        "port": "condition",
+                        "out": "success"
+                    },
+                    {
+                        "a": "slyu1gqj0o",
+                        "b": "zwcqgqt2hb",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "slyu1gqj0o",
+                        "b": "t1ljrz1sb8",
+                        "port": "in",
+                        "out": "false"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "as6771n3pv",
+            "t": "view",
+            "x": 336,
+            "y": 432,
+            "p": {
+                "file": "inbox",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "pvwysl6pg4",
+                        "t": "output",
+                        "x": 192,
+                        "y": 672,
+                        "p": {
+                            "title": "JSON Inbox"
+                        }
+                    },
+                    {
+                        "id": "nfa2ripuao",
+                        "t": "html",
+                        "x": 192,
+                        "y": 432,
+                        "p": {
+                            "code": "<main class=\"inbox\">\n<small>JSON INBOX</small>\n<h1>Add an entry</h1>\n<p>Each submission adds one record to <code>entries.json</code>. Use sample data only.</p>\n<strong role=\"status\">{{ notice }}</strong>\n@include:entry@\n</main>",
+                            "css": ".inbox{max-width:510px;margin:8vh auto;padding:clamp(24px,5vw,48px);border-radius:24px;background:var(--surface);box-shadow:0 16px 46px #25245012}\n.inbox small,.inbox strong{color:var(--primary);letter-spacing:.04em}\n.inbox h1{font-size:2.1rem;margin:8px 0}\n.inbox p{line-height:1.6}\n.inbox form{margin-top:24px}\n.inbox button{width:100%}",
+                            "js": ""
+                        }
+                    },
+                    {
+                        "id": "ujv5fy0k4p",
+                        "t": "form",
+                        "x": 192,
+                        "y": 216,
+                        "p": {
+                            "action": "",
+                            "method": "POST",
+                            "button": "Save entry"
+                        }
+                    },
+                    {
+                        "id": "wqaanhibjm",
+                        "t": "input",
+                        "x": 24,
+                        "y": 24,
+                        "p": {
+                            "label": "Name",
+                            "name": "name",
+                            "type": "text",
+                            "defaultValue": "",
+                            "errorKey": "errors.name",
+                            "width": "12",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    },
+                    {
+                        "id": "yry1ykei9u",
+                        "t": "input",
+                        "x": 312,
+                        "y": 24,
+                        "p": {
+                            "label": "Note",
+                            "name": "note",
+                            "type": "text",
+                            "defaultValue": "",
+                            "errorKey": "errors.note",
+                            "width": "12",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "wqaanhibjm",
+                        "b": "ujv5fy0k4p",
+                        "port": "content"
+                    },
+                    {
+                        "a": "yry1ykei9u",
+                        "b": "ujv5fy0k4p",
+                        "port": "content"
+                    },
+                    {
+                        "a": "ujv5fy0k4p",
+                        "b": "nfa2ripuao",
+                        "port": "include:entry"
+                    },
+                    {
+                        "a": "nfa2ripuao",
+                        "b": "pvwysl6pg4",
+                        "port": "content"
+                    }
+                ]
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "oaqiql3ce3",
+            "b": "as6771n3pv",
+            "port": "in"
+        },
+        {
+            "a": "0s0wwsu2k5",
+            "b": "mr36hot1p9",
+            "port": "in"
+        },
+        {
+            "a": "0s0wwsu2k5",
+            "b": "as6771n3pv",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

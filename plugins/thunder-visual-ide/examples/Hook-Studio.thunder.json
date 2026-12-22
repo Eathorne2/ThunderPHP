@@ -1,0 +1,319 @@
+{
+    "nodes": [
+        {
+            "id": "h23c299pja",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Hook Studio",
+                "id": "hook-studio",
+                "author": "",
+                "version": "1.0.0",
+                "description": "One filter and one action working together",
+                "look": "main"
+            }
+        },
+        {
+            "id": "vid44uzsx0",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "sr1clyw855",
+            "t": "route",
+            "x": 336,
+            "y": 216,
+            "p": {
+                "path": "/hook-studio",
+                "method": "GET",
+                "routeName": "hook-studio.home"
+            }
+        },
+        {
+            "id": "kybydfzhqg",
+            "t": "controller",
+            "x": 48,
+            "y": 432,
+            "p": {
+                "file": "home",
+                "hookVariable": "data",
+                "priority": "15"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "g5ic1jfjxr",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "ii3bqmckey",
+                        "t": "string",
+                        "x": 504,
+                        "y": 72,
+                        "p": {
+                            "text": "Thunder Studio"
+                        }
+                    },
+                    {
+                        "id": "7rfgdn9db5",
+                        "t": "filterHook",
+                        "x": 192,
+                        "y": 264,
+                        "p": {
+                            "hook": "studio_title"
+                        }
+                    },
+                    {
+                        "id": "1du6ebuwtz",
+                        "t": "actionHook",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "hook": "studio_ready"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "g5ic1jfjxr",
+                        "b": "7rfgdn9db5",
+                        "port": "in"
+                    },
+                    {
+                        "a": "7rfgdn9db5",
+                        "b": "1du6ebuwtz",
+                        "port": "in"
+                    },
+                    {
+                        "a": "ii3bqmckey",
+                        "b": "7rfgdn9db5",
+                        "port": "data",
+                        "out": "result"
+                    },
+                    {
+                        "a": "7rfgdn9db5",
+                        "b": "1du6ebuwtz",
+                        "port": "data",
+                        "out": "result"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "chs7es2b75",
+            "t": "view",
+            "x": 624,
+            "y": 432,
+            "p": {
+                "file": "home",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "drlhvyfsqm",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "Hook Studio"
+                        }
+                    },
+                    {
+                        "id": "8z26rp2ekr",
+                        "t": "html",
+                        "x": 192,
+                        "y": 96,
+                        "p": {
+                            "code": "<article class=\"hook-card\"><small>HOOK STUDIO</small><h1>@var:greeting@</h1><p>The filter added a greeting. The action shared it with this View.</p></article>",
+                            "css": ".hook-card{background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--primary);padding:clamp(24px,6vw,56px);border-radius:20px}.hook-card small{color:var(--secondary);letter-spacing:.18em;font-weight:bold}.hook-card h1{line-height:1.15}",
+                            "js": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "8z26rp2ekr",
+                        "b": "drlhvyfsqm",
+                        "port": "content"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "1t8k02cyoh",
+            "t": "actionListener",
+            "x": 336,
+            "y": 432,
+            "p": {
+                "hook": "studio_ready",
+                "file": "ready",
+                "hookVariable": "greeting",
+                "priority": "5"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "y77sfe35uk",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "o8fb71o4pp",
+                        "t": "value",
+                        "x": 192,
+                        "y": 288,
+                        "p": {
+                            "key": "greeting",
+                            "value": "Hello, Thunder!"
+                        }
+                    },
+                    {
+                        "id": "5a0x61w7ih",
+                        "t": "hookData",
+                        "x": 504,
+                        "y": 48,
+                        "p": {}
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "y77sfe35uk",
+                        "b": "o8fb71o4pp",
+                        "port": "in"
+                    },
+                    {
+                        "a": "5a0x61w7ih",
+                        "b": "o8fb71o4pp",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "wbnoz0e3x6",
+            "t": "filterListener",
+            "x": 336,
+            "y": 672,
+            "p": {
+                "hook": "studio_title",
+                "file": "title",
+                "hookVariable": "title",
+                "priority": "20"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "2esbv522tn",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "2m49erotxk",
+                        "t": "string",
+                        "x": 456,
+                        "y": 48,
+                        "p": {
+                            "text": "Welcome to"
+                        }
+                    },
+                    {
+                        "id": "brkw0l1rj6",
+                        "t": "hookData",
+                        "x": 768,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "lv05r9fkdg",
+                        "t": "joinValues",
+                        "x": 600,
+                        "y": 240,
+                        "p": {
+                            "count": "2",
+                            "separator": " "
+                        }
+                    },
+                    {
+                        "id": "jkefan3jr5",
+                        "t": "returnValue",
+                        "x": 192,
+                        "y": 504,
+                        "p": {
+                            "expression": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "2esbv522tn",
+                        "b": "jkefan3jr5",
+                        "port": "in"
+                    },
+                    {
+                        "a": "2m49erotxk",
+                        "b": "lv05r9fkdg",
+                        "port": "item1",
+                        "out": "result"
+                    },
+                    {
+                        "a": "brkw0l1rj6",
+                        "b": "lv05r9fkdg",
+                        "port": "item2",
+                        "out": "result"
+                    },
+                    {
+                        "a": "lv05r9fkdg",
+                        "b": "jkefan3jr5",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "sr1clyw855",
+            "b": "kybydfzhqg",
+            "port": "in"
+        },
+        {
+            "a": "sr1clyw855",
+            "b": "chs7es2b75",
+            "port": "in"
+        },
+        {
+            "a": "sr1clyw855",
+            "b": "1t8k02cyoh",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

@@ -1,0 +1,237 @@
+{
+    "nodes": [
+        {
+            "id": "s3wi6lqozq",
+            "t": "plugin",
+            "x": 408,
+            "y": 48,
+            "p": {
+                "name": "Look Switcher",
+                "id": "look-switcher",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Two looks with a shared static route.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "l9rx6km583",
+            "t": "look",
+            "x": 48,
+            "y": 48,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7"
+                }
+            }
+        },
+        {
+            "id": "9biv25bxdf",
+            "t": "look",
+            "x": 768,
+            "y": 48,
+            "p": {
+                "folder": "night",
+                "colors": {
+                    "primary": "#8860df",
+                    "background": "#14172c",
+                    "surface": "#272945",
+                    "text": "#f5f5ff",
+                    "secondary": "#6296ed",
+                    "accent": "#58d8ae",
+                    "border": "#474d69"
+                }
+            }
+        },
+        {
+            "id": "pmye6r85lu",
+            "t": "route",
+            "x": 408,
+            "y": 216,
+            "p": {
+                "path": "/look-demo",
+                "method": "GET"
+            }
+        },
+        {
+            "id": "4pyx7t6jt6",
+            "t": "script",
+            "x": 408,
+            "y": 600,
+            "p": {
+                "file": "demo"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "fsxhehen7",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "qucw51apbs",
+                        "t": "log",
+                        "x": 168,
+                        "y": 216,
+                        "p": {
+                            "message": "Look demo loaded"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "fsxhehen7",
+                        "b": "qucw51apbs",
+                        "port": "in"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "nv16r4k112",
+            "t": "view",
+            "x": 168,
+            "y": 408,
+            "p": {
+                "file": "welcome",
+                "look": "main"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "d207vovap4",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "Look Switcher"
+                        }
+                    },
+                    {
+                        "id": "kbk4tjjf92",
+                        "t": "html",
+                        "x": 192,
+                        "y": 192,
+                        "p": {
+                            "code": "<main><small>THUNDER / LOOKS</small><h1>Good morning.</h1><p>Choose another Look on the Plugin node, then run again.</p></main>",
+                            "css": "main{padding:3rem;border-radius:24px;background:var(--surface);border:1px solid var(--border)} small{color:var(--accent);font-weight:bold}h1{font-size:3rem}",
+                            "js": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "kbk4tjjf92",
+                        "b": "d207vovap4",
+                        "port": "content"
+                    }
+                ]
+            },
+            "label": "Day welcome"
+        },
+        {
+            "id": "6oot77j0b4",
+            "t": "codeAsset",
+            "x": 24,
+            "y": 216,
+            "p": {
+                "filename": "extras.css",
+                "code": "/* main */"
+            }
+        },
+        {
+            "id": "4l1bypa4fq",
+            "t": "view",
+            "x": 648,
+            "y": 408,
+            "p": {
+                "file": "welcome",
+                "look": "night"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "npc7a3tgsp",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "Look Switcher"
+                        }
+                    },
+                    {
+                        "id": "p94ncgva4e",
+                        "t": "html",
+                        "x": 192,
+                        "y": 192,
+                        "p": {
+                            "code": "<main><small>THUNDER / LOOKS</small><h1>Good evening.</h1><p>Choose another Look on the Plugin node, then run again.</p></main>",
+                            "css": "main{padding:3rem;border-radius:24px;background:var(--surface);border:1px solid var(--border)} small{color:var(--accent);font-weight:bold}h1{font-size:3rem}",
+                            "js": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "p94ncgva4e",
+                        "b": "npc7a3tgsp",
+                        "port": "content"
+                    }
+                ]
+            },
+            "label": "Night welcome"
+        },
+        {
+            "id": "gup8ptnowa",
+            "t": "codeAsset",
+            "x": 888,
+            "y": 216,
+            "p": {
+                "filename": "extras.css",
+                "code": "/* night */"
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "pmye6r85lu",
+            "b": "nv16r4k112",
+            "port": "in"
+        },
+        {
+            "a": "nv16r4k112",
+            "b": "4pyx7t6jt6",
+            "port": "in"
+        },
+        {
+            "a": "l9rx6km583",
+            "b": "6oot77j0b4",
+            "port": "in"
+        },
+        {
+            "a": "pmye6r85lu",
+            "b": "4l1bypa4fq",
+            "port": "in"
+        },
+        {
+            "a": "4l1bypa4fq",
+            "b": "4pyx7t6jt6",
+            "port": "in"
+        },
+        {
+            "a": "9biv25bxdf",
+            "b": "gup8ptnowa",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

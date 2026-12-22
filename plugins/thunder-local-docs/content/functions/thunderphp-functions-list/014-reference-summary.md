@@ -38,6 +38,8 @@ keywords: ["reference", "summary", "compact", "table", "documented", "helper", "
 - `do_action()` — execute action callbacks
 - `add_filter()` — register filter callback
 - `do_filter()` — execute filter callbacks
+- `has_action()` — check registered or declared actions without loading files
+- `has_filter()` — check registered or declared filters without loading files
 
 **Paths and views**
 
@@ -49,8 +51,8 @@ keywords: ["reference", "summary", "compact", "table", "documented", "helper", "
 
 **Plugins and compatibility**
 
-- `plugin_exists()` — detect an active plugin by id
-- `missing_plugins()` — list missing dependencies
+- `plugin_exists()` — detect an eligible plugin by ID after discovery
+- `missing_plugins()` — list required dependency failures for the current request
 - `outdated_plugins()` — list core-incompatible plugins
 - `show_plugins()` — debug loaded plugin names
 

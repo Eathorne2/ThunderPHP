@@ -26,7 +26,7 @@ The `crop()` method creates an image with exact dimensions by cropping the sourc
 
 ```php
 $image = new \Core\Image();
-$image->crop(ROOTPATH . 'public/uploads/photo.jpg', 300, 300);
+$image->crop('uploads/photo.jpg', 300, 300);
 ```
 
 This creates a square crop, commonly used for avatars.
@@ -37,10 +37,10 @@ This creates a square crop, commonly used for avatars.
 $image = new \Core\Image();
 
 $image->crop(
-	ROOTPATH . 'public/uploads/banner.jpg',
+	'uploads/banner.jpg',
 	1200,
 	630,
-	ROOTPATH . 'public/uploads/banner_card.jpg'
+	'uploads/banner_card.jpg'
 );
 ```
 
@@ -52,10 +52,10 @@ If a portrait photo has the person near the top, `top` may be more useful than `
 $image = new \Core\Image();
 
 $image->crop(
-	ROOTPATH . 'public/uploads/profile.jpg',
+	'uploads/profile.jpg',
 	300,
 	300,
-	ROOTPATH . 'public/uploads/profile_crop.jpg',
+	'uploads/profile_crop.jpg',
 	'top'
 );
 ```

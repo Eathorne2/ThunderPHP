@@ -1,0 +1,253 @@
+{
+    "nodes": [
+        {
+            "id": "v0r0kure6q",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Controller Lab",
+                "id": "controller-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "A tiny request and branch example.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "0tdbyvsuoh",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "highlight": "#ffbb55"
+                }
+            }
+        },
+        {
+            "id": "exgljzw7ie",
+            "t": "route",
+            "x": 288,
+            "y": 192,
+            "p": {
+                "path": "/flow-lab",
+                "method": "GET"
+            }
+        },
+        {
+            "id": "ic52zd4ysb",
+            "t": "controller",
+            "x": 288,
+            "y": 336,
+            "p": {
+                "file": "greeting",
+                "hookVariable": "data"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "v6ixvc4xse",
+                        "t": "start",
+                        "x": 48,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "qxzbwbc6yf",
+                        "t": "requestInput",
+                        "x": 312,
+                        "y": 48,
+                        "p": {
+                            "source": "get",
+                            "key": "mode",
+                            "fallback": "''"
+                        },
+                        "label": "Read mode"
+                    },
+                    {
+                        "id": "bx8e2ak2r2",
+                        "t": "string",
+                        "x": 576,
+                        "y": 48,
+                        "p": {
+                            "text": "friendly"
+                        },
+                        "label": "Friendly option"
+                    },
+                    {
+                        "id": "aen2y6r2sc",
+                        "t": "compare",
+                        "x": 312,
+                        "y": 216,
+                        "p": {
+                            "operator": "==="
+                        },
+                        "label": "Friendly selected?"
+                    },
+                    {
+                        "id": "i6p2poblty",
+                        "t": "ifElse",
+                        "x": 48,
+                        "y": 384,
+                        "p": {},
+                        "label": "Choose greeting"
+                    },
+                    {
+                        "id": "hgbods33ai",
+                        "t": "value",
+                        "x": 48,
+                        "y": 552,
+                        "p": {
+                            "key": "message",
+                            "value": "Hey there! Good to see you."
+                        },
+                        "label": "Warm welcome"
+                    },
+                    {
+                        "id": "wy0618y53g",
+                        "t": "value",
+                        "x": 336,
+                        "y": 552,
+                        "p": {
+                            "key": "message",
+                            "value": "Welcome to the controller lab."
+                        },
+                        "label": "Formal welcome"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "qxzbwbc6yf",
+                        "b": "aen2y6r2sc",
+                        "port": "left",
+                        "out": "result"
+                    },
+                    {
+                        "a": "bx8e2ak2r2",
+                        "b": "aen2y6r2sc",
+                        "port": "right",
+                        "out": "result"
+                    },
+                    {
+                        "a": "aen2y6r2sc",
+                        "b": "i6p2poblty",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "v6ixvc4xse",
+                        "b": "i6p2poblty",
+                        "port": "in"
+                    },
+                    {
+                        "a": "i6p2poblty",
+                        "b": "hgbods33ai",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "i6p2poblty",
+                        "b": "wy0618y53g",
+                        "port": "in",
+                        "out": "false"
+                    }
+                ]
+            },
+            "label": "Choose a greeting"
+        },
+        {
+            "id": "ra4kbqfuyb",
+            "t": "view",
+            "x": 288,
+            "y": 480,
+            "p": {
+                "file": "greeting",
+                "look": "main"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "ay1186oh6n",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "Controller Lab"
+                        }
+                    },
+                    {
+                        "id": "5z2mxke9y6",
+                        "t": "html",
+                        "x": 192,
+                        "y": 240,
+                        "p": {
+                            "code": "<article class=\"welcome\">\n  @include:header@\n  <p>@var:message@</p>\n  <nav>\n    <a href=\"?mode=friendly\">Friendly</a>\n    <a href=\"?mode=formal\">Formal</a>\n  </nav>\n</article>",
+                            "css": ".welcome { padding:3rem; text-align:center; border-radius:18px; background:var(--surface); border:1px solid var(--border); border-top:6px solid var(--highlight) }\n.welcome a { display:inline-block; padding:.6rem 1.3rem; margin:.4rem; color:white; border-radius:10px; background:var(--primary); text-decoration:none }\n.welcome a:last-child { background:var(--secondary) }\n.welcome a:hover { background:var(--accent) }",
+                            "js": ""
+                        },
+                        "label": "Message and links"
+                    },
+                    {
+                        "id": "w0h1wbzhmy",
+                        "t": "heading",
+                        "x": 48,
+                        "y": 48,
+                        "p": {
+                            "text": "Controller Lab",
+                            "level": "h1"
+                        }
+                    },
+                    {
+                        "id": "cyne15u65q",
+                        "t": "variable",
+                        "x": 336,
+                        "y": 48,
+                        "p": {
+                            "key": "message"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "w0h1wbzhmy",
+                        "b": "5z2mxke9y6",
+                        "port": "include:header"
+                    },
+                    {
+                        "a": "cyne15u65q",
+                        "b": "5z2mxke9y6",
+                        "port": "var:message"
+                    },
+                    {
+                        "a": "5z2mxke9y6",
+                        "b": "ay1186oh6n",
+                        "port": "content"
+                    }
+                ]
+            },
+            "label": "Greeting page"
+        }
+    ],
+    "edges": [
+        {
+            "a": "exgljzw7ie",
+            "b": "ic52zd4ysb",
+            "port": "in"
+        },
+        {
+            "a": "exgljzw7ie",
+            "b": "ra4kbqfuyb",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

@@ -30,9 +30,9 @@ Each spec can define:
 ```php
 $image = new \Core\Image();
 
-$image->set_thumbnail_dir(ROOTPATH . 'public/uploads/thumbs/');
+$image->set_thumbnail_dir('uploads/thumbs/');
 
-$result = $image->smart_thumbnail(ROOTPATH . 'public/uploads/photo.jpg', [
+$result = $image->smart_thumbnail('uploads/photo.jpg', [
 	['width' => 100, 'height' => 100, 'mode' => 'crop', 'ext' => 'webp'],
 	['width' => 300, 'height' => 300, 'mode' => 'crop', 'ext' => 'webp'],
 	['width' => 800, 'height' => 450, 'mode' => 'crop', 'ext' => 'webp'],

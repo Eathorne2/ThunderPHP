@@ -17,18 +17,7 @@ if(!defined('IW_PLUGIN_ID'))
 
 function root_path(): string
 {
-
-    if(defined('ROOTPATH'))
-    {
-        return trim((string) ROOTPATH, DIRECTORY_SEPARATOR . '/\\');
-    }
-
-    if(defined('ROOT'))
-    {
-        return trim((string) ROOT, DIRECTORY_SEPARATOR . '/\\');
-    }
-
-    return trim(dirname(__DIR__, 2), DIRECTORY_SEPARATOR . '/\\');
+    return rtrim(defined('ROOTPATH') ? ROOTPATH : dirname(__DIR__, 2), '/\\');
 }
 
 function root_url_path(): string
@@ -72,42 +61,17 @@ function is_installed(): bool
 
 function is_install_route(): bool
 {
-    if(function_exists('page') && page() === 'install')
-    {
-        return true;
-    }
-
-    if(function_exists('URL') && URL(0) === 'install')
-    {
-        return true;
-    }
-
-    $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '';
-    return trim($path, '/') === 'install' || substr(trim($path, '/'), -8) === '/install';
+    return is_route('install.index');
 }
 
 function redirect_to_install(): void
 {
-    if(function_exists('redirect'))
-    {
-        redirect('install');
-        exit;
-    }
-
-    header('Location: ' . root_url_path() . '/install');
-    exit;
+    redirect(route_path('install.index'));
 }
 
 function redirect_to_login(): void
 {
-    if(function_exists('redirect'))
-    {
-        redirect('login');
-        exit;
-    }
-
-    header('Location: ' . root_url_path() . '/login');
-    exit;
+    redirect(has_route('auth.login') ? route_path('auth.login') : 'login');
 }
 
 function ensure_session(): void
@@ -209,7 +173,7 @@ function go_step(int $step): void
 {
     set_step($step);
 
-    $target = 'install?step=' . $step;
+    $target = route_path('install.index') . '?step=' . $step;
 
     if(function_exists('redirect'))
     {

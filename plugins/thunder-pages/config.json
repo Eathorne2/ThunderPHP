@@ -1,0 +1,23 @@
+{
+    "name":"Thunder Pages",
+    "id":"thunder-pages",
+    "type":"Foundation",
+    "version":"1.2.0",
+    "core_requires":"^1.0.0",
+    "description":"A block editor for public pages, reusable sections and shared styles.",
+    "author":"ThunderPHP",
+    "active":true,
+    "look":"main",
+    "index":25,
+    "permissions":[{"name":"Manage Pages and publish code","slug":"pages.manage","group":"Pages","description":"Trusted developers only. Edit all pages, uploads, shared sections and scripts running on this site."}],
+    "dependencies":{"thunder-admin":{"name":"Thunder Admin","version":"1.5.1","required":true}},
+    "callbacks":{"filters":["admin_before_links"]},
+    "routes":{
+        "base":{"default":"pages","api":"page-actions"},
+        "on":["all"],"off":[],
+        "routes":[
+            {"method":"GET","pattern":"/@thunder-admin.admin/@base","name":"pages.index"},
+            {"method":"POST","pattern":"/@thunder-admin.admin/@base/@base.api","name":"pages.action"}
+        ]
+    }
+}

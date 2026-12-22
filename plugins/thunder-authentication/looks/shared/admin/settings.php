@@ -30,7 +30,7 @@ $selectedManifest = auth_look_manifest($selectedLook);
         </div>
     </div>
 
-    <form method="post" action="<?=esc(ROOT . '/admin/auth/settings')?>">
+    <form method="post" action="<?=esc(route_url('auth.admin.settings.update'))?>">
         <?=csrf()?>
         <input type="hidden" name="active_tab" value="<?=esc($activeTab)?>" data-settings-active-tab>
 
@@ -54,7 +54,7 @@ $selectedManifest = auth_look_manifest($selectedLook);
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="th-auth-admin__notice">Routes are registered in <code>config.json</code>: <code>/login</code>, <code>/signup</code>, <code>/account</code>, and <code>/profile/{username}</code>.</div>
+                <div class="th-auth-admin__notice">Routes are registered in <code>config.json</code>: <code>/<?=esc(route_base("@base.login"))?></code>, <code>/<?=esc(route_base("@base.signup"))?></code>, <code>/<?=esc(route_base("@base.account"))?></code>, and <code>/<?=esc(route_base("@base.profile"))?>/{username}</code>.</div>
                 <?php do_action('auth_admin_settings_fields', ['tab' => 'general', 'settings' => $s]); ?>
             </section>
 

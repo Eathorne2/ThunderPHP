@@ -22,28 +22,28 @@ This generates a thumbnail using the internal naming rules. If a thumbnail alrea
 
 ```php
 $image = new \Core\Image();
-$thumb = $image->get_thumbnail(ROOTPATH . 'public/uploads/photo.jpg', 300, 300);
+$thumb = $image->get_thumbnail('uploads/photo.jpg', 300, 300);
 ```
 
 **Resize Mode Thumbnail**
 
 ```php
 $image = new \Core\Image();
-$thumb = $image->get_thumbnail(ROOTPATH . 'public/uploads/photo.jpg', 600, 400, true, 'resize');
+$thumb = $image->get_thumbnail('uploads/photo.jpg', 600, 400, true, 'resize');
 ```
 
 **Contain Mode Thumbnail**
 
 ```php
 $image = new \Core\Image();
-$thumb = $image->get_thumbnail(ROOTPATH . 'public/uploads/logo.png', 400, 300, true, 'contain', [255,255,255]);
+$thumb = $image->get_thumbnail('uploads/logo.png', 400, 300, true, 'contain', [255,255,255]);
 ```
 
 **Choose Output Extension**
 
 ```php
 $image = new \Core\Image();
-$thumb = $image->get_thumbnail(ROOTPATH . 'public/uploads/photo.jpg', 300, 300, true, 'crop', [255,255,255], 'webp');
+$thumb = $image->get_thumbnail('uploads/photo.jpg', 300, 300, true, 'crop', [255,255,255], 'webp');
 ```
 
 **make_thumbnail()**
@@ -54,8 +54,8 @@ If you want full control over the destination path, use `make_thumbnail()`.
 $image = new \Core\Image();
 
 $image->make_thumbnail(
-	ROOTPATH . 'public/uploads/photo.jpg',
-	ROOTPATH . 'public/uploads/thumbs/photo_small.jpg',
+	'uploads/photo.jpg',
+	'uploads/thumbs/photo_small.jpg',
 	300,
 	300,
 	'crop'
@@ -70,8 +70,8 @@ Use `make_thumbnail_as()` when the thumbnail should be saved in a different form
 $image = new \Core\Image();
 
 $image->make_thumbnail_as(
-	ROOTPATH . 'public/uploads/photo.jpg',
-	ROOTPATH . 'public/uploads/thumbs/photo_small.webp',
+	'uploads/photo.jpg',
+	'uploads/thumbs/photo_small.webp',
 	300,
 	300,
 	'crop'

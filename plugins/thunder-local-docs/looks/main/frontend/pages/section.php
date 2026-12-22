@@ -20,7 +20,7 @@
         <?php if (!empty($page['related'])): ?>
             <section class="docs-related"><h2>Related documentation</h2><div>
                 <?php foreach ($page['related'] as $related): ?>
-                    <a href="<?= docs_escape(base_url($related['url'])) ?>"><span><?= docs_escape($related['subtopic']) ?></span><strong><?= docs_escape($related['title']) ?></strong></a>
+                    <a href="<?= docs_escape(docs_url($related['topic_slug'], $related['subtopic_slug'], $related['section_slug'])) ?>"><span><?= docs_escape($related['subtopic']) ?></span><strong><?= docs_escape($related['title']) ?></strong></a>
                 <?php endforeach; ?>
             </div></section>
         <?php endif; ?>

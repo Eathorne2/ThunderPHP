@@ -19,31 +19,41 @@
         }
     ],
     "routes": {
-        "on": ["admin"],
+        "on": [],
         "off": [],
         "routes": [
             {
                 "method": "GET",
-                "pattern": "/admin/thunder-config",
+                "pattern": "/@thunder-admin.admin/@base",
                 "name": "thunder-config.index"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/thunder-config",
+                "pattern": "/@thunder-admin.admin/@base",
                 "name": "thunder-config.save"
             },
             {
                 "method": "POST",
-                "pattern": "/admin/thunder-config/upload-logo",
+                "pattern": "/@thunder-admin.admin/@base/@base.upload",
                 "name": "thunder-config.upload-logo"
             }
-        ]
+        ],
+        "base": {
+            "default": "thunder-config",
+            "upload": "upload-logo"
+        }
     },
     "dependencies": {
         "thunder-admin": {
             "name": "Thunder Admin",
-            "version": "1.0.0",
+            "version": "1.5.1",
             "required": true
         }
+    },
+    "callbacks": {
+        "actions": [],
+        "filters": [
+            "admin_before_links"
+        ]
     }
 }

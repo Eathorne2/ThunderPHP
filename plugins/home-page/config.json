@@ -10,7 +10,7 @@
     "index": 1,
     "routes": {
         "on": [
-            "home"
+            "@base"
         ],
         "off": [],
         "routes": [
@@ -19,7 +19,8 @@
                 "pattern": "/",
                 "name": "home"
             }
-        ]
+        ],
+        "base": "home"
     },
     "dependencies": {}
 }

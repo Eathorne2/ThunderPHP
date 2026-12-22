@@ -20,7 +20,7 @@ add_filter('hook_name', function($data){ return $data; }, 10, '');
 **Main Lifecycle Hooks**
 
 1. `roles`
-2. `permissions`
+2. `permissions` (lifecycle; declare available plugin permissions in `config.json`)
 3. `before_controller`
 4. `controller`
 5. `after_controller`

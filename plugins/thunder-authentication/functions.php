@@ -96,7 +96,14 @@ function auth_get_settings(bool $refresh = false): array
 function auth_setting(string $key, mixed $default = null): mixed
 {
     $settings = auth_get_settings();
-    return $settings[$key] ?? $default;
+    $value = $settings[$key] ?? $default;
+    // Keep the stored setting stable when the settings form is saved after a rename.
+    if ($key === 'login_redirect' || $key === 'logout_redirect') {
+        $route = ['account'=>'auth.account', 'login'=>'auth.login', 'admin'=>'admin.dashboard',
+            'signup'=>'auth.signup', 'logout'=>'auth.logout'][trim((string)$value, '/')] ?? null;
+        if ($route !== null && has_route($route)) return route_path($route);
+    }
+    return $value;
 }
 
 function auth_save_setting(string $key, mixed $value): bool
@@ -158,7 +165,7 @@ function auth_user_has_column(string $column): bool
 }
 
 function auth_user_count(): int
-{
+{ 
     $row = auth_db()->get_row('SELECT COUNT(*) AS total FROM ' . auth_table('users'));
     return is_object($row) ? max(0, (int)($row->total ?? 0)) : 0;
 }
@@ -484,7 +491,7 @@ function auth_current_user_id(): int
 
 function auth_profile_url(object $user): string
 {
-    $url = ROOT . '/profile/' . rawurlencode((string)($user->username ?? ''));
+    $url = base_url(route_base('thunder-authentication.profile') . '/' . rawurlencode((string)($user->username ?? '')));
     $payload = do_filter('auth_user_profile_url', ['url' => $url, 'user' => $user]);
     return is_array($payload) && isset($payload['url']) ? (string)$payload['url'] : $url;
 }
@@ -510,35 +517,25 @@ function auth_role_by_slug(string $slug): object|false
     return auth_db()->get_row('SELECT * FROM ' . auth_table('roles') . ' WHERE slug = :slug LIMIT 1', ['slug' => $slug]);
 }
 
+/** Role-map table is authoritative; auth_users.role is a one-way legacy display mirror. */
 function auth_user_role_rows(int $userId): array
 {
+    if ($userId < 1) {
+        return [];
+    }
     $rows = auth_db()->query('SELECT r.* FROM ' . auth_table('roles') . ' r
         INNER JOIN ' . auth_table('user_roles') . ' urm ON urm.role_id = r.id
         WHERE urm.user_id = :user_id ORDER BY r.name ASC', ['user_id' => $userId]);
-    $roles = is_array($rows) ? $rows : [];
-    if ($userId > 0 && auth_user_has_column('role')) {
-        $legacy = auth_db()->get_row('SELECT role FROM ' . auth_table('users') . ' WHERE id = :id LIMIT 1', ['id' => $userId]);
-        $legacySlug = strtolower(trim((string)($legacy->role ?? '')));
-        if ($legacySlug !== '' && !in_array($legacySlug, array_map(static fn(object $role): string => (string)$role->slug, $roles), true)) {
-            $legacyRole = auth_role_by_slug($legacySlug);
-            if ($legacyRole) {
-                $roles[] = $legacyRole;
-            }
-        }
-    }
-    return $roles;
+    return is_array($rows) ? $rows : [];
 }
 
 function auth_user_role_slugs(int $userId): array
 {
-    $roles = array_map(static fn(object $role): string => (string)$role->slug, auth_user_role_rows($userId));
-    if ($userId > 0 && auth_user_has_column('role')) {
-        $legacy = auth_db()->get_row('SELECT role FROM ' . auth_table('users') . ' WHERE id = :id LIMIT 1', ['id' => $userId]);
-        $legacyRole = strtolower(trim((string)($legacy->role ?? '')));
-        if ($legacyRole !== '') {
-            $roles[] = $legacyRole;
-        }
+    if ($userId < 1) {
+        return [];
     }
+    $roles = array_map(static fn(object $role): string => (string)$role->slug, auth_user_role_rows($userId));
+    // Account #1 is the original protected system administrator.
     if ($userId === 1 && !in_array('admin', $roles, true)) {
         $roles[] = 'admin';
     }
@@ -551,29 +548,29 @@ function auth_user_role_slugs(int $userId): array
 
 function auth_set_user_roles(int $userId, array $roleIdentifiers): bool
 {
+    if ($userId < 1 || !auth_get_user_by_id($userId)) {
+        return false;
+    }
     $ids = [];
     foreach ($roleIdentifiers as $identifier) {
         $role = is_numeric($identifier) ? auth_role_by_id((int)$identifier) : auth_role_by_slug((string)$identifier);
-        if ($role) {
-            $isAdminRole = (string)$role->slug === 'admin';
-            $actorCanAssignAdmin = auth_current_user_id() === 1 || contains_role('admin');
-            $allowed = $userId === 1 && $isAdminRole;
-            if (!$allowed && $isAdminRole && !$actorCanAssignAdmin) {
-                continue;
-            }
-            if (!$allowed) {
-                $payload = do_filter('auth_can_assign_role', [
-                    'allowed' => true, 'role' => $role, 'user' => auth_get_user_by_id($userId), 'actor' => auth_current_user()
-                ]);
-                $allowed = !is_array($payload) || !array_key_exists('allowed', $payload) || (bool)$payload['allowed'];
-            }
-            if ($allowed) {
-                $ids[] = (int)$role->id;
-            }
+        if (!$role) {
+            continue;
+        }
+        $isAdminRole = (string)$role->slug === 'admin';
+        if ($isAdminRole && auth_current_user_id() !== 1 && !contains_role('admin')) {
+            continue;
+        }
+        $payload = do_filter('auth_can_assign_role', [
+            'allowed' => true, 'role' => $role, 'user' => auth_get_user_by_id($userId), 'actor' => auth_current_user()
+        ]);
+        if (!is_array($payload) || !array_key_exists('allowed', $payload) || (bool)$payload['allowed']) {
+            $ids[] = (int)$role->id;
         }
     }
-    $protectCurrentAdmin = $userId === auth_current_user_id() && in_array('admin', auth_user_role_slugs($userId), true);
-    if ($userId === 1 || $protectCurrentAdmin) {
+    // The original account #1 cannot be demoted. Other administrators may be demoted,
+    // including themselves, if an authorized role editor explicitly deselects admin.
+    if ($userId === 1) {
         $admin = auth_role_by_slug('admin');
         if ($admin) {
             $ids[] = (int)$admin->id;
@@ -582,25 +579,42 @@ function auth_set_user_roles(int $userId, array $roleIdentifiers): bool
     $ids = array_values(array_unique($ids));
     if ($ids === []) {
         $default = auth_role_by_slug((string)auth_setting('default_role', 'user'));
+        // Never silently restore admin by using it as the fallback role.
+        if (!$default || (string)$default->slug === 'admin') {
+            $default = auth_role_by_slug('user');
+        }
         if ($default) {
             $ids[] = (int)$default->id;
         }
     }
 
     $db = auth_db();
+    $pdo = $db->getConnection();
     $existing = auth_user_role_rows($userId);
-    $old = array_map(static fn(object $r): int => (int)$r->id, $existing);
-    $db->query('DELETE FROM ' . auth_table('user_roles') . ' WHERE user_id = :user_id', ['user_id' => $userId]);
-    foreach ($ids as $roleId) {
-        $db->query('INSERT IGNORE INTO ' . auth_table('user_roles') . ' (user_id, role_id, created_at)
-            VALUES (:user_id, :role_id, :created_at)', [
+    $oldIds = array_map(static fn(object $r): int => (int)$r->id, $existing);
+    $startedTransaction = $pdo && !$pdo->inTransaction();
+    try {
+        if ($startedTransaction) $pdo->beginTransaction();
+        $db->query('DELETE FROM ' . auth_table('user_roles') . ' WHERE user_id = :user_id', ['user_id' => $userId]);
+        if ($db->has_error) throw new \RuntimeException($db->error ?: 'Cannot clear previous roles.');
+        foreach ($ids as $roleId) {
+            $db->query('INSERT INTO ' . auth_table('user_roles') . ' (user_id, role_id, created_at)
+                VALUES (:user_id, :role_id, :created_at)', [
                 'user_id' => $userId, 'role_id' => $roleId, 'created_at' => date('Y-m-d H:i:s')
             ]);
+            if ($db->has_error) throw new \RuntimeException($db->error ?: 'Cannot assign role.');
+        }
+        auth_sync_primary_role($userId, $db);
+        if ($db->has_error) throw new \RuntimeException($db->error ?: 'Cannot sync legacy role.');
+        if ($startedTransaction && $pdo->inTransaction()) $pdo->commit();
+    } catch (\Throwable $e) {
+        if ($startedTransaction && $pdo->inTransaction()) $pdo->rollBack();
+        error_log('[thunder-authentication] Role update failed for user '.$userId.': '.$e->getMessage());
+        return false;
     }
-
     $newRows = auth_user_role_rows($userId);
     foreach ($newRows as $role) {
-        if (!in_array((int)$role->id, $old, true)) {
+        if (!in_array((int)$role->id, $oldIds, true)) {
             do_action('auth_role_assigned', ['user' => auth_get_user_by_id($userId), 'role' => $role]);
         }
     }
@@ -609,23 +623,30 @@ function auth_set_user_roles(int $userId, array $roleIdentifiers): bool
             do_action('auth_role_removed', ['user' => auth_get_user_by_id($userId), 'role' => $role]);
         }
     }
-
-    auth_sync_primary_role($userId);
-    return !$db->has_error;
+    return true;
 }
 
-function auth_sync_primary_role(int $userId): void
+/** Mirror only the actual mapping into the old single-role column. Never read it back. */
+function auth_sync_primary_role(int $userId, ?\Core\Database $db = null): void
 {
     if (!auth_user_has_column('role')) {
         return;
     }
-    $slugs = auth_user_role_slugs($userId);
-    $primary = in_array('admin', $slugs, true) ? 'admin' : (string)($slugs[0] ?? auth_setting('default_role', 'user'));
-    auth_db()->query('UPDATE ' . auth_table('users') . ' SET role = :role WHERE id = :id', ['role' => $primary, 'id' => $userId]);
+    $db ??= auth_db();
+    $rows = $db->query('SELECT r.slug FROM ' . auth_table('roles') . ' r
+        INNER JOIN ' . auth_table('user_roles') . ' urm ON urm.role_id = r.id
+        WHERE urm.user_id = :user_id ORDER BY r.name ASC', ['user_id' => $userId]);
+    $slugs = is_array($rows) ? array_map(static fn(object $r): string => (string)$r->slug, $rows) : [];
+    $primary = $userId === 1 || in_array('admin', $slugs, true)
+        ? 'admin' : (string)($slugs[0] ?? 'user');
+    $db->query('UPDATE ' . auth_table('users') . ' SET role = :role WHERE id = :id', ['role' => $primary, 'id' => $userId]);
 }
 
 function auth_user_permission_slugs(int $userId): array
 {
+    if ($userId < 1) {
+        return [];
+    }
     if ($userId === 1 || in_array('admin', auth_user_role_slugs($userId), true)) {
         $permissions = ['all'];
     } else {
@@ -653,14 +674,26 @@ function auth_set_role_permissions(int $roleId, array $permissions): bool
 {
     $permissions = array_values(array_unique(array_filter(array_map('strval', $permissions))));
     $db = auth_db();
-    $db->query('DELETE FROM ' . auth_table('role_permissions') . ' WHERE role_id = :role_id', ['role_id' => $roleId]);
-    foreach ($permissions as $permission) {
-        $db->query('INSERT IGNORE INTO ' . auth_table('role_permissions') . ' (role_id, permission_slug, created_at)
-            VALUES (:role_id, :permission_slug, :created_at)', [
+    $pdo = $db->getConnection();
+    $startedTransaction = $pdo && !$pdo->inTransaction();
+    try {
+        if ($startedTransaction) $pdo->beginTransaction();
+        $db->query('DELETE FROM ' . auth_table('role_permissions') . ' WHERE role_id = :role_id', ['role_id' => $roleId]);
+        if ($db->has_error) throw new \RuntimeException($db->error ?: 'Unable to clear previous permissions.');
+        foreach ($permissions as $permission) {
+            $db->query('INSERT INTO ' . auth_table('role_permissions') . ' (role_id, permission_slug, created_at)
+                VALUES (:role_id, :permission_slug, :created_at)', [
                 'role_id' => $roleId, 'permission_slug' => $permission, 'created_at' => date('Y-m-d H:i:s')
             ]);
+            if ($db->has_error) throw new \RuntimeException($db->error ?: 'Unable to save permission: '.$permission);
+        }
+        if ($startedTransaction && $pdo->inTransaction()) $pdo->commit();
+    } catch (\Throwable $e) {
+        if ($startedTransaction && $pdo->inTransaction()) $pdo->rollBack();
+        error_log('[thunder-authentication] Permission update failed for role '.$roleId.': '.$e->getMessage());
+        return false;
     }
-    return !$db->has_error;
+    return true;
 }
 
 function auth_available_permissions(): array
@@ -1061,6 +1094,20 @@ function auth_validate_current_session(): void
         $session->logout();
         return;
     }
+    // The session may have been created before an administrator changed this
+    // user's roles. Refresh its legacy primary-role value to prevent stale
+    // session-based checks from retaining 'admin' after removal.
+    $mapRoles = auth_user_role_slugs($userId);
+    $primary = $userId === 1 || in_array('admin', $mapRoles, true)
+        ? 'admin' : (string)($mapRoles[0] ?? 'user');
+    if (strtolower((string)$session->user('role')) !== $primary) {
+        $user->role = $primary;
+        $session->auth($user, false); // Never regenerate the session ID during an access refresh.
+        // This database field is a compatibility mirror, not a source of permissions.
+        $db = auth_db();
+        $db->query('UPDATE ' . auth_table('users') . ' SET role = :role WHERE id = :id',
+            ['role' => $primary, 'id' => $userId]);
+    }
     if (auth_setting('single_session', '0') !== '1' || session_id() === '') {
         return;
     }
@@ -1087,7 +1134,7 @@ function auth_account_guard(): void
 {
     if (!auth_session()->is_logged_in()) {
         auth_flash('fail', 'Please log in to continue.');
-        redirect('login');
+        redirect(route_path('auth.login'));
         exit;
     }
 }
@@ -1097,12 +1144,12 @@ function auth_admin_guard(string $permission): void
     $session = auth_session();
     if (!$session->is_logged_in()) {
         auth_flash('fail', 'Please log in to continue.');
-        redirect('login');
+        redirect(route_path('auth.login'));
         exit;
     }
     if ((int)$session->user('id') !== 1 && !contains_role('admin') && !user_can($permission)) {
         auth_flash('fail', 'You do not have permission to access that page.');
-        redirect('admin');
+        redirect(route_path('admin.dashboard'));
         exit;
     }
 }

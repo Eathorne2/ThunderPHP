@@ -8,102 +8,40 @@ source_id: 134
 keywords: ["file", "generators", "reference", "generator", "commands", "create", "controllers", "models", "views", "migrations", "pagers", "validators", "command", "line", "tool", "thunder", "cli", "usage", "overview", "available", "general", "behavior", "controller", "generation"]
 ---
 
-**Overview**
+## Available generators
 
-Thunder provides a family of `make:*` commands for generating files inside a plugin. These commands use stub templates and write the generated files into the correct plugin folders.
-
-**Available generator commands**
-
-```php
-php thunder make:controller <plugin> <name>
-php thunder make:model <plugin> <name>
-php thunder make:migration <plugin> <name>
-php thunder make:pager <plugin> <name>
-php thunder make:validator <plugin> <name>
-php thunder make:view <plugin> <name>
-```
-
-**General behavior**
-
-All generator commands:
-
-- require a plugin name
-- require a file or class name
-- create missing folders if necessary
-- use sample stub files when available
-
-**Controller generation**
-
-```php
-php thunder make:controller blog admin/posts
-```
-
-This allows nested paths. If the name contains folders, Thunder creates the subfolder first, then writes the controller file there.
-
-**Model generation**
-
-```php
-php thunder make:model blog post
-```
-
-Model files are automatically uppercased on the first letter:
-
-```php
-plugins/blog/models/Post.php
-```
-
-**Migration generation**
-
-```php
+```sh
+php thunder make:controller blog frontend/posts
+php thunder make:model blog Post --table=posts
 php thunder make:migration blog create-posts-table
+php thunder make:pager blog PostPager
+php thunder make:validator blog PostValidator
+php thunder make:view blog frontend/posts
 ```
 
-Migration filenames are timestamp-prefixed automatically:
+The plugin must already exist. Controller paths are relative to `controllers/`, and view paths are relative to the configured active look, e.g. `looks/main/frontend/posts.php`. An explicit active-look prefix like `main/frontend/posts` is also accepted. Existing files are not overwritten. Classes live in the flat `models/` folder, with the namespace from the plugin entry file where available. Class filenames match class names, with hyphens converted to underscores.
 
-```php
-plugins/blog/migrations/2026-04-21_153000_create-posts-table.php
+## Default model methods
+
+Models extend the current `Model\Model` class and use instance properties for their table, insert allowlist and update allowlist. Insert, update and upsert enforce the allowlists. Generated models have the same common methods as Thunder Visual IDE:
+
+- `prepareInsertData($fields)` and `prepareUpdateData($fields)`
+- `getAll()`, `findById($id)`, `getLatest($limit)`
+- `getPage($perPage, $page)`, `countAll()`
+- `createRecord($fields)`, `updateById($id, $fields)`, `deleteById($id)`
+- `getAllOrdered($orderBy, $direction, $limit, $offset)`
+
+The starter schema uses an integer `id`, `name`, `description` and `date_created`. Adapt the allowlists and the sortable columns to your actual schema. These methods do not automatically enforce authorization or record/tenant ownership.
+
+The model table defaults to its lowercase class name with a trailing s when needed. For a migration named `create-posts-table`, the inferred table is `posts`. Use `--table=your_table` for either generator to specify the exact table name. Migrations use timestamped filenames and the CLI-compatible migration class name.
+
+## Generate and connect a controller or view
+
+A standalone file is not automatically connected to a hook. To create and register it at once:
+
+```sh
+php thunder make:controller blog frontend/posts --hook=controller --route=blog.index
+php thunder make:view blog frontend/posts --hook=view --route=blog.index
 ```
 
-This is important because migration execution order is based on filename sorting.
-
-**View generation**
-
-```php
-php thunder make:view blog frontend/post-list
-```
-
-Views can also be placed inside nested folders when the name includes a path.
-
-**How class names are built**
-
-The CLI sanitizes the provided name before generating classes. It:
-
-- removes unsupported characters
-- converts hyphens to underscores
-- uppercases the first letter
-
-So a name like:
-
-```php
-user-profile
-```
-
-becomes a class name like:
-
-```php
-User_profile
-```
-
-**Practical recipe**
-
-```php
-// Generate a full starting set for a plugin
-php thunder make:controller shop products
-php thunder make:model shop product
-php thunder make:migration shop create-products-table
-php thunder make:view shop admin/products
-```
-
-**Important limitation**
-
-These commands generate files only. They do not automatically wire the files into plugin hooks or routes. After generation, you still need to connect the code to your plugin's runtime behavior.
+Use a named route already present in config.json. See the **make:hook and lazy callbacks** section for attaching existing files and generating action and filter callbacks.

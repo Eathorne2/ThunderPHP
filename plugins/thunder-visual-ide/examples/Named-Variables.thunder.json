@@ -1,0 +1,475 @@
+{
+    "nodes": [
+        {
+            "id": "3a4l4ks0bh",
+            "t": "plugin",
+            "x": 24,
+            "y": 24,
+            "p": {
+                "name": "Form Studio",
+                "id": "form-studio",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Validation and pagination demo.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "888a2u4ygk",
+            "t": "look",
+            "x": 864,
+            "y": 24,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "kv0mq8ay0r",
+            "t": "route",
+            "x": 312,
+            "y": 24,
+            "p": {
+                "path": "/form-studio",
+                "method": "GET",
+                "routeName": ""
+            }
+        },
+        {
+            "id": "xpsghdtolv",
+            "t": "route",
+            "x": 576,
+            "y": 24,
+            "p": {
+                "path": "/form-studio",
+                "method": "POST",
+                "routeName": ""
+            }
+        },
+        {
+            "id": "686xks4yxh",
+            "t": "controller",
+            "x": 24,
+            "y": 240,
+            "p": {
+                "file": "listing",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "8s8r9d6u5b",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "adjli669i0",
+                        "t": "pager",
+                        "x": 192,
+                        "y": 216,
+                        "p": {
+                            "limit": "10",
+                            "extras": "2",
+                            "total": "120",
+                            "pageKey": "pager"
+                        },
+                        "variables": {
+                            "pager": "pages",
+                            "offset": "skip",
+                            "limit": "take",
+                            "page": "currentPage"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "8s8r9d6u5b",
+                        "b": "adjli669i0",
+                        "port": "in"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "zi78d9u2w8",
+            "t": "controller",
+            "x": 576,
+            "y": 240,
+            "p": {
+                "file": "check",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "q4zacr32vl",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "gpy9smg0at",
+                        "t": "requestInput",
+                        "x": 528,
+                        "y": 48,
+                        "p": {
+                            "source": "post",
+                            "key": "",
+                            "fallback": "null"
+                        },
+                        "variables": {
+                            "result": "posted"
+                        }
+                    },
+                    {
+                        "id": "5jh2zvjpis",
+                        "t": "csrfVerify",
+                        "x": 192,
+                        "y": 216,
+                        "p": {
+                            "sessionKey": "csrf"
+                        }
+                    },
+                    {
+                        "id": "5phsvds8zq",
+                        "t": "validateForm",
+                        "x": 192,
+                        "y": 408,
+                        "p": {
+                            "formId": "7xcs7k91cb:7jr6qj4mgk",
+                            "errorsKey": "errors",
+                            "valuesKey": "old"
+                        },
+                        "variables": {
+                            "rules": "rules",
+                            "valid": "ok",
+                            "validator": "validator",
+                            "errors": "errors"
+                        }
+                    },
+                    {
+                        "id": "zrwurman4d",
+                        "t": "value",
+                        "x": 600,
+                        "y": 312,
+                        "p": {
+                            "key": "notice",
+                            "value": "Refresh and try again."
+                        }
+                    },
+                    {
+                        "id": "coquqy2f5s",
+                        "t": "value",
+                        "x": 48,
+                        "y": 696,
+                        "p": {
+                            "key": "notice",
+                            "value": "Your details passed validation."
+                        }
+                    },
+                    {
+                        "id": "ifqwnd990e",
+                        "t": "value",
+                        "x": 432,
+                        "y": 696,
+                        "p": {
+                            "key": "notice",
+                            "value": "Please correct the fields below."
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "q4zacr32vl",
+                        "b": "5jh2zvjpis",
+                        "port": "in"
+                    },
+                    {
+                        "a": "gpy9smg0at",
+                        "b": "5jh2zvjpis",
+                        "port": "data",
+                        "out": "result"
+                    },
+                    {
+                        "a": "5jh2zvjpis",
+                        "b": "5phsvds8zq",
+                        "port": "in",
+                        "out": "pass"
+                    },
+                    {
+                        "a": "gpy9smg0at",
+                        "b": "5phsvds8zq",
+                        "port": "data",
+                        "out": "result"
+                    },
+                    {
+                        "a": "5jh2zvjpis",
+                        "b": "zrwurman4d",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "5phsvds8zq",
+                        "b": "coquqy2f5s",
+                        "port": "in",
+                        "out": "pass"
+                    },
+                    {
+                        "a": "5phsvds8zq",
+                        "b": "ifqwnd990e",
+                        "port": "in",
+                        "out": "fail"
+                    }
+                ],
+                "variables": {
+                    "request": "req"
+                }
+            }
+        },
+        {
+            "id": "7xcs7k91cb",
+            "t": "view",
+            "x": 312,
+            "y": 456,
+            "p": {
+                "file": "signup",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "1oppgel013",
+                        "t": "output",
+                        "x": 336,
+                        "y": 960,
+                        "p": {
+                            "title": "Form Studio"
+                        }
+                    },
+                    {
+                        "id": "7jr6qj4mgk",
+                        "t": "form",
+                        "x": 336,
+                        "y": 408,
+                        "p": {
+                            "action": "",
+                            "method": "POST",
+                            "button": "Check details"
+                        },
+                        "label": "Signup"
+                    },
+                    {
+                        "id": "wmawrhcm5e",
+                        "t": "input",
+                        "x": 72,
+                        "y": 120,
+                        "p": {
+                            "label": "First name",
+                            "name": "firstname",
+                            "type": "text",
+                            "defaultValue": "old.firstname",
+                            "errorKey": "errors.firstname",
+                            "width": "12",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "min",
+                                    "param": "2",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "alpha",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ]
+                        },
+                        "variables": {
+                            "error": "fieldError"
+                        }
+                    },
+                    {
+                        "id": "df85uu2npj",
+                        "t": "input",
+                        "x": 576,
+                        "y": 120,
+                        "p": {
+                            "label": "Email address",
+                            "name": "email",
+                            "type": "email",
+                            "defaultValue": "old.email",
+                            "errorKey": "errors.email",
+                            "width": "12",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "email",
+                                    "param": "",
+                                    "message": "Enter a valid email address.",
+                                    "custom": ""
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "ria7f6i9qg",
+                        "t": "html",
+                        "x": 336,
+                        "y": 720,
+                        "p": {
+                            "code": "<main>\n <h1>Form Studio</h1>\n <p>@var:notice@</p>\n @include:signup@\n <h2>One pager, two styles</h2>\n @include:pages@\n</main>",
+                            "css": "main{max-width:620px;margin:auto} h2{font-size:1.1rem;margin-top:2rem}small{color:#bd4148} input{width:100%}",
+                            "js": ""
+                        }
+                    },
+                    {
+                        "id": "lsuuuqyxs5",
+                        "t": "viewPager",
+                        "x": 72,
+                        "y": 480,
+                        "p": {
+                            "key": "pager",
+                            "template": "inherit"
+                        },
+                        "variables": {
+                            "display": "navigation"
+                        }
+                    },
+                    {
+                        "id": "q1mqc71jxc",
+                        "t": "viewPager",
+                        "x": 624,
+                        "y": 552,
+                        "p": {
+                            "key": "pager",
+                            "template": "ks3guvj0t7"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "wmawrhcm5e",
+                        "b": "7jr6qj4mgk",
+                        "port": "content"
+                    },
+                    {
+                        "a": "df85uu2npj",
+                        "b": "7jr6qj4mgk",
+                        "port": "content"
+                    },
+                    {
+                        "a": "7jr6qj4mgk",
+                        "b": "ria7f6i9qg",
+                        "port": "include:signup"
+                    },
+                    {
+                        "a": "ria7f6i9qg",
+                        "b": "1oppgel013",
+                        "port": "content"
+                    },
+                    {
+                        "a": "lsuuuqyxs5",
+                        "b": "ria7f6i9qg",
+                        "port": "include:pages"
+                    },
+                    {
+                        "a": "q1mqc71jxc",
+                        "b": "ria7f6i9qg",
+                        "port": "include:pages"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "4k3v3g5k1n",
+            "t": "pagination",
+            "x": 888,
+            "y": 240,
+            "p": {
+                "file": "pills",
+                "design": "Pills"
+            }
+        },
+        {
+            "id": "ks3guvj0t7",
+            "t": "pagination",
+            "x": 888,
+            "y": 456,
+            "p": {
+                "file": "lines",
+                "design": "Underline"
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "888a2u4ygk",
+            "b": "4k3v3g5k1n",
+            "port": "in"
+        },
+        {
+            "a": "888a2u4ygk",
+            "b": "ks3guvj0t7",
+            "port": "in"
+        },
+        {
+            "a": "kv0mq8ay0r",
+            "b": "686xks4yxh",
+            "port": "in"
+        },
+        {
+            "a": "xpsghdtolv",
+            "b": "686xks4yxh",
+            "port": "in"
+        },
+        {
+            "a": "xpsghdtolv",
+            "b": "zi78d9u2w8",
+            "port": "in"
+        },
+        {
+            "a": "kv0mq8ay0r",
+            "b": "7xcs7k91cb",
+            "port": "in"
+        },
+        {
+            "a": "xpsghdtolv",
+            "b": "7xcs7k91cb",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

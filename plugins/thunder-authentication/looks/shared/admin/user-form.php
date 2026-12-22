@@ -6,7 +6,7 @@ defined('ROOTPATH') or die('Direct script access denied');
 
 $user = $editing_user;
 $isEdit = (bool)$user;
-$action = $isEdit ? ROOT . '/admin/auth/users/' . $user->id : ROOT . '/admin/auth/users/create';
+$action = $isEdit ? route_url('auth.admin.users.update', ['id' => $user->id]) : route_url('auth.admin.users.store');
 $selectedRoles = $isEdit ? $editing_user_roles : [];
 $canManageStatus = auth_current_user_id() === 1 || user_can('auth.disable_users');
 $canAssignRoles = auth_current_user_id() === 1 || user_can('auth.assign_roles');
@@ -17,7 +17,7 @@ do_action('auth_admin_before_user', ['user' => $user]);
 <div class="th-auth-admin">
     <div class="th-auth-admin__header">
         <div>
-            <a class="th-auth-admin__back" href="<?=esc(ROOT . '/admin/auth/users')?>"><i class="fa-solid fa-arrow-left"></i> Users</a>
+            <a class="th-auth-admin__back" href="<?=esc(route_url('auth.admin.users'))?>"><i class="fa-solid fa-arrow-left"></i> Users</a>
             <h1 class="th-auth-admin__title"><?=$isEdit ? 'Edit user' : 'Create user'?></h1>
             <p class="th-auth-admin__subtitle"><?=$isEdit ? 'Update account details, status, roles, and custom fields.' : 'Create a new account and assign its initial access.'?></p>
         </div>
@@ -103,13 +103,24 @@ do_action('auth_admin_before_user', ['user' => $user]);
                 <div class="th-auth-admin__section-head">
                     <h2>Roles</h2>
                     <p>Permissions are combined across all selected roles.</p>
+                    <?php if ($isEdit && (int)$user->id === 1): ?>
+                        <p>The original system administrator (user #1) always retains Administrator access.</p>
+                    <?php endif; ?>
                 </div>
+                <?php if ($isEdit): ?>
+                    <p class="th-auth-admin__help">Effective database permissions: <?=esc((string)count($editing_user_permissions ?? []))?>
+                        <?php if (in_array('all', $editing_user_permissions ?? [], true)): ?> (full administrator access)<?php endif; ?>.
+                        <?php if (!empty($editing_user_permissions) && !in_array('all', $editing_user_permissions, true)): ?>
+                            <details><summary>View granted permissions</summary><small><?=esc(implode(', ', $editing_user_permissions))?></small></details>
+                        <?php endif; ?>
+                    </p>
+                <?php endif; ?>
                 <input type="hidden" name="roles[]" value="">
                 <div class="th-auth-admin__checks">
                     <?php foreach ($available_roles as $role): ?>
                         <?php $roleDefault = in_array((string)$role->slug, $selectedRoles, true) ? (string)$role->id : ''; ?>
                         <label class="th-auth-admin__check">
-                            <input type="checkbox" name="roles[]" value="<?=esc((string)$role->id)?>" <?=old_checked('roles', (string)$role->id, $roleDefault)?> <?=$canAssignRoles && ((string)$role->slug !== 'admin' || $canAssignAdminRole) ? '' : 'disabled'?>>
+                            <input type="checkbox" name="roles[]" value="<?=esc((string)$role->id)?>" <?=old_checked('roles', (string)$role->id, $roleDefault)?> <?=$canAssignRoles && ((string)$role->slug !== 'admin' || $canAssignAdminRole) && !($isEdit && (int)$user->id === 1 && (string)$role->slug === 'admin') ? '' : 'disabled'?>>
                             <span>
                                 <strong><?=esc((string)$role->name)?></strong>
                                 <small><?=esc((string)$role->description)?></small>
@@ -127,12 +138,12 @@ do_action('auth_admin_before_user', ['user' => $user]);
 
             <?php if ($isEdit && (int)$user->id !== 1): ?>
                 <?php if (auth_current_user_id() === 1 || user_can('auth.disable_users')): ?>
-                    <button class="th-auth-admin__button th-auth-admin__button--warning th-auth-admin__button--block" type="submit" formaction="<?=esc(ROOT . '/admin/auth/users/' . $user->id . '/toggle')?>">
+                    <button class="th-auth-admin__button th-auth-admin__button--warning th-auth-admin__button--block" type="submit" formaction="<?=esc(route_url('auth.admin.users.toggle', ['id' => $user->id]))?>">
                         <i class="fa-solid fa-ban"></i> <?=$user->status === 'disabled' ? 'Reactivate' : 'Disable'?> user
                     </button>
                 <?php endif; ?>
                 <?php if ((auth_current_user_id() === 1 || user_can('auth.delete_users')) && (int)$user->id !== auth_current_user_id()): ?>
-                    <button class="th-auth-admin__button th-auth-admin__button--danger th-auth-admin__button--block" type="submit" formaction="<?=esc(ROOT . '/admin/auth/users/' . $user->id . '/delete')?>" data-confirm="Delete this user permanently?">
+                    <button class="th-auth-admin__button th-auth-admin__button--danger th-auth-admin__button--block" type="submit" formaction="<?=esc(route_url('auth.admin.users.delete', ['id' => $user->id]))?>" data-confirm="Delete this user permanently?">
                         <i class="fa-solid fa-trash"></i> Delete user
                     </button>
                 <?php endif; ?>

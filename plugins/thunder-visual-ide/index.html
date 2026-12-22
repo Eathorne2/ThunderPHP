@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thunder Visual IDE</title><link rel="stylesheet" href="./assets/studio.css"></head>
+<body>
+<header><strong><i id="brand"></i>Thunder <span>Visual IDE</span></strong><div id="project"></div><small id="status"></small>
+<nav id="tools"></nav><input hidden type="file" accept=".json" id="file"></header>
+<main>
+<aside id="left"><div class="row"><h2>Library</h2><button data-act="expand" title="Expand library" id="expand"></button></div>
+<div id="tabs"></div><input id="search" placeholder="Search nodes…" type="search" aria-label="Search library"><div id="library"></div><footer id="hint"></footer></aside>
+<section><div class="path"><div id="crumb"></div><details id="paths"><summary></summary><div></div></details></div>
+<div id="viewport"><div id="canvas"></div></div>
+<div id="zoom"></div>
+<div id="dockSpace" aria-hidden="true"></div>
+<div id="dock"><div class="row"><b id="caption"></b><div id="docktools"></div></div><pre id="source"></pre></div>
+</section>
+<aside id="right"><div id="rightHeader" class="row"><h2>Properties</h2><button id="clear" data-act="clear" title="Deselect"></button></div><div id="props"></div></aside>
+</main>
+<dialog><div class="row"><h2 id="title"></h2><button data-act="close" id="close" title="Close"></button></div><div id="body"></div></dialog>
+<dialog id="picker" aria-label="Node library"><div id="pickerToast" role="status" aria-live="polite"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="./assets/graph.js"></script><script src="./assets/compiler.js"></script><script src="./assets/architecture.js"></script><div id="menu" hidden></div><script src="./assets/controller.js"></script><script src="./assets/forms.js"></script><script src="./assets/code.js"></script><script src="./assets/methods.js"></script><script src="./assets/uploads.js"></script><script src="./assets/views.js"></script><script src="./assets/workspace.js"></script><script src="./assets/studio.js"></script></body></html>

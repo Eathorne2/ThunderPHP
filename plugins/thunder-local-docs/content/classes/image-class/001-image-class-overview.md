@@ -54,7 +54,7 @@ use \Core\Image;
 
 $image = new Image();
 
-$image->resize(ROOTPATH . 'public/uploads/photo.jpg', 1200);
+$image->resize('uploads/photo.jpg', 1200);
 ```
 
 **When To Use Resize, Crop, or Contain**

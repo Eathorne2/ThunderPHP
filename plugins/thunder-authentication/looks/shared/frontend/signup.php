@@ -18,7 +18,7 @@ do_action('auth_before_signup_page');
         <div class="th-auth-card th-auth-card--wide">
             <?php require plugin_path('looks/shared/frontend/_messages.php'); ?>
             <?php do_action('auth_before_signup_form'); ?>
-            <form class="th-auth-form" method="post" action="<?=esc(ROOT . '/signup')?>" enctype="multipart/form-data">
+            <form class="th-auth-form" method="post" action="<?=esc(route_url('auth.signup.submit'))?>" enctype="multipart/form-data">
                 <?=csrf()?>
                 <?php do_action('auth_signup_form_start'); ?>
                 <div class="th-auth-heading">
@@ -62,7 +62,7 @@ do_action('auth_before_signup_page');
                 <?php do_action('auth_signup_form_end'); ?>
             </form>
             <?php do_action('auth_after_signup_form'); ?>
-            <p class="th-auth-switch">Already registered? <a class="th-auth-link" href="<?=esc(ROOT . '/login')?>">Log in</a></p>
+            <p class="th-auth-switch">Already registered? <a class="th-auth-link" href="<?=esc(route_url('auth.login'))?>">Log in</a></p>
         </div>
     </div>
 </section>

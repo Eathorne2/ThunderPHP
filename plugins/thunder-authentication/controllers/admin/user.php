@@ -44,7 +44,7 @@ if (is_route('auth.admin.users.store')) {
     $post = auth_request()->post();
     if (!is_array($post) || !csrf_verify($post)) {
         auth_flash('fail', 'Your session expired. Please try again.');
-        redirect('admin/auth/users/create');
+        redirect(route_path('auth.admin.users.create'));
         exit;
     }
     $errors = controller_user_validate($post);
@@ -54,7 +54,7 @@ if (is_route('auth.admin.users.store')) {
     $errors = array_merge($errors, auth_validate_field_values($fields, $post));
     if ($errors !== []) {
         auth_flash('fail', implode('<br>', $errors));
-        redirect('admin/auth/users/create');
+        redirect(route_path('auth.admin.users.create'));
         exit;
     }
     try {
@@ -69,11 +69,11 @@ if (is_route('auth.admin.users.store')) {
         auth_audit('auth.admin_user_created', 'User created by an administrator.', $userId, ['actor' => auth_current_user_id()]);
     } catch (\Throwable $e) {
         auth_flash('fail', $e->getMessage());
-        redirect('admin/auth/users/create');
+        redirect(route_path('auth.admin.users.create'));
         exit;
     }
     auth_flash('success', 'User created successfully.');
-    redirect('admin/auth/users/' . $userId);
+    redirect(route_path('auth.admin.users.edit', ['id' => $userId]));
     exit;
 }
 
@@ -81,7 +81,7 @@ $userId = (int)get_param('id');
 $user = auth_get_user_by_id($userId);
 if (!$user) {
     auth_flash('fail', 'User not found.');
-    redirect('admin/auth/users');
+    redirect(route_path('auth.admin.users'));
     exit;
 }
 
@@ -90,6 +90,7 @@ if (is_route('auth.admin.users.edit')) {
     set_value([
         'editing_user' => $user,
         'editing_user_roles' => auth_user_role_slugs($userId),
+        'editing_user_permissions' => auth_user_permission_slugs($userId),
         'available_roles' => auth_all_roles(),
         'admin_user_fields' => auth_fields_for_context('admin', $userId, auth_current_user()),
     ]);
@@ -99,7 +100,7 @@ if (is_route('auth.admin.users.edit')) {
 $post = auth_request()->post();
 if (!is_array($post) || !csrf_verify($post)) {
     auth_flash('fail', 'Your session expired. Please try again.');
-    redirect('admin/auth/users/' . $userId);
+    redirect(route_path('auth.admin.users.edit', ['id' => $userId]));
     exit;
 }
 
@@ -110,7 +111,7 @@ if (is_route('auth.admin.users.update')) {
     ]);
     if (is_array($editPayload) && empty($editPayload['allowed'])) {
         auth_flash('fail', (string)($editPayload['message'] ?? 'That user cannot be edited.'));
-        redirect('admin/auth/users/' . $userId);
+        redirect(route_path('auth.admin.users.edit', ['id' => $userId]));
         exit;
     }
     $errors = controller_user_validate($post, $userId);
@@ -126,7 +127,7 @@ if (is_route('auth.admin.users.update')) {
     }
     if ($errors !== []) {
         auth_flash('fail', implode('<br>', $errors));
-        redirect('admin/auth/users/' . $userId);
+        redirect(route_path('auth.admin.users.edit', ['id' => $userId]));
         exit;
     }
 
@@ -151,13 +152,17 @@ if (is_route('auth.admin.users.update')) {
         'bio' => trim((string)($post['bio'] ?? '')), 'status' => $status,
     ]);
     if (auth_current_user_id() === 1 || user_can('auth.assign_roles')) {
-        auth_set_user_roles($userId, (array)($post['roles'] ?? []));
+        if (!auth_set_user_roles($userId, (array)($post['roles'] ?? []))) {
+            auth_flash('fail', 'Unable to save role assignments. Check the PHP error log.');
+            redirect(route_path('auth.admin.users.edit', ['id' => $userId]));
+            exit;
+        }
     }
     try {
         auth_save_field_values($userId, $fields, $post, 'admin');
     } catch (\Throwable $e) {
         auth_flash('fail', $e->getMessage());
-        redirect('admin/auth/users/' . $userId);
+        redirect(route_path('auth.admin.users.edit', ['id' => $userId]));
         exit;
     }
     if ($status === 'active' && $user->status === 'pending') {
@@ -171,7 +176,7 @@ if (is_route('auth.admin.users.update')) {
     }
     auth_audit('auth.admin_user_updated', 'User updated by an administrator.', $userId, ['actor' => auth_current_user_id()]);
     auth_flash('success', 'User updated successfully.');
-    redirect('admin/auth/users/' . $userId);
+    redirect(route_path('auth.admin.users.edit', ['id' => $userId]));
     exit;
 }
 
@@ -179,7 +184,7 @@ if (is_route('auth.admin.users.toggle')) {
     auth_admin_guard('auth.disable_users');
     if ($userId === 1 || $userId === auth_current_user_id()) {
         auth_flash('fail', 'That account cannot be disabled here.');
-        redirect('admin/auth/users/' . $userId);
+        redirect(route_path('auth.admin.users.edit', ['id' => $userId]));
         exit;
     }
     $status = $user->status === 'disabled' ? 'active' : 'disabled';
@@ -191,7 +196,7 @@ if (is_route('auth.admin.users.toggle')) {
     auth_db()->query('DELETE FROM ' . auth_table('remember_tokens') . ' WHERE user_id = :user_id', ['user_id' => $userId]);
     do_action($status === 'disabled' ? 'auth_user_disabled' : 'auth_user_enabled', ['user' => auth_get_user_by_id($userId)]);
     auth_flash('success', $status === 'disabled' ? 'User disabled.' : 'User reactivated.');
-    redirect('admin/auth/users/' . $userId);
+    redirect(route_path('auth.admin.users.edit', ['id' => $userId]));
     exit;
 }
 
@@ -199,15 +204,15 @@ if (is_route('auth.admin.users.delete')) {
     auth_admin_guard('auth.delete_users');
     if ($userId === auth_current_user_id()) {
         auth_flash('fail', 'You cannot delete your own account.');
-        redirect('admin/auth/users/' . $userId);
+        redirect(route_path('auth.admin.users.edit', ['id' => $userId]));
         exit;
     }
     if (!auth_delete_user($userId)) {
         auth_flash('fail', 'The user could not be deleted. Another plugin may have blocked the deletion.');
-        redirect('admin/auth/users/' . $userId);
+        redirect(route_path('auth.admin.users.edit', ['id' => $userId]));
         exit;
     }
     auth_flash('success', 'User deleted.');
-    redirect('admin/auth/users');
+    redirect(route_path('auth.admin.users'));
     exit;
 }

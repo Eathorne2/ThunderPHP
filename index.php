@@ -106,6 +106,10 @@ if(empty($PLUGINS)){
 }
 
 \Core\load_plugins($PLUGINS);
+if (!empty($APP['plugin_bootstrap_error'])) {
+    \Core\render_plugin_bootstrap_error($APP['plugin_bootstrap_error']);
+    exit;
+}
 
 /*
  *---------------------------------------------------------------

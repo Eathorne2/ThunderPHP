@@ -1,0 +1,240 @@
+{
+    "nodes": [
+        {
+            "id": "3d7bh6gbce",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Controller HTML Lab",
+                "id": "controller-html-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Build a receipt with data ports and pass the resulting HTML into a function.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "ubse89hwsa",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#116759",
+                    "background": "#eaf1f0",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#17354b",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "v53ecwdvi0",
+            "t": "route",
+            "x": 312,
+            "y": 216,
+            "p": {
+                "path": "/controller-html-lab",
+                "method": "GET",
+                "routeName": "controller-html-lab.receipt"
+            }
+        },
+        {
+            "id": "57qluzqnzx",
+            "t": "controller",
+            "x": 168,
+            "y": 408,
+            "p": {
+                "file": "receipt",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "17tpncybu2",
+                        "t": "start",
+                        "x": 648,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "8wfd09tpkj",
+                        "t": "string",
+                        "x": 24,
+                        "y": 48,
+                        "p": {
+                            "text": "Kunda & Co."
+                        },
+                        "label": "Customer",
+                        "variables": {
+                            "result": "customer"
+                        }
+                    },
+                    {
+                        "id": "r2lifk1rec",
+                        "t": "number",
+                        "x": 312,
+                        "y": 48,
+                        "p": {
+                            "number": "1250"
+                        },
+                        "label": "Amount in kwacha",
+                        "variables": {
+                            "result": "amount"
+                        }
+                    },
+                    {
+                        "id": "dwhvwvh1s3",
+                        "t": "html",
+                        "x": 312,
+                        "y": 240,
+                        "p": {
+                            "code": "<div class=\"line\">Website hosting <b>K@var:amount@</b></div>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Payment details",
+                        "variables": {
+                            "html": "details"
+                        }
+                    },
+                    {
+                        "id": "3qc4iat2zg",
+                        "t": "html",
+                        "x": 168,
+                        "y": 456,
+                        "p": {
+                            "code": "<main class=\"receipt\">\n  <p class=\"eyebrow\">NORTHLINE &nbsp; / &nbsp; RECEIPT 0042</p>\n  <h1>Payment received</h1>\n  <p>Thank you, <strong>@var:customer@</strong>.</p>\n  @include:details@\n  <p class=\"stamp\">PAID</p>\n</main>",
+                            "css": "body { background:var(--background); color:var(--secondary); font:16px/1.55 system-ui,sans-serif; margin:0; }\n.receipt { max-width:480px; margin:12vh auto; padding:clamp(24px,5vw,48px); background:#fff; border-radius:22px; box-shadow:0 20px 60px #17354b12; }\n.eyebrow,.stamp { color:var(--primary); font-size:12px; font-weight:750; letter-spacing:1.5px; }\n.line { border-top:1px dashed #aabfba; border-bottom:1px dashed #aabfba; margin:32px 0; padding:22px 0; display:flex; justify-content:space-between; gap:12px; }\n.stamp { display:inline-block; border:2px solid; padding:4px 16px; transform:rotate(-4deg); }",
+                            "js": ""
+                        },
+                        "label": "Receipt layout",
+                        "variables": {
+                            "html": "receipt"
+                        }
+                    },
+                    {
+                        "id": "c5zfnfa858",
+                        "t": "setExpression",
+                        "x": 648,
+                        "y": 672,
+                        "p": {
+                            "variable": "html",
+                            "expression": "'<p>Receipt unavailable.</p>'"
+                        },
+                        "label": "Store as $html"
+                    },
+                    {
+                        "id": "vuvmymc9g5",
+                        "t": "invoke",
+                        "x": 648,
+                        "y": 888,
+                        "p": {
+                            "functionId": "cqjxdgghqk",
+                            "args": "",
+                            "result": ""
+                        },
+                        "label": "Pass HTML to function"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "17tpncybu2",
+                        "b": "c5zfnfa858",
+                        "port": "in"
+                    },
+                    {
+                        "a": "c5zfnfa858",
+                        "b": "vuvmymc9g5",
+                        "port": "in"
+                    },
+                    {
+                        "a": "r2lifk1rec",
+                        "b": "dwhvwvh1s3",
+                        "port": "var:amount",
+                        "out": "result"
+                    },
+                    {
+                        "a": "8wfd09tpkj",
+                        "b": "3qc4iat2zg",
+                        "port": "var:customer",
+                        "out": "result"
+                    },
+                    {
+                        "a": "dwhvwvh1s3",
+                        "b": "3qc4iat2zg",
+                        "port": "include:details",
+                        "out": "html"
+                    },
+                    {
+                        "a": "3qc4iat2zg",
+                        "b": "c5zfnfa858",
+                        "port": "expression",
+                        "out": "html"
+                    },
+                    {
+                        "a": "c5zfnfa858",
+                        "b": "vuvmymc9g5",
+                        "port": "arg_html",
+                        "out": "result"
+                    }
+                ]
+            },
+            "label": "Build receipt"
+        },
+        {
+            "id": "cqjxdgghqk",
+            "t": "functionDef",
+            "x": 456,
+            "y": 408,
+            "p": {
+                "name": "showReceipt",
+                "parameters": "string $html"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "sjf5bv1gu3",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "tnggs99kyy",
+                        "t": "echo",
+                        "x": 192,
+                        "y": 240,
+                        "p": {
+                            "expression": "$html"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "sjf5bv1gu3",
+                        "b": "tnggs99kyy",
+                        "port": "in"
+                    }
+                ]
+            },
+            "label": "Display receipt"
+        }
+    ],
+    "edges": [
+        {
+            "a": "v53ecwdvi0",
+            "b": "57qluzqnzx",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

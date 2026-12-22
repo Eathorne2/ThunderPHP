@@ -1,0 +1,18 @@
+method activeCustomers
+where status = "active"
+orderBy id DESC
+limit $limit:int=20
+get
+
+method customerByEmail
+where email = $email:string
+first
+
+method addCustomer
+filterInsertData
+insert $fields:array
+
+method changeCustomer
+filterUpdateData
+where id = $id:int
+update $fields:array

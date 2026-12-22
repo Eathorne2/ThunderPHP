@@ -25,11 +25,11 @@ $image->set_jpeg_quality(85)
       ->set_png_compression(7)
       ->allow_upscale(false);
 
-$result = $image->process(ROOTPATH . 'public/uploads/logo.png', 'contain', [
+$result = $image->process('uploads/logo.png', 'contain', [
 	'width' => 500,
 	'height' => 500,
 	'bg_color' => [255,255,255],
-	'dest' => ROOTPATH . 'public/uploads/logo_box.jpg',
+	'dest' => 'uploads/logo_box.jpg',
 ]);
 
 if(!$result['success'])
@@ -45,11 +45,11 @@ use \Core\Image;
 
 $image = new Image();
 
-$result = $image->process(ROOTPATH . 'public/uploads/logo.png', 'contain', [
+$result = $image->process('uploads/logo.png', 'contain', [
 	'width' => 500,
 	'height' => 500,
 	'bg_color' => [0,0,0,127],
-	'dest' => ROOTPATH . 'public/uploads/logo_box.webp',
+	'dest' => 'uploads/logo_box.webp',
 ]);
 ```
 

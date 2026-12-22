@@ -1,0 +1,521 @@
+{
+    "nodes": [
+        {
+            "id": "pbwbddpyiy",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Image Lab",
+                "id": "image-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Upload and proportionally resize one photo with ThunderPHP.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "ouarngeane",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#275a47",
+                    "background": "#f3f4ed",
+                    "surface": "#ffffff",
+                    "text": "#16382f",
+                    "secondary": "#1589a6",
+                    "accent": "#d3f37b",
+                    "border": "#ced9d0",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "gl1xf2p9h0",
+            "t": "route",
+            "x": 288,
+            "y": 192,
+            "p": {
+                "path": "/image-lab",
+                "method": "GET",
+                "routeName": ""
+            },
+            "label": "Open uploader"
+        },
+        {
+            "id": "w793c70g3f",
+            "t": "route",
+            "x": 552,
+            "y": 192,
+            "p": {
+                "path": "/image-lab",
+                "method": "POST",
+                "routeName": ""
+            },
+            "label": "Submit image"
+        },
+        {
+            "id": "epec14iswd",
+            "t": "controller",
+            "x": 552,
+            "y": 408,
+            "p": {
+                "file": "upload",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "xmuh0813pt",
+                        "t": "start",
+                        "x": 72,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "jihs3zd7kt",
+                        "t": "csrfVerify",
+                        "x": 72,
+                        "y": 192,
+                        "p": {
+                            "sessionKey": "csrf"
+                        },
+                        "label": "Verify submission",
+                        "variables": {
+                            "valid": "tokenValid"
+                        }
+                    },
+                    {
+                        "id": "vh7k6ituwc",
+                        "t": "value",
+                        "x": 384,
+                        "y": 192,
+                        "p": {
+                            "key": "uploadError",
+                            "value": "Refresh the page and try again. The form token expired or PHP rejected the upload size."
+                        },
+                        "label": "Expired form"
+                    },
+                    {
+                        "id": "wsype8zvlp",
+                        "t": "requestMethod",
+                        "x": 72,
+                        "y": 384,
+                        "p": {
+                            "method": "files",
+                            "args": "'photo'"
+                        },
+                        "label": "Read photo",
+                        "variables": {
+                            "result": "photo"
+                        }
+                    },
+                    {
+                        "id": "5r8awlcfos",
+                        "t": "image",
+                        "x": 72,
+                        "y": 840,
+                        "p": {
+                            "jpeg": "88",
+                            "png": "6",
+                            "webp": "80",
+                            "upscale": "false"
+                        },
+                        "label": "Image processor",
+                        "variables": {
+                            "image": "image"
+                        }
+                    },
+                    {
+                        "id": "9rn4eiw1qo",
+                        "t": "imageUpload",
+                        "x": 72,
+                        "y": 576,
+                        "p": {
+                            "field": "photo",
+                            "maxMB": "8",
+                            "maxPixels": "16000000"
+                        },
+                        "label": "Check photo",
+                        "variables": {
+                            "valid": "isPhoto",
+                            "upload": "checkedPhoto",
+                            "error": "fileError",
+                            "details": "inspection"
+                        }
+                    },
+                    {
+                        "id": "5l62bj5enb",
+                        "t": "resizeUpload",
+                        "x": 72,
+                        "y": 1032,
+                        "p": {
+                            "folder": "image-lab",
+                            "maxEdge": "1000"
+                        },
+                        "label": "Resize to 1000 px",
+                        "variables": {
+                            "success": "saved",
+                            "url": "imageUrl",
+                            "path": "savedPath",
+                            "error": "saveError",
+                            "original": "beforeSize",
+                            "size": "fileSize",
+                            "dimensions": "afterSize",
+                            "details": "resized"
+                        }
+                    },
+                    {
+                        "id": "zde89zzeh9",
+                        "t": "value",
+                        "x": 432,
+                        "y": 624,
+                        "p": {
+                            "key": "uploadError",
+                            "value": "Hello, Thunder!"
+                        },
+                        "label": "Invalid photo",
+                        "variables": {}
+                    },
+                    {
+                        "id": "s7kxbiw8h1",
+                        "t": "value",
+                        "x": 432,
+                        "y": 1104,
+                        "p": {
+                            "key": "uploadError",
+                            "value": "Hello, Thunder!"
+                        },
+                        "label": "Save failed",
+                        "variables": {}
+                    },
+                    {
+                        "id": "4q8hgb0ufo",
+                        "t": "value",
+                        "x": 72,
+                        "y": 1296,
+                        "p": {
+                            "key": "imageUrl",
+                            "value": "Hello, Thunder!"
+                        },
+                        "label": "Share imageUrl",
+                        "variables": {}
+                    },
+                    {
+                        "id": "h0eyhyq2f2",
+                        "t": "value",
+                        "x": 240,
+                        "y": 1464,
+                        "p": {
+                            "key": "beforeSize",
+                            "value": "Hello, Thunder!"
+                        },
+                        "label": "Share beforeSize",
+                        "variables": {}
+                    },
+                    {
+                        "id": "lmyxld6vbt",
+                        "t": "value",
+                        "x": 408,
+                        "y": 1632,
+                        "p": {
+                            "key": "afterSize",
+                            "value": "Hello, Thunder!"
+                        },
+                        "label": "Share afterSize",
+                        "variables": {}
+                    },
+                    {
+                        "id": "jj2mzid9tz",
+                        "t": "value",
+                        "x": 576,
+                        "y": 1800,
+                        "p": {
+                            "key": "fileSize",
+                            "value": "Hello, Thunder!"
+                        },
+                        "label": "Share fileSize",
+                        "variables": {}
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "xmuh0813pt",
+                        "b": "jihs3zd7kt",
+                        "port": "in"
+                    },
+                    {
+                        "a": "jihs3zd7kt",
+                        "b": "vh7k6ituwc",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "jihs3zd7kt",
+                        "b": "wsype8zvlp",
+                        "port": "in",
+                        "out": "pass"
+                    },
+                    {
+                        "a": "wsype8zvlp",
+                        "b": "9rn4eiw1qo",
+                        "port": "in"
+                    },
+                    {
+                        "a": "wsype8zvlp",
+                        "b": "9rn4eiw1qo",
+                        "port": "file",
+                        "out": "result"
+                    },
+                    {
+                        "a": "9rn4eiw1qo",
+                        "b": "5r8awlcfos",
+                        "port": "in",
+                        "out": "pass"
+                    },
+                    {
+                        "a": "5r8awlcfos",
+                        "b": "5l62bj5enb",
+                        "port": "in"
+                    },
+                    {
+                        "a": "5r8awlcfos",
+                        "b": "5l62bj5enb",
+                        "port": "image",
+                        "out": "image"
+                    },
+                    {
+                        "a": "9rn4eiw1qo",
+                        "b": "5l62bj5enb",
+                        "port": "upload",
+                        "out": "upload"
+                    },
+                    {
+                        "a": "9rn4eiw1qo",
+                        "b": "zde89zzeh9",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "9rn4eiw1qo",
+                        "b": "zde89zzeh9",
+                        "port": "value",
+                        "out": "error"
+                    },
+                    {
+                        "a": "5l62bj5enb",
+                        "b": "s7kxbiw8h1",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "5l62bj5enb",
+                        "b": "s7kxbiw8h1",
+                        "port": "value",
+                        "out": "error"
+                    },
+                    {
+                        "a": "5l62bj5enb",
+                        "b": "4q8hgb0ufo",
+                        "port": "in",
+                        "out": "pass"
+                    },
+                    {
+                        "a": "5l62bj5enb",
+                        "b": "4q8hgb0ufo",
+                        "port": "value",
+                        "out": "url"
+                    },
+                    {
+                        "a": "4q8hgb0ufo",
+                        "b": "h0eyhyq2f2",
+                        "port": "in"
+                    },
+                    {
+                        "a": "5l62bj5enb",
+                        "b": "h0eyhyq2f2",
+                        "port": "value",
+                        "out": "original"
+                    },
+                    {
+                        "a": "h0eyhyq2f2",
+                        "b": "lmyxld6vbt",
+                        "port": "in"
+                    },
+                    {
+                        "a": "5l62bj5enb",
+                        "b": "lmyxld6vbt",
+                        "port": "value",
+                        "out": "dimensions"
+                    },
+                    {
+                        "a": "lmyxld6vbt",
+                        "b": "jj2mzid9tz",
+                        "port": "in"
+                    },
+                    {
+                        "a": "5l62bj5enb",
+                        "b": "jj2mzid9tz",
+                        "port": "value",
+                        "out": "size"
+                    }
+                ],
+                "variables": {
+                    "request": "request"
+                }
+            },
+            "label": "Resize upload"
+        },
+        {
+            "id": "wal1gjbu7b",
+            "t": "view",
+            "x": 288,
+            "y": 408,
+            "p": {
+                "file": "upload",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "ocip5wy4pf",
+                        "t": "output",
+                        "x": 288,
+                        "y": 696,
+                        "p": {
+                            "title": "Image Lab · Resize a photo"
+                        }
+                    },
+                    {
+                        "id": "cp2oj4vifi",
+                        "t": "input",
+                        "x": 72,
+                        "y": 48,
+                        "p": {
+                            "label": "Choose a photo",
+                            "name": "photo",
+                            "type": "file",
+                            "defaultValue": "",
+                            "errorKey": "uploadError",
+                            "validation": [],
+                            "width": "12",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12"
+                        },
+                        "label": "Photo file"
+                    },
+                    {
+                        "id": "dlgjgizofy",
+                        "t": "form",
+                        "x": 72,
+                        "y": 240,
+                        "p": {
+                            "action": "",
+                            "method": "POST",
+                            "button": "Upload & resize →"
+                        },
+                        "label": "Send photo"
+                    },
+                    {
+                        "id": "wj8zmecqkq",
+                        "t": "html",
+                        "x": 288,
+                        "y": 480,
+                        "p": {
+                            "code": "<main>\n<header><span class=\"mark\">↗</span> IMAGE LAB</header>\n<h1>Resize a photo</h1>\n<p>Keep the proportions. Smaller photos stay at their original size.</p>\n<section>\n  <div class=\"controls\">\n    @include:upload@\n    <p class=\"hint\">JPEG or PNG · Up to 8 MB and 16 MP</p>\n  </div>\n  <div class=\"preview\">\n    <img id=\"photo\" alt=\"Photo preview\" hidden>\n    <div id=\"empty\"><svg width=\"68\" height=\"60\" viewBox=\"0 0 68 60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"5\" y=\"5\" width=\"58\" height=\"50\" rx=\"8\"/><circle cx=\"46\" cy=\"19\" r=\"5\"/><path d=\"M6 45l17-19 14 16 8-8 17 15\"/></svg><p>Your preview will appear here</p></div>\n    <div id=\"result\" hidden>\n      <strong>@var:beforeSize@ → @var:afterSize@ px</strong>\n      <a id=\"download\" href=\"@var:imageUrl@\" download>Download · @var:fileSize@</a>\n    </div>\n    <span id=\"status\" role=\"status\"></span>\n  </div>\n</section>\n</main>",
+                            "css": "*{box-sizing:border-box}body{width:min(94%,880px);margin:9vh auto;font:16px/1.5 system-ui;color:var(--text)}\nheader{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;font-weight:800}\n.mark{display:grid;place-items:center;background:var(--accent);width:34px;height:34px;border-radius:11px;font-size:20px}\nh1{margin:30px 0 0;font-size:clamp(36px,6vw,60px);letter-spacing:-.055em;line-height:1.1}\np{color:#51695e}section{display:grid;grid-template-columns:1fr 1.15fr;border:1px solid var(--border);padding:12px;border-radius:26px;background:var(--surface);margin-top:34px;gap:12px}\n.controls{min-width:0;padding:24px;align-self:center}form{padding:0}label{font-weight:650}\ninput{font-size:14px;margin-top:12px;width:100%;padding:16px 10px;border:1px dashed #759382;background:var(--background);font-weight:400}\ninput::file-selector-button{background:var(--surface);padding:9px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;margin-right:8px}\nbutton{margin-top:12px;padding:14px;width:100%;font-weight:650}button:hover{filter:brightness(1.15)}.hint{font-size:13px}small{color:#a12e21}small:empty{display:none}\n.preview{background:#e7eee5;border-radius:18px;min-height:310px;display:grid;place-items:center;align-content:center;padding:20px;text-align:center}\n#empty{color:#73937f;font-size:14px}img{max-width:100%;max-height:320px;border-radius:10px}\n#result,#status:not(:empty){margin-top:14px;font-size:14px}a{display:block;margin-top:10px;color:var(--primary);font-weight:700}\n@media(max-width:700px){section{grid-template-columns:1fr}.controls{padding:12px}.preview{min-height:220px}body{margin-top:5vh}}",
+                            "js": ""
+                        },
+                        "label": "Photo workspace"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "cp2oj4vifi",
+                        "b": "dlgjgizofy",
+                        "port": "content"
+                    },
+                    {
+                        "a": "dlgjgizofy",
+                        "b": "wj8zmecqkq",
+                        "port": "include:upload"
+                    },
+                    {
+                        "a": "wj8zmecqkq",
+                        "b": "ocip5wy4pf",
+                        "port": "content"
+                    }
+                ]
+            },
+            "label": "Image Lab"
+        },
+        {
+            "id": "7g5fnssuen",
+            "t": "script",
+            "x": 288,
+            "y": 600,
+            "p": {
+                "file": "selection"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "z00ivhzsf7",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "mei2i7wd6r",
+                        "t": "js",
+                        "x": 192,
+                        "y": 240,
+                        "p": {
+                            "code": "(() => {\n const el = id => document.getElementById(id);\n const input = document.querySelector('input[name=\"photo\"]');\n input.accept = 'image/jpeg,image/png';\n input.required = true;\n let local;\n function show(url, saved) {\n   el('photo').hidden = !url;\n   el('photo').src = url || '';\n   el('empty').hidden = !!url;\n   el('result').hidden = !saved;\n   el('status').textContent = url && !saved ? 'Original · ready to upload' : '';\n }\n const url = el('download').getAttribute('href');\n if (url) show(url, true);\n input.addEventListener('change', () => {\n   if (local) URL.revokeObjectURL(local);\n   const file = input.files[0];\n   if (!file) return show(url, !!url);\n   local = URL.createObjectURL(file);\n   show(local, false);\n });\n})();"
+                        },
+                        "label": "Preview and download"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "z00ivhzsf7",
+                        "b": "mei2i7wd6r",
+                        "port": "in"
+                    }
+                ]
+            },
+            "label": "Preview selection"
+        }
+    ],
+    "edges": [
+        {
+            "a": "gl1xf2p9h0",
+            "b": "wal1gjbu7b",
+            "port": "in"
+        },
+        {
+            "a": "w793c70g3f",
+            "b": "epec14iswd",
+            "port": "in"
+        },
+        {
+            "a": "w793c70g3f",
+            "b": "wal1gjbu7b",
+            "port": "in"
+        },
+        {
+            "a": "wal1gjbu7b",
+            "b": "7g5fnssuen",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

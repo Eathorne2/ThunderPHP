@@ -2,7 +2,8 @@
 
 /**
  * This file is part of the ThunderPHP Framework.
- * This file contains common functions used throughout the application, that the user has access to.
+ * Public helper functions for plugin developers and the application.
+ * Framework-only helpers belong in core-functions.php (Core namespace).
  * 
  * @package ThunderPHP
  * @author Eathorne Choongo <eathorne2012@yahoo.com>
@@ -44,6 +45,45 @@ function current_url()
 function base_url(string $path = ''): string
 {
     return ROOT . '/' . ltrim($path, '/');
+}
+
+/** Unique base segments exported by eligible plugins, including named bases. */
+function route_base_urls(): array
+{
+    $segments = [];
+    foreach (APP('route_bases') ?? [] as $bases) {
+        foreach ($bases as $value) $segments[] = $value;
+    }
+    return array_values(array_unique($segments));
+}
+
+/** Get @base, @base.login or @basic-admin.admin. The leading @ is optional. */
+function route_base(string $alias = 'base', ?string $fallback = null): ?string
+{
+    global $APP;
+    $alias = str_starts_with($alias, '@') ? substr($alias, 1) : $alias;
+    [$id, $key] = array_pad(explode('.', $alias, 2), 2, 'default');
+    if ($id === 'base' || $id === '') $id = plugin_id();
+    if (!isset($APP['route_bases'][$id])) return null;
+    return $APP['route_bases'][$id][$key] ?? $fallback;
+}
+
+/** Check for an unambiguous named destination before rendering optional links. */
+function has_route(string $name): bool
+{
+    return \Core\named_route_pattern($name) !== null;
+}
+
+/** Generate a ROOT-relative path suitable for redirect(). */
+function route_path(string $name, array $params = []): string
+{
+    return \Core\build_route_path($name, $params);
+}
+
+/** Generate an absolute URL. Escape it when inserting into HTML. */
+function route_url(string $name, array $params = []): string
+{
+    return base_url(route_path($name, $params));
 }
 
 /**
@@ -234,7 +274,7 @@ function URL(string $key = ''):string|array
 
 	if(is_numeric($key) || !empty($key))
 	{
-		if(!empty($APP['URL'][$key]))
+		if(isset($APP['URL'][$key]))
 		{
 			return $APP['URL'][$key];
 		}
@@ -256,6 +296,12 @@ function URL(string $key = ''):string|array
 function plugin_exists(string $plugin_id):bool|object 
 {
 	global $APP;
+
+    // Discovery now knows whether a plugin is usable, not just installed.
+    if (isset($APP['available_plugins'])) {
+        return isset($APP['available_plugins'][$plugin_id])
+            ? clone $APP['available_plugins'][$plugin_id] : false;
+    }
 
 	$folders = \Core\get_plugin_folders();
 	$plugins = [];
@@ -330,443 +376,26 @@ function get_param(string $key = ''):string
 {
 
 	global $APP;
-	if(!empty($APP['matched_routes_params'][$key]))
+	if(isset($APP['matched_routes_params'][$key]))
 		return $APP['matched_routes_params'][$key];
 
 	return '';
 }
 
-/**
- * Ensure hook runtime diagnostics are available for the current request.
- *
- * The runtime data is stored in $APP only for the life of the request. It is
- * never written to the session. HOOK_MAX_DEPTH and HOOK_HISTORY_LIMIT may be
- * defined in config.php to override the defaults.
- */
-function thunder_hook_runtime_init():void
+/** Check for an eligible registered action or a not-yet-loaded declaration. Does not load files. */
+function has_action(string $hook):bool
 {
-	global $APP;
-
-	if(!is_array($APP ?? null))
-		$APP = [];
-
-	if(!isset($APP['hook_runtime']) || !is_array($APP['hook_runtime']))
-		$APP['hook_runtime'] = [];
-
-	$runtime = &$APP['hook_runtime'];
-
-	if(!isset($runtime['max_depth']))
-		$runtime['max_depth'] = defined('HOOK_MAX_DEPTH') ? max(1, (int)HOOK_MAX_DEPTH) : 100;
-
-	if(!isset($runtime['history_limit']))
-		$runtime['history_limit'] = defined('HOOK_HISTORY_LIMIT') ? max(1, (int)HOOK_HISTORY_LIMIT) : 250;
-
-	if(!isset($runtime['active_stack']) || !is_array($runtime['active_stack']))
-		$runtime['active_stack'] = [];
-
-	if(!isset($runtime['execution_history']) || !is_array($runtime['execution_history']))
-		$runtime['execution_history'] = [];
-
-	if(!array_key_exists('last_error', $runtime))
-		$runtime['last_error'] = null;
-
-	if(!isset($runtime['sequence']))
-		$runtime['sequence'] = 0;
-
-	if(!isset($runtime['history_dropped']))
-		$runtime['history_dropped'] = 0;
+	global $ACTIONS;
+	return \Core\thunder_hook_has_eligible_callbacks($ACTIONS[$hook] ?? [])
+		|| \Core\LazyCallbacks::hasPending('action', $hook);
 }
 
-/**
- * Read a value from a plugin context object or array.
- */
-function thunder_hook_context_value(mixed $context, string $key, mixed $default = ''):mixed
+/** Check for an eligible registered filter or a not-yet-loaded declaration. Does not load files. */
+function has_filter(string $hook):bool
 {
-	if(is_object($context) && isset($context->{$key}))
-		return $context->{$key};
-
-	if(is_array($context) && array_key_exists($key, $context))
-		return $context[$key];
-
-	return $default;
-}
-
-/**
- * Return a project-relative file path when possible.
- */
-function thunder_hook_relative_file(?string $file):string
-{
-	if(empty($file))
-		return '';
-
-	$normalized = str_replace('\\', '/', $file);
-	if(defined('ROOTPATH'))
-	{
-		$root = rtrim(str_replace('\\', '/', ROOTPATH), '/') . '/';
-		if(strpos($normalized, $root) === 0)
-			return substr($normalized, strlen($root));
-	}
-
-	return $normalized;
-}
-
-/**
- * Create a concise, serializable description of a callback.
- */
-function thunder_hook_callback_description(mixed $callback):array
-{
-	$description = [
-		'name' => 'Unknown callback',
-		'file' => '',
-		'line' => null,
-	];
-
-	try
-	{
-		$reflection = null;
-
-		if($callback instanceof \Closure)
-		{
-			$description['name'] = 'Closure';
-			$reflection = new \ReflectionFunction($callback);
-		}elseif(is_string($callback))
-		{
-			$description['name'] = $callback;
-			if(strpos($callback, '::') !== false)
-			{
-				[$class, $method] = explode('::', $callback, 2);
-				$reflection = new \ReflectionMethod($class, $method);
-			}elseif(function_exists($callback))
-			{
-				$reflection = new \ReflectionFunction($callback);
-			}
-		}elseif(is_array($callback) && count($callback) >= 2)
-		{
-			$class = is_object($callback[0]) ? get_class($callback[0]) : (string)$callback[0];
-			$method = (string)$callback[1];
-			$description['name'] = $class . '::' . $method;
-			$reflection = new \ReflectionMethod($callback[0], $method);
-		}elseif(is_object($callback) && method_exists($callback, '__invoke'))
-		{
-			$description['name'] = get_class($callback) . '::__invoke';
-			$reflection = new \ReflectionMethod($callback, '__invoke');
-		}
-
-		if($reflection)
-		{
-			$description['file'] = thunder_hook_relative_file($reflection->getFileName() ?: '');
-			$description['line'] = $reflection->getStartLine() ?: null;
-		}
-	}catch(\Throwable $exception)
-	{
-		// Reflection is diagnostic only. Callback execution must not depend on it.
-	}
-
-	return $description;
-}
-
-/**
- * Determine whether a registered callback is eligible for the current route.
- */
-function thunder_hook_route_matches(array $func_data):bool
-{
-	global $APP;
-
-	$route = trim((string)($func_data['route'] ?? ''));
-	if($route === '')
-		return true;
-
-	$plugin_id = (string)thunder_hook_context_value($func_data['context'] ?? null, 'id', '');
-	if($plugin_id === '')
-		return false;
-
-	$matched_routes = $APP['matched_routes'][$plugin_id] ?? [];
-	return is_array($matched_routes) && in_array($route, $matched_routes, true);
-}
-
-/**
- * Check whether at least one callback on a hook can run on this request.
- */
-function thunder_hook_has_eligible_callbacks(array $callbacks):bool
-{
-	foreach($callbacks as $func_data)
-	{
-		if(is_array($func_data) && thunder_hook_route_matches($func_data))
-			return true;
-	}
-
-	return false;
-}
-
-/**
- * Build the diagnostic details for a callback that is about to run.
- */
-function thunder_hook_callback_frame(string $type, string $hook, int $priority, array $func_data, int $depth):array
-{
-	global $APP;
-
-	$context = $func_data['context'] ?? null;
-	$plugin_id = (string)thunder_hook_context_value($context, 'id', '');
-	$callback = thunder_hook_callback_description($func_data['func'] ?? null);
-
-	return [
-		'type' => $type,
-		'hook' => $hook,
-		'depth' => $depth,
-		'plugin_id' => $plugin_id,
-		'plugin_name' => (string)thunder_hook_context_value($context, 'name', ''),
-		'callback' => $callback['name'],
-		'file' => $callback['file'],
-		'line' => $callback['line'],
-		'priority' => $priority,
-		'registered_route' => (string)($func_data['route'] ?? ''),
-		'matched_routes' => $plugin_id !== '' && isset($APP['matched_routes'][$plugin_id])
-			? array_values((array)$APP['matched_routes'][$plugin_id])
-			: [],
-	];
-}
-
-/**
- * Return the callback currently responsible for triggering a nested hook.
- */
-function thunder_hook_current_callback():?array
-{
-	global $APP;
-	thunder_hook_runtime_init();
-
-	$stack = $APP['hook_runtime']['active_stack'];
-	if(empty($stack))
-		return null;
-
-	$frame = $stack[array_key_last($stack)];
-	return !empty($frame['current_callback']) && is_array($frame['current_callback'])
-		? $frame['current_callback']
-		: null;
-}
-
-/**
- * Locate the application line that called do_action() or do_filter().
- *
- * The recursion guard itself throws from this core file, but that location is
- * rarely useful to the developer. This call site points to the nested hook
- * invocation that attempted to re-enter an active hook.
- */
-function thunder_hook_dispatch_call_site():array
-{
-	$trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS);
-
-	foreach($trace as $frame)
-	{
-		$function = (string)($frame['function'] ?? '');
-		if($function !== 'do_action' && $function !== 'do_filter')
-			continue;
-
-		$file = (string)($frame['file'] ?? '');
-		$line = (int)($frame['line'] ?? 0);
-
-		return [
-			'dispatcher' => $function,
-			'file' => $file,
-			'relative_file' => thunder_hook_relative_file($file),
-			'line' => $line,
-		];
-	}
-
-	return [
-		'dispatcher' => '',
-		'file' => '',
-		'relative_file' => '',
-		'line' => 0,
-	];
-}
-
-/**
- * Format one hook frame for a compact exception message.
- */
-function thunder_hook_frame_label(array $frame):string
-{
-	$label = ($frame['type'] ?? 'hook') . ':' . ($frame['hook'] ?? 'unknown');
-	$callback = $frame['current_callback'] ?? $frame['requested_by'] ?? null;
-
-	if(is_array($callback))
-	{
-		$plugin = $callback['plugin_id'] ?? $callback['plugin_name'] ?? '';
-		$name = $callback['callback'] ?? '';
-		$actor = trim($plugin . ($plugin !== '' && $name !== '' ? '::' : '') . $name);
-		if($actor !== '')
-			$label .= ' [' . $actor . ']';
-	}
-
-	return $label;
-}
-
-/**
- * Store a hook snapshot against an exception until the global exception
- * handler confirms that the exception escaped application code.
- */
-function thunder_hook_store_exception_snapshot(\Throwable $exception, array $snapshot):void
-{
-	$id = spl_object_id($exception);
-	if(isset($GLOBALS['THUNDER_HOOK_EXCEPTION_SNAPSHOTS'][$id]))
-		return;
-
-	$GLOBALS['THUNDER_HOOK_EXCEPTION_SNAPSHOTS'][$id] = $snapshot;
-
-	if(count($GLOBALS['THUNDER_HOOK_EXCEPTION_SNAPSHOTS']) > 10)
-	{
-		$oldest_id = array_key_first($GLOBALS['THUNDER_HOOK_EXCEPTION_SNAPSHOTS']);
-		unset($GLOBALS['THUNDER_HOOK_EXCEPTION_SNAPSHOTS'][$oldest_id]);
-	}
-}
-
-/**
- * Create a hook failure exception and preserve its full runtime snapshot.
- */
-function thunder_hook_failure_exception(string $kind, string $message, array $active_stack, array $path):\RuntimeException
-{
-	global $APP;
-	thunder_hook_runtime_init();
-
-	$exception = new \RuntimeException($message);
-	$last_frame = !empty($path) ? $path[array_key_last($path)] : [];
-	$failure_site = isset($last_frame['call_site']) && is_array($last_frame['call_site'])
-		? $last_frame['call_site']
-		: [];
-
-	thunder_hook_store_exception_snapshot($exception, [
-		'kind' => $kind,
-		'message' => $message,
-		'failure_site' => $failure_site,
-		'active_stack' => $active_stack,
-		'path' => $path,
-		'execution_history' => $APP['hook_runtime']['execution_history'],
-		'history_dropped' => $APP['hook_runtime']['history_dropped'],
-		'captured_at' => microtime(true),
-	]);
-
-	return $exception;
-}
-
-/**
- * Enter a hook dispatcher and detect direct or indirect recursive re-entry.
- */
-function thunder_hook_enter(string $type, string $hook):int
-{
-	global $APP;
-	thunder_hook_runtime_init();
-
-	$runtime = &$APP['hook_runtime'];
-	$active_stack = $runtime['active_stack'];
-	$depth = count($active_stack) + 1;
-	$requested_by = thunder_hook_current_callback();
-	$call_site = thunder_hook_dispatch_call_site();
-
-	$attempted_frame = [
-		'type' => $type,
-		'hook' => $hook,
-		'depth' => $depth,
-		'requested_by' => $requested_by,
-		'call_site' => $call_site,
-		'current_callback' => null,
-		'attempted' => false,
-		'repeated_from' => null,
-	];
-
-	foreach($active_stack as $index => $frame)
-	{
-		if(($frame['type'] ?? '') === $type && ($frame['hook'] ?? '') === $hook)
-		{
-			$attempted_frame['attempted'] = true;
-			$attempted_frame['repeated_from'] = $index;
-			$path = array_merge($active_stack, [$attempted_frame]);
-			$labels = array_map('thunder_hook_frame_label', $path);
-			$message = 'Hook recursion detected: ' . implode(' -> ', $labels);
-
-			throw thunder_hook_failure_exception('recursion', $message, $active_stack, $path);
-		}
-	}
-
-	if($depth > (int)$runtime['max_depth'])
-	{
-		$attempted_frame['attempted'] = true;
-		$path = array_merge($active_stack, [$attempted_frame]);
-		$labels = array_map('thunder_hook_frame_label', $path);
-		$message = 'Maximum hook depth of ' . (int)$runtime['max_depth'] . ' exceeded: ' . implode(' -> ', $labels);
-
-		throw thunder_hook_failure_exception('depth', $message, $active_stack, $path);
-	}
-
-	$runtime['active_stack'][] = $attempted_frame;
-	return array_key_last($runtime['active_stack']);
-}
-
-/**
- * Mark a callback as active and append it to the request hook history.
- */
-function thunder_hook_begin_callback(int $frame_index, array $callback):void
-{
-	global $APP;
-	thunder_hook_runtime_init();
-
-	$runtime = &$APP['hook_runtime'];
-	if(isset($runtime['active_stack'][$frame_index]))
-		$runtime['active_stack'][$frame_index]['current_callback'] = $callback;
-
-	$runtime['sequence']++;
-	$history_entry = $callback;
-	$history_entry['sequence'] = $runtime['sequence'];
-	$runtime['execution_history'][] = $history_entry;
-
-	while(count($runtime['execution_history']) > (int)$runtime['history_limit'])
-	{
-		array_shift($runtime['execution_history']);
-		$runtime['history_dropped']++;
-	}
-}
-
-/**
- * Clear the callback currently attached to a hook dispatcher frame.
- */
-function thunder_hook_end_callback(int $frame_index):void
-{
-	global $APP;
-	thunder_hook_runtime_init();
-
-	if(isset($APP['hook_runtime']['active_stack'][$frame_index]))
-		$APP['hook_runtime']['active_stack'][$frame_index]['current_callback'] = null;
-}
-
-/**
- * Leave the current hook dispatcher frame.
- */
-function thunder_hook_leave():void
-{
-	global $APP;
-	thunder_hook_runtime_init();
-	array_pop($APP['hook_runtime']['active_stack']);
-}
-
-/**
- * Preserve a stack snapshot for an exception until the global exception
- * handler knows whether that exception escaped application code.
- */
-function thunder_hook_capture_exception(\Throwable $exception):void
-{
-	global $APP;
-	thunder_hook_runtime_init();
-
-	if(!empty($APP['hook_runtime']['last_error']))
-		return;
-
-	thunder_hook_store_exception_snapshot($exception, [
-		'kind' => 'callback_exception',
-		'message' => $exception->getMessage(),
-		'active_stack' => $APP['hook_runtime']['active_stack'],
-		'path' => $APP['hook_runtime']['active_stack'],
-		'execution_history' => $APP['hook_runtime']['execution_history'],
-		'history_dropped' => $APP['hook_runtime']['history_dropped'],
-		'captured_at' => microtime(true),
-	]);
+	global $FILTER;
+	return \Core\thunder_hook_has_eligible_callbacks($FILTER[$hook] ?? [])
+		|| \Core\LazyCallbacks::hasPending('filter', $hook);
 }
 
 /**
@@ -782,6 +411,9 @@ function add_action(string $hook, mixed $func, int $priority = 10, string $route
 	global $ACTIONS;
 	global $APP;
 
+	$requested_priority = $priority;
+	$lazy_rank = \Core\LazyCallbacks::registration('action', $hook, $func);
+
 	while(!empty($ACTIONS[$hook][$priority]))
 		$priority++;
 
@@ -789,6 +421,8 @@ function add_action(string $hook, mixed $func, int $priority = 10, string $route
 		'func' => $func,
 		'context' => $APP['context'],
 		'route' => $route,
+		'requested_priority' => $requested_priority,
+		'lazy_rank' => $lazy_rank,
 	];
 }
 
@@ -800,26 +434,28 @@ function do_action(string $hook, array $data = []):void
 	global $ACTIONS;
 	global $APP;
 
+	\Core\LazyCallbacks::loadFor('action', $hook);
+
 	if(empty($ACTIONS[$hook]))
 		return;
 
-	ksort($ACTIONS[$hook]);
-	if(!thunder_hook_has_eligible_callbacks($ACTIONS[$hook]))
+	$callbacks = \Core\LazyCallbacks::ordered($ACTIONS[$hook]);
+	if(!\Core\thunder_hook_has_eligible_callbacks($ACTIONS[$hook]))
 		return;
 
-	$frame_index = thunder_hook_enter('action', $hook);
+	$frame_index = \Core\thunder_hook_enter('action', $hook);
 
 	try
 	{
-		foreach($ACTIONS[$hook] as $priority => $func_data)
+		foreach($callbacks as $priority => $func_data)
 		{
-			if(!thunder_hook_route_matches($func_data))
+			if(!\Core\thunder_hook_route_matches($func_data))
 				continue;
 
 			$cur_context = $APP['context'] ?? (object)[];
 			$APP['context'] = $func_data['context'];
-			$callback = thunder_hook_callback_frame('action', $hook, (int)$priority, $func_data, $frame_index + 1);
-			thunder_hook_begin_callback($frame_index, $callback);
+			$callback = \Core\thunder_hook_callback_frame('action', $hook, (int)(isset($func_data['lazy_rank']) ? $func_data['requested_priority'] : $priority), $func_data, $frame_index + 1);
+			\Core\thunder_hook_begin_callback($frame_index, $callback);
 
 			try
 			{
@@ -829,17 +465,17 @@ function do_action(string $hook, array $data = []):void
 					$APP['route_handled'] = true;
 			}catch(\Throwable $exception)
 			{
-				thunder_hook_capture_exception($exception);
+				\Core\thunder_hook_capture_exception($exception);
 				throw $exception;
 			}finally
 			{
-				thunder_hook_end_callback($frame_index);
+				\Core\thunder_hook_end_callback($frame_index);
 				$APP['context'] = $cur_context;
 			}
 		}
 	}finally
 	{
-		thunder_hook_leave();
+		\Core\thunder_hook_leave();
 	}
 }
 
@@ -860,6 +496,9 @@ function add_filter(string $hook, mixed $func, int $priority = 10, string $route
 	global $FILTER;
 	global $APP;
 
+	$requested_priority = $priority;
+	$lazy_rank = \Core\LazyCallbacks::registration('filter', $hook, $func);
+
 	while(!empty($FILTER[$hook][$priority]))
 		$priority++;
 
@@ -867,6 +506,8 @@ function add_filter(string $hook, mixed $func, int $priority = 10, string $route
 		'func' => $func,
 		'context' => $APP['context'],
 		'route' => $route,
+		'requested_priority' => $requested_priority,
+		'lazy_rank' => $lazy_rank,
 	];
 }
 
@@ -878,26 +519,28 @@ function do_filter(string $hook, mixed $data = ''):mixed
 	global $FILTER;
 	global $APP;
 
+	\Core\LazyCallbacks::loadFor('filter', $hook);
+
 	if(empty($FILTER[$hook]))
 		return $data;
 
-	ksort($FILTER[$hook]);
-	if(!thunder_hook_has_eligible_callbacks($FILTER[$hook]))
+	$callbacks = \Core\LazyCallbacks::ordered($FILTER[$hook]);
+	if(!\Core\thunder_hook_has_eligible_callbacks($FILTER[$hook]))
 		return $data;
 
-	$frame_index = thunder_hook_enter('filter', $hook);
+	$frame_index = \Core\thunder_hook_enter('filter', $hook);
 
 	try
 	{
-		foreach($FILTER[$hook] as $priority => $func_data)
+		foreach($callbacks as $priority => $func_data)
 		{
-			if(!thunder_hook_route_matches($func_data))
+			if(!\Core\thunder_hook_route_matches($func_data))
 				continue;
 
 			$cur_context = $APP['context'] ?? (object)[];
 			$APP['context'] = $func_data['context'];
-			$callback = thunder_hook_callback_frame('filter', $hook, (int)$priority, $func_data, $frame_index + 1);
-			thunder_hook_begin_callback($frame_index, $callback);
+			$callback = \Core\thunder_hook_callback_frame('filter', $hook, (int)(isset($func_data['lazy_rank']) ? $func_data['requested_priority'] : $priority), $func_data, $frame_index + 1);
+			\Core\thunder_hook_begin_callback($frame_index, $callback);
 
 			try
 			{
@@ -907,17 +550,17 @@ function do_filter(string $hook, mixed $data = ''):mixed
 					$APP['route_handled'] = true;
 			}catch(\Throwable $exception)
 			{
-				thunder_hook_capture_exception($exception);
+				\Core\thunder_hook_capture_exception($exception);
 				throw $exception;
 			}finally
 			{
-				thunder_hook_end_callback($frame_index);
+				\Core\thunder_hook_end_callback($frame_index);
 				$APP['context'] = $cur_context;
 			}
 		}
 	}finally
 	{
-		thunder_hook_leave();
+		\Core\thunder_hook_leave();
 	}
 
 	return $data;
@@ -1085,10 +728,10 @@ function user_can(?string $permission):bool
 		$APP['user_permissions'] = do_filter('user_permissions',[]);
 	}
  
-	if(in_array('all', $APP['user_permissions'][plugin_id()] ?? []))
+	if(in_array('all', $APP['user_permissions'][plugin_id()] ?? $APP['user_permissions']))
 		return true;
 	
-	if(in_array($permission, $APP['user_permissions'][plugin_id()] ?? []))
+	if(in_array($permission, $APP['user_permissions'][plugin_id()] ?? $APP['user_permissions']))
 		return true;
 
 	return false;
@@ -1296,9 +939,9 @@ function get_image(?string $path = '', string $type = 'post'):string
  * @param string|null $str A string to escape
  * @return string|null An escaped string
  */
-function esc(?string $str):?string
+function esc(?string $str): string
 {
-	return htmlspecialchars($str);
+    return htmlspecialchars($str ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
 
@@ -1360,13 +1003,13 @@ function class_path(string $folder, string $class_name):string
 function missing_plugins()
 {
 	global $APP;
-	return $APP['missing_plugins'] ?: []; 
+	return $APP['missing_plugins'] ?? []; 
 }
 
 function outdated_plugins()
 {
 	global $APP;
-	return $APP['outdated_plugins'] ?: []; 
+	return $APP['outdated_plugins'] ?? []; 
 }
 
 /**
@@ -1482,4 +1125,10 @@ function get_nested_value(
     }
 
     return $value;
+}
+
+/*alias for get_nested_value*/
+function get_val(string $path, mixed $default = null): mixed
+{
+    return get_nested_value(get_value(), $path, $default);
 }

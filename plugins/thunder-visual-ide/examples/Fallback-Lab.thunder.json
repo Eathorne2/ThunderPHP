@@ -1,0 +1,271 @@
+{
+    "nodes": [
+        {
+            "id": "786pgdwd98",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Fallback Lab",
+                "id": "fallback-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "My first ThunderPHP plugin",
+                "look": "main"
+            }
+        },
+        {
+            "id": "gnwmoirr3m",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "9sgqep1h8b",
+            "t": "route",
+            "x": 288,
+            "y": 192,
+            "p": {
+                "path": "/fallback-lab",
+                "method": "GET",
+                "routeName": ""
+            }
+        },
+        {
+            "id": "4sez8li4k7",
+            "t": "controller",
+            "x": 24,
+            "y": 384,
+            "p": {
+                "file": "hello",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "9hp2ania4c",
+                        "t": "start",
+                        "x": 456,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "9hoej418sd",
+                        "t": "string",
+                        "x": 24,
+                        "y": 48,
+                        "p": {
+                            "text": "null"
+                        },
+                        "label": "Try null, \"Joy\" or invalid JSON"
+                    },
+                    {
+                        "id": "nig5yo5myu",
+                        "t": "jsonDecode",
+                        "x": 24,
+                        "y": 240,
+                        "p": {
+                            "assoc": "true",
+                            "bigIntegersAsStrings": "true"
+                        },
+                        "variables": {
+                            "result": "decoded",
+                            "success": "valid",
+                            "error": "error"
+                        }
+                    },
+                    {
+                        "id": "qzny6k945v",
+                        "t": "defaultValue",
+                        "x": 24,
+                        "y": 420,
+                        "p": {
+                            "fallbackWhen": "null",
+                            "fallbackType": "text",
+                            "fallbackText": "Guest"
+                        },
+                        "variables": {
+                            "result": "displayName"
+                        }
+                    },
+                    {
+                        "id": "4gjgh07gm6",
+                        "t": "ifElse",
+                        "x": 456,
+                        "y": 432,
+                        "p": {}
+                    },
+                    {
+                        "id": "rr0ys965d5",
+                        "t": "value",
+                        "x": 312,
+                        "y": 624,
+                        "p": {
+                            "key": "status",
+                            "value": "Valid JSON"
+                        },
+                        "label": "Valid input"
+                    },
+                    {
+                        "id": "l3cb0h9ver",
+                        "t": "value",
+                        "x": 624,
+                        "y": 624,
+                        "p": {
+                            "key": "status",
+                            "value": "Invalid JSON"
+                        },
+                        "label": "Invalid input"
+                    },
+                    {
+                        "id": "fdn2ir4jyc",
+                        "t": "value",
+                        "x": 456,
+                        "y": 1032,
+                        "p": {
+                            "key": "message",
+                            "value": ""
+                        },
+                        "label": "Shared page value"
+                    },
+                    {
+                        "id": "hgfxck2dxm",
+                        "t": "joinFlow",
+                        "x": 456,
+                        "y": 816,
+                        "p": {}
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "9hp2ania4c",
+                        "b": "nig5yo5myu",
+                        "port": "in"
+                    },
+                    {
+                        "a": "9hoej418sd",
+                        "b": "nig5yo5myu",
+                        "port": "json",
+                        "out": "result"
+                    },
+                    {
+                        "a": "nig5yo5myu",
+                        "b": "4gjgh07gm6",
+                        "port": "in"
+                    },
+                    {
+                        "a": "nig5yo5myu",
+                        "b": "4gjgh07gm6",
+                        "port": "condition",
+                        "out": "success"
+                    },
+                    {
+                        "a": "nig5yo5myu",
+                        "b": "qzny6k945v",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "4gjgh07gm6",
+                        "b": "rr0ys965d5",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "4gjgh07gm6",
+                        "b": "l3cb0h9ver",
+                        "port": "in",
+                        "out": "false"
+                    },
+                    {
+                        "a": "qzny6k945v",
+                        "b": "fdn2ir4jyc",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "4gjgh07gm6",
+                        "b": "hgfxck2dxm",
+                        "port": "in"
+                    },
+                    {
+                        "a": "hgfxck2dxm",
+                        "b": "fdn2ir4jyc",
+                        "port": "in"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "ab1o00fswz",
+            "t": "view",
+            "x": 552,
+            "y": 384,
+            "p": {
+                "file": "welcome",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "q55u2arole",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "Fallback Lab"
+                        }
+                    },
+                    {
+                        "id": "qxhedkf27w",
+                        "t": "html",
+                        "x": 192,
+                        "y": 180,
+                        "p": {
+                            "code": "<main><small>{{ status }}</small><h1>Hello, {{ message }}</h1><p>Change the sample JSON in the controller and run again.</p></main>",
+                            "css": "main{margin:12vh auto;max-width:580px;background:var(--surface);padding:3rem;border-radius:20px}small{color:var(--primary);font-weight:700}",
+                            "js": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "qxhedkf27w",
+                        "b": "q55u2arole",
+                        "port": "content"
+                    }
+                ]
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "9sgqep1h8b",
+            "b": "4sez8li4k7",
+            "port": "in"
+        },
+        {
+            "a": "9sgqep1h8b",
+            "b": "ab1o00fswz",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

@@ -19,10 +19,17 @@
         "routes": [
             {
                 "method": "GET|POST",
-                "pattern": "/install",
+                "pattern": "/@base",
                 "name": "install.index"
             }
-        ]
+        ],
+        "base": "install"
     },
-    "dependencies": {}
+    "dependencies": {
+        "thunder-admin": {
+            "name": "Thunder Admin",
+            "version": "1.5.1",
+            "required": true
+        }
+    }
 }

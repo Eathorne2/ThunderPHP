@@ -33,16 +33,16 @@ add_action('view', function($data){
     include current_look('frontend/index.php');
 }, 10, 'hello.index');
 
-add_filter('admin_before_links', function($links){
-    $vars = get_value();
-
-    $obj = (object)[];
-    $obj->title = 'Hello World';
-    $obj->link = ROOT . '/'.$vars['admin_route'].'/'.$vars['plugin_route'];
-    $obj->icon = 'fa-solid fa-house';
-    $obj->parent = 0;
-    $links[] = $obj;
-
+add_filter('admin_before_links', function(array $links): array {
+    if(!user_can('hello-world.manage')) return $links;
+    $links[plugin_id()][] = (object) [
+        'title' => 'Hello World',
+        'link' => ROOT . '/admin/hello',
+        'icon' => 'fa-solid fa-house',
+        'parent' => '',
+        'slug' => 'hello',
+        'order' => 10,
+    ];
     return $links;
 });
 
@@ -57,5 +57,7 @@ The standard admin hooks here are:
 
 - `admin_before_links`
 - `admin_main_content`
+
+Group links by plugin ID. Use a unique `slug` and set `parent` to an empty string for top-level links or a parent link’s slug for nested links. Guard links and controller actions with the relevant permission.
 
 Custom plugin-specific hooks should use the `{plugin_id}_hook_name` style to avoid name collisions with other plugins.

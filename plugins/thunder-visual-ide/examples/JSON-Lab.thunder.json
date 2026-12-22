@@ -1,0 +1,256 @@
+{
+    "nodes": [
+        {
+            "id": "ywvxcbgalr",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "JSON Lab",
+                "id": "json-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Decode a string, branch on errors and encode a formatted copy.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "encewhql03",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "jibef0owm6",
+            "t": "route",
+            "x": 288,
+            "y": 192,
+            "p": {
+                "path": "/json-lab",
+                "method": "GET",
+                "routeName": ""
+            }
+        },
+        {
+            "id": "uselfjix2j",
+            "t": "controller",
+            "x": 24,
+            "y": 384,
+            "p": {
+                "file": "hello",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "hnnxls9eue",
+                        "t": "start",
+                        "x": 384,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "hf1r03zlg5",
+                        "t": "string",
+                        "x": 72,
+                        "y": 48,
+                        "p": {
+                            "text": "{\"city\":\"Lusaka\",\"items\":[\"Tea\",\"Coffee\"],\"total\":120}"
+                        },
+                        "label": "Sample JSON"
+                    },
+                    {
+                        "id": "iyfsnkls3j",
+                        "t": "jsonDecode",
+                        "x": 384,
+                        "y": 240,
+                        "p": {
+                            "assoc": "true",
+                            "bigIntegersAsStrings": "true"
+                        },
+                        "variables": {
+                            "result": "record",
+                            "success": "decoded",
+                            "error": "decodeError"
+                        }
+                    },
+                    {
+                        "id": "vjmv0gndkc",
+                        "t": "ifElse",
+                        "x": 384,
+                        "y": 456,
+                        "p": {}
+                    },
+                    {
+                        "id": "pehdotupmx",
+                        "t": "jsonEncode",
+                        "x": 96,
+                        "y": 672,
+                        "p": {
+                            "prettyPrint": "true",
+                            "unescapedUnicode": "true",
+                            "unescapedSlashes": "false"
+                        },
+                        "variables": {
+                            "json": "formatted",
+                            "success": "encoded",
+                            "error": "encodeError"
+                        }
+                    },
+                    {
+                        "id": "c9q3onp8u4",
+                        "t": "value",
+                        "x": 696,
+                        "y": 672,
+                        "p": {
+                            "key": "output",
+                            "value": ""
+                        },
+                        "label": "Show decode error"
+                    },
+                    {
+                        "id": "yx1lvntlba",
+                        "t": "value",
+                        "x": 96,
+                        "y": 888,
+                        "p": {
+                            "key": "output",
+                            "value": ""
+                        },
+                        "label": "Show formatted JSON"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "hnnxls9eue",
+                        "b": "iyfsnkls3j",
+                        "port": "in"
+                    },
+                    {
+                        "a": "hf1r03zlg5",
+                        "b": "iyfsnkls3j",
+                        "port": "json",
+                        "out": "result"
+                    },
+                    {
+                        "a": "iyfsnkls3j",
+                        "b": "vjmv0gndkc",
+                        "port": "in"
+                    },
+                    {
+                        "a": "iyfsnkls3j",
+                        "b": "vjmv0gndkc",
+                        "port": "condition",
+                        "out": "success"
+                    },
+                    {
+                        "a": "vjmv0gndkc",
+                        "b": "pehdotupmx",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "iyfsnkls3j",
+                        "b": "pehdotupmx",
+                        "port": "data",
+                        "out": "result"
+                    },
+                    {
+                        "a": "pehdotupmx",
+                        "b": "yx1lvntlba",
+                        "port": "in"
+                    },
+                    {
+                        "a": "pehdotupmx",
+                        "b": "yx1lvntlba",
+                        "port": "value",
+                        "out": "json"
+                    },
+                    {
+                        "a": "vjmv0gndkc",
+                        "b": "c9q3onp8u4",
+                        "port": "in",
+                        "out": "false"
+                    },
+                    {
+                        "a": "iyfsnkls3j",
+                        "b": "c9q3onp8u4",
+                        "port": "value",
+                        "out": "error"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "ywkqg3myd4",
+            "t": "view",
+            "x": 552,
+            "y": 384,
+            "p": {
+                "file": "welcome",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "kl6n11hxxe",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "JSON Lab"
+                        }
+                    },
+                    {
+                        "id": "9ytroukp7k",
+                        "t": "html",
+                        "x": 192,
+                        "y": 144,
+                        "p": {
+                            "code": "<main><small>THUNDER / JSON LAB</small>\n<h1>Conversion result</h1>\n<pre>@var:output@</pre>\n<p>Try removing the closing brace from Sample JSON in the controller and run again.</p></main>",
+                            "css": "main{max-width:640px;margin:8vh auto;padding:2rem;background:var(--surface);border-radius:1rem} small{color:var(--primary);letter-spacing:.12em} pre{padding:1.25rem;border-left:4px solid var(--primary);background:var(--background);white-space:pre-wrap;overflow-wrap:anywhere}",
+                            "js": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "9ytroukp7k",
+                        "b": "kl6n11hxxe",
+                        "port": "content"
+                    }
+                ]
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "jibef0owm6",
+            "b": "uselfjix2j",
+            "port": "in"
+        },
+        {
+            "a": "jibef0owm6",
+            "b": "ywkqg3myd4",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

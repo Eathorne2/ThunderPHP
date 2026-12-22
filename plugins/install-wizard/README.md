@@ -2,6 +2,8 @@
 
 A first-run ThunderPHP installation wizard that creates `config.php` when the file does not exist.
 
+Requires Thunder Admin 1.5.1 or newer. Change `routes.base` to rename the installer. The URLs below use the defaults.
+
 ## Behavior
 
 - Loads on `/install`.
@@ -9,7 +11,7 @@ A first-run ThunderPHP installation wizard that creates `config.php` when the fi
 - Does not require database access except for the explicit connection test on Step 2.
 - Uses `config-sample.php` as the required source file check, then writes a clean `config.php` using collected values.
 - Saves an optional logo to `/assets/images/logo.jpg` and resizes it to max `512px` using GD.
-- Redirects to `login` after installation using `redirect('login')`.
+- Redirects to the named `auth.login` route after installation, defaulting to `login` if unavailable.
 - Can disable itself by setting this plugin's `config.json` `active` value to `false`.
 
 ## Installation

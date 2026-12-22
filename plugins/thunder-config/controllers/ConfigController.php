@@ -49,7 +49,12 @@ class ConfigController
     {
         $this->require_access();
 
-        if(URL(2) === 'upload-logo')
+        if (is_route('thunder-config.save') && ($_POST['action'] ?? '') === 'test_database_config') {
+            $this->test_database_config();
+            return;
+        }
+
+        if(is_route('thunder-config.upload-logo'))
         {
             $this->upload_logo();
             return;
@@ -64,17 +69,59 @@ class ConfigController
         $this->prepare_view();
     }
 
-    protected function require_access(): void
+    protected function test_database_config(): void
     {
-        if(method_exists($this->session, 'is_logged_in') && !$this->session->is_logged_in())
-        {
-            redirect(('login'));
+        header('Content-Type: application/json');
+        if (!$this->request->is_ajax() || !csrf_verify($_POST, 'config_db_test')) {
+            http_response_code(403);
+            echo json_encode(['success'=>false, 'local'=>'Reload this page before testing again.']);
+            exit;
         }
 
-        if(function_exists('user_can') && !user_can('manage-config'))
+        $msg = ['success'=>true];
+        foreach (['LOCAL', 'REMOTE'] as $environment) {
+            $prefix = $environment . '_DB_';
+            $key = strtolower($environment);
+            $host = trim((string)($_POST[$prefix.'HOST'] ?? ''));
+            $name = trim((string)($_POST[$prefix.'NAME'] ?? ''));
+            $driver = trim((string)($_POST[$prefix.'DRIVER'] ?? 'mysql'));
+            $port = trim((string)($_POST[$prefix.'PORT'] ?? '3306'));
+            if (!in_array($driver, \PDO::getAvailableDrivers(), true) || $host === '' || $name === '' || str_contains($host.$name, ';')
+                || !ctype_digit($port) || (int)$port < 1 || (int)$port > 65535) {
+                $msg[$key] = 'Provide an installed driver, host, port and database name.';
+                $msg['success'] = false;
+                continue;
+            }
+            try {
+                $dsn = "{$driver}:host={$host};port={$port};dbname={$name}";
+                if ($driver === 'mysql') $dsn .= ';charset=utf8mb4';
+                $pdo = new \PDO($dsn, $_POST[$prefix.'USER'] ?? '', $_POST[$prefix.'PASSWORD'] ?? '', [
+                    \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
+                    \PDO::ATTR_TIMEOUT => 5,
+                ]);
+                $pdo->query('SELECT 1');
+                $msg[$key] = 'Database connection successful.';
+            } catch (\Throwable $e) {
+                $msg['success'] = false;
+                $msg[$key] = 'Connection failed. Check the server and credentials.';
+            }
+        }
+        $msg['csrf'] = csrf('config_db_test', 1, false);
+        echo json_encode($msg);
+        exit;
+    }
+
+    protected function require_access(): void
+    {
+        if(!$this->session->is_logged_in())
+        {
+            redirect(has_route('auth.login') ? route_path('auth.login') : 'login');
+        }
+
+        if(!user_can('manage-config'))
         {
             message('fail', 'You do not have permission to manage configuration.');
-            redirect(('admin'));
+            redirect(route_path('admin.dashboard'));
         }
     }
 
@@ -92,10 +139,10 @@ class ConfigController
     {
         $post = $this->request->post();
 
-        if(function_exists('csrf_verify') && !csrf_verify($post))
+        if(!csrf_verify($post))
         {
             message('fail', 'Invalid security token. Please try again.');
-            redirect(('admin/thunder-config'));
+            redirect(route_path('thunder-config.index'));
         }
 
         $values = [];
@@ -122,7 +169,7 @@ class ConfigController
             message('fail', $result['message']);
         }
 
-        redirect(('admin/thunder-config'));
+        redirect(route_path('thunder-config.index'));
     }
 
     protected function upload_logo(): void
@@ -131,7 +178,7 @@ class ConfigController
 
         $post = $this->request->post();
 
-        if(function_exists('csrf_verify') && !csrf_verify($post))
+        if(!csrf_verify($post))
         {
             echo json_encode(['success' => false, 'message' => 'Invalid security token.']);
             exit;

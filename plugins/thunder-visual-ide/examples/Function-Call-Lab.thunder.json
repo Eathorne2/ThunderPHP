@@ -1,0 +1,242 @@
+{
+  "nodes": [
+    {
+      "id": "ptkxpa9zvy",
+      "t": "plugin",
+      "x": 288,
+      "y": 48,
+      "p": {
+        "name": "Function Call Lab",
+        "id": "function-call-lab",
+        "author": "",
+        "version": "1.0.0",
+        "description": "My first ThunderPHP plugin",
+        "look": "main"
+      }
+    },
+    {
+      "id": "akwzlqg2r5",
+      "t": "look",
+      "x": 24,
+      "y": 192,
+      "p": {
+        "folder": "main",
+        "colors": {
+          "primary": "#7353dd",
+          "background": "#f3f5ff",
+          "surface": "#ffffff",
+          "text": "#242341",
+          "secondary": "#1589a6",
+          "accent": "#de6088",
+          "border": "#ccd2e7",
+          "danger": "#b4233f",
+          "warning": "#a95a00",
+          "success": "#137347"
+        }
+      }
+    },
+    {
+      "id": "64gpfczj43",
+      "t": "route",
+      "x": 360,
+      "y": 48,
+      "p": {
+        "path": "/function-lab",
+        "method": "GET",
+        "routeName": "function-call-lab.demo"
+      }
+    },
+    {
+      "id": "r8098a994l",
+      "t": "controller",
+      "x": 288,
+      "y": 288,
+      "p": {
+        "file": "example",
+        "hookVariable": "data",
+        "priority": "10"
+      },
+      "child": {
+        "nodes": [
+          {
+            "id": "c6nixtw70n",
+            "t": "start",
+            "x": 192,
+            "y": 48,
+            "p": {}
+          },
+          {
+            "id": "3k424gz7mi",
+            "t": "string",
+            "x": 288,
+            "y": 48,
+            "p": {
+              "text": "Chanda"
+            },
+            "label": "Customer name"
+          },
+          {
+            "id": "3sf54jim4p",
+            "t": "string",
+            "x": 552,
+            "y": 48,
+            "p": {
+              "text": "!"
+            },
+            "label": "Punctuation"
+          },
+          {
+            "id": "ql6ehdyw10",
+            "t": "invoke",
+            "x": 312,
+            "y": 288,
+            "p": {
+              "functionId": "3heiy4edmx",
+              "args": "",
+              "result": "message"
+            }
+          },
+          {
+            "id": "3sgstp4su8",
+            "t": "value",
+            "x": 312,
+            "y": 552,
+            "p": {
+              "key": "welcome",
+              "value": "Hello, Thunder!"
+            },
+            "label": "Send message to View"
+          }
+        ],
+        "edges": [
+          {
+            "a": "c6nixtw70n",
+            "b": "ql6ehdyw10",
+            "port": "in"
+          },
+          {
+            "a": "3k424gz7mi",
+            "b": "ql6ehdyw10",
+            "port": "arg_name",
+            "out": "result"
+          },
+          {
+            "a": "3sf54jim4p",
+            "b": "ql6ehdyw10",
+            "port": "arg_punctuation",
+            "out": "result"
+          },
+          {
+            "a": "ql6ehdyw10",
+            "b": "3sgstp4su8",
+            "port": "in"
+          },
+          {
+            "a": "ql6ehdyw10",
+            "b": "3sgstp4su8",
+            "port": "value",
+            "out": "result"
+          }
+        ]
+      }
+    },
+    {
+      "id": "428bgjay65",
+      "t": "view",
+      "x": 576,
+      "y": 288,
+      "p": {
+        "file": "example",
+        "look": "main",
+        "hook": "view",
+        "priority": "10",
+        "layout": "auto",
+        "unwired": "global",
+        "sharedHook": "false",
+        "pagination": "auto"
+      },
+      "child": {
+        "nodes": [
+          {
+            "id": "6z7y42tbun",
+            "t": "output",
+            "x": 192,
+            "y": 480,
+            "p": {
+              "title": "Welcome"
+            }
+          },
+          {
+            "id": "o3xcvs44qn",
+            "t": "html",
+            "x": 288,
+            "y": 72,
+            "p": {
+              "code": "<main><small>FUNCTION CALL LAB</small><h1>{{ welcome }}</h1><p>The greeting uses its default. Change the String nodes in the controller to try a different name and punctuation.</p></main>",
+              "css": "main{max-width:36rem;background:var(--surface);padding:2rem;border-top:4px solid var(--primary)} small{color:var(--primary);letter-spacing:.15em}",
+              "js": ""
+            }
+          }
+        ],
+        "edges": [
+          {
+            "a": "o3xcvs44qn",
+            "b": "6z7y42tbun",
+            "port": "content"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3heiy4edmx",
+      "t": "functionDef",
+      "x": 288,
+      "y": 528,
+      "p": {
+        "name": "greetCustomer",
+        "parameters": "(name, greeting = 'Welcome', punctuation = '!')",
+        "functionFile": ""
+      },
+      "child": {
+        "nodes": [
+          {
+            "id": "rlvpywg2fk",
+            "t": "start",
+            "x": 192,
+            "y": 48,
+            "p": {}
+          },
+          {
+            "id": "lahwvcdfpv",
+            "t": "returnValue",
+            "x": 288,
+            "y": 312,
+            "p": {
+              "expression": "$greeting . ', ' . $name . $punctuation"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "a": "rlvpywg2fk",
+            "b": "lahwvcdfpv",
+            "port": "in"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "a": "64gpfczj43",
+      "b": "r8098a994l",
+      "port": "in"
+    },
+    {
+      "a": "64gpfczj43",
+      "b": "428bgjay65",
+      "port": "in"
+    }
+  ],
+  "format": "thunder-studio-1"
+}

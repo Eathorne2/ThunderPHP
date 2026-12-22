@@ -20,7 +20,7 @@ This removes generated thumbnails that match the internal naming pattern for a g
 
 ```php
 $image = new \Core\Image();
-$image->delete_thumbnails(ROOTPATH . 'public/uploads/photo.jpg');
+$image->delete_thumbnails('uploads/photo.jpg');
 ```
 
 This is useful when an original image is replaced and old thumbnails should be removed.
@@ -35,8 +35,8 @@ That means code like this works without manually creating the folder first:
 $image = new \Core\Image();
 
 $image->make_thumbnail(
-	ROOTPATH . 'public/uploads/photo.jpg',
-	ROOTPATH . 'public/uploads/thumbs/cards/photo_300x200.jpg',
+	'uploads/photo.jpg',
+	'uploads/thumbs/cards/photo_300x200.jpg',
 	300,
 	200,
 	'crop'
@@ -60,7 +60,7 @@ The class exposes an `error` property for the last encountered issue.
 ```php
 $image = new \Core\Image();
 
-$path = $image->convert_to_webp(ROOTPATH . 'public/uploads/test.xyz');
+$path = $image->convert_to_webp('uploads/test.xyz');
 
 if(!is_file($path))
 {

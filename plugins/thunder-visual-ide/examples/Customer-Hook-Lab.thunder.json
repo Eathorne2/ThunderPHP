@@ -1,0 +1,249 @@
+{
+    "nodes": [
+        {
+            "id": "d4p09fol6",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Customer Hook Lab",
+                "id": "customer-hook-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "A page fires customers.get. One callback prepares the data and includes a card and a form.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "c2ymbg113f",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "k3ivatsyrl",
+            "t": "route",
+            "x": 432,
+            "y": 192,
+            "p": {
+                "path": "/customer-hook-lab",
+                "method": "GET",
+                "routeName": "customers.demo"
+            }
+        },
+        {
+            "id": "aafp6vr7s5",
+            "t": "view",
+            "x": 96,
+            "y": 420,
+            "p": {
+                "file": "customers",
+                "look": "main",
+                "hook": "view",
+                "priority": "10",
+                "layout": "auto",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "6szeoxzjn2",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "Customer Hook Lab"
+                        }
+                    },
+                    {
+                        "id": "a5uwmtg621",
+                        "t": "inline",
+                        "x": 192,
+                        "y": 240,
+                        "p": {
+                            "code": "do_action('customers.get', ['name' => 'Leya Banda', 'city' => 'Lusaka', 'email' => 'leya@example.com']);"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "a5uwmtg621",
+                        "b": "6szeoxzjn2",
+                        "port": "content"
+                    }
+                ]
+            },
+            "label": "Customer page"
+        },
+        {
+            "id": "ozy7fthixe",
+            "t": "controller",
+            "x": 624,
+            "y": 420,
+            "p": {
+                "file": "prepare-customer",
+                "hookVariable": "customer",
+                "priority": "15"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "3c8lh282dp",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "qx60o63wyq",
+                        "t": "hookData",
+                        "x": 504,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "crztium7sh",
+                        "t": "value",
+                        "x": 192,
+                        "y": 288,
+                        "p": {
+                            "key": "customer",
+                            "value": "Hello, Thunder!"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "3c8lh282dp",
+                        "b": "crztium7sh",
+                        "port": "in"
+                    },
+                    {
+                        "a": "qx60o63wyq",
+                        "b": "crztium7sh",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            },
+            "label": "Prepare customer"
+        },
+        {
+            "id": "jvxexcq2t2",
+            "t": "view",
+            "x": 624,
+            "y": 640,
+            "p": {
+                "file": "customer-card",
+                "look": "main",
+                "hook": "customers.get",
+                "priority": "7",
+                "layout": "auto",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "yyxhov8ysj",
+                        "t": "output",
+                        "x": 336,
+                        "y": 720,
+                        "p": {
+                            "title": "Welcome"
+                        }
+                    },
+                    {
+                        "id": "878rqobg18",
+                        "t": "html",
+                        "x": 336,
+                        "y": 480,
+                        "p": {
+                            "code": "<article class=\"customer-panel\">\n  <small>CUSTOMER DETAILS</small>\n  <h2>{{ customer.name }}</h2>\n  <p>{{ customer.city }}</p>\n  @include:contact@\n</article>",
+                            "css": ".customer-panel {border:1px solid var(--border);padding:24px;background:var(--surface);border-radius:20px}\n.customer-panel small {font-weight:bold;letter-spacing:.1em;color:var(--primary)}\n.customer-panel form {padding:0}",
+                            "js": ""
+                        }
+                    },
+                    {
+                        "id": "g7qwhu38ce",
+                        "t": "form",
+                        "x": 336,
+                        "y": 264,
+                        "p": {
+                            "action": "",
+                            "method": "GET",
+                            "button": "Preview again"
+                        }
+                    },
+                    {
+                        "id": "y5cepqbax3",
+                        "t": "input",
+                        "x": 336,
+                        "y": 72,
+                        "p": {
+                            "label": "Contact email",
+                            "name": "email",
+                            "type": "email",
+                            "defaultValue": "customer.email",
+                            "errorKey": "errors.email",
+                            "width": "12",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": []
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "y5cepqbax3",
+                        "b": "g7qwhu38ce",
+                        "port": "content"
+                    },
+                    {
+                        "a": "g7qwhu38ce",
+                        "b": "878rqobg18",
+                        "port": "include:contact"
+                    },
+                    {
+                        "a": "878rqobg18",
+                        "b": "yyxhov8ysj",
+                        "port": "content"
+                    }
+                ]
+            },
+            "label": "Customer details"
+        }
+    ],
+    "edges": [
+        {
+            "a": "k3ivatsyrl",
+            "b": "aafp6vr7s5",
+            "port": "in"
+        },
+        {
+            "a": "k3ivatsyrl",
+            "b": "ozy7fthixe",
+            "port": "in"
+        },
+        {
+            "a": "ozy7fthixe",
+            "b": "jvxexcq2t2",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

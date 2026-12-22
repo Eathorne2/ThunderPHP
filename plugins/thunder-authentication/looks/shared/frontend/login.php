@@ -18,7 +18,7 @@ do_action('auth_before_login_page');
         <div class="th-auth-card">
             <?php require plugin_path('looks/shared/frontend/_messages.php'); ?>
             <?php do_action('auth_before_login_form'); ?>
-            <form class="th-auth-form" method="post" action="<?=esc(ROOT . '/login')?>">
+            <form class="th-auth-form" method="post" action="<?=esc(route_url('auth.login.submit'))?>">
                 <?=csrf()?>
                 <input type="hidden" name="return_to" value="<?=esc(old_value('return_to', (string)($_GET['return'] ?? '')))?>">
                 <?php do_action('auth_login_form_start'); ?>
@@ -48,8 +48,9 @@ do_action('auth_before_login_page');
                 <?php do_action('auth_login_form_end'); ?>
             </form>
             <?php do_action('auth_after_login_form'); ?>
+            <p class="th-auth-switch"><a class="th-auth-link" href="<?=esc(rtrim((string)ROOT, '/') . '/')?>"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to home</a></p>
             <?php if ($registration_enabled): ?>
-                <p class="th-auth-switch">No account yet? <a class="th-auth-link" href="<?=esc(ROOT . '/signup')?>">Create one</a></p>
+                <p class="th-auth-switch">No account yet? <a class="th-auth-link" href="<?=esc(route_url('auth.signup'))?>">Create one</a></p>
             <?php endif; ?>
         </div>
     </div>

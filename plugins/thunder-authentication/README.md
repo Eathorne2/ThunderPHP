@@ -66,7 +66,7 @@ Those features are intended for a separate companion plugin.
 - ThunderPHP core compatible with `^1.0.0`
 - PHP 8.0 or newer
 - MySQL or MariaDB
-- Thunder Admin is recommended and declared as an optional dependency
+- Thunder Admin 1.5.1 or newer is required. Change `routes.base.login`, `routes.base.signup`, `routes.base.account` and other keys to rename their URL segments. The admin section uses `/@thunder-admin.admin/@base`. Keep the global route for session and permission checks. The admin menu, user links, notifications, titles and widget are registered lazily in `callbacks.php`.
 
 No existing application tables are required. The plugin owns its user records and supporting data.
 
@@ -93,7 +93,7 @@ Confirm the plugin is active in `config.json`, then visit:
 /admin/auth/users
 ```
 
-The first successfully registered user becomes account ID `1`, is activated automatically, and receives the protected `admin` role. Any user whose `auth_users.role` value is `admin` is also treated as an administrator.
+The first successfully registered user becomes account ID `1`, is activated automatically, and receives the protected `admin` role. For other users, current role assignments determine administrator access.
 
 ## Main routes
 
@@ -420,3 +420,16 @@ php -l
 for every PHP file, and all `config.json` and `look.json` manifests have been parsed as valid JSON.
 
 Runtime behavior should still be tested inside the target ThunderPHP project because the exact `users` schema, session implementation, upload paths, and active foundational plugin are application-specific.
+
+## v1.1.1 access-control fix (2026-10-27)
+
+- `auth_user_roles_map` is now the sole source for assigned roles. `auth_users.role` remains a legacy compatibility mirror, never a source of access grants.
+- Role and permission filters discard stale role/permission arrays from the login session; they load effective grants for the logged-in user from the database.
+- The original system administrator (ID 1) retains protected administrator access. Any other administrator can be demoted, including their own account (ensure another administrator exists).
+- Role and role-permission writes are transactional, with error reporting rather than false save-success messages.
+- User edit screens show the effective database permission count and granted slugs to assist with diagnosing permission configuration.
+- No migration. Sign out and sign back in after installing to clear older login session state.
+
+### Login home navigation (1.1.2)
+
+Every login look now shares a `Back to home` link, using the application ROOT and the shared `looks/shared/frontend/login.php` template. `auth_tables()` resolves table mappings explicitly using `get_value('auth_tables','thunder-authentication')` to avoid cross-plugin context problems; this fix was already present in the supplied ZIP.

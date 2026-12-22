@@ -14,6 +14,8 @@ keywords: ["hook", "system", "actions", "filters", "reference", "registering", "
 - `do_action()`
 - `add_filter()`
 - `do_filter()`
+- `has_action()`
+- `has_filter()`
 
 The hook system is the core of plugin communication in ThunderPHP.
 
@@ -82,16 +84,15 @@ When callbacks run, ThunderPHP temporarily switches app context to the plugin th
 **Recipe: add admin menu links**
 
 ```php
-add_filter('basic-admin_before_admin_links', function($links) {
-    $vars = get_value();
-
-    $obj = (object)[];
-    $obj->title  = 'Blog';
-    $obj->link   = ROOT . '/' . $vars['admin_route'] . '/' . $vars['plugin_route'];
-    $obj->icon   = 'fa-solid fa-file-lines';
-    $obj->parent = 0;
-
-    $links[] = $obj;
+add_filter('admin_before_links', function(array $links): array {
+    $links[plugin_id()][] = (object) [
+        'title' => 'Blog',
+        'link' => ROOT . '/admin/blog',
+        'icon' => 'fa-solid fa-file-lines',
+        'parent' => '',
+        'slug' => 'blog',
+        'order' => 10,
+    ];
     return $links;
 });
 ```
@@ -114,3 +115,15 @@ add_filter('user_roles', function($roles) {
     return $roles;
 });
 ```
+
+**`has_action(string $hook): bool` and `has_filter(string $hook): bool`**
+
+Check whether a hook has an eligible registered callback or an eligible plugin's pending lazy declaration. They do not load `callbacks.php`, execute a handler, or check user authorization. A pending declaration is a promise, not proof that the file registers a working callback. After loading, named-route restrictions are checked normally.
+
+```php
+if (has_filter('customers.get_all')) {
+    $customers = do_filter('customers.get_all', []);
+}
+```
+
+The first dispatch loads all eligible declared providers, then executes callbacks. Legacy-only hooks preserve existing priority slots. For hooks with lazy callbacks, requested priorities sort first, ordinary callbacks precede lazy callbacks at equal priority, and lazy providers follow plugin `index` order (then discovery order). Each provider file is included once.

@@ -68,7 +68,7 @@ if (is_route('auth.admin.fields.store')) {
     $post = auth_request()->post();
     if (!is_array($post) || !csrf_verify($post)) {
         auth_flash('fail', 'Your session expired. Please try again.');
-        redirect('admin/auth/fields/create');
+        redirect(route_path('auth.admin.fields.create'));
         exit;
     }
     $data = controller_field_payload($post);
@@ -80,7 +80,7 @@ if (is_route('auth.admin.fields.store')) {
     if ($existing) $errors[] = 'That field key is already in use.';
     if ($errors !== []) {
         auth_flash('fail', implode('<br>', $errors));
-        redirect('admin/auth/fields/create');
+        redirect(route_path('auth.admin.fields.create'));
         exit;
     }
     $orderRow = auth_db()->get_row('SELECT COALESCE(MAX(sort_order), 0) AS max_order FROM ' . auth_table('fields'));
@@ -102,13 +102,13 @@ if (is_route('auth.admin.fields.store')) {
         ]);
     if ($db->has_error || $db->insert_id < 1) {
         auth_flash('fail', $db->error ?: 'Field could not be created.');
-        redirect('admin/auth/fields/create');
+        redirect(route_path('auth.admin.fields.create'));
         exit;
     }
     $fieldId = (int)$db->insert_id;
     controller_save_field_options($fieldId, $data['options_text']);
     auth_flash('success', 'Extra field created.');
-    redirect('admin/auth/fields/' . $fieldId);
+    redirect(route_path('auth.admin.fields.edit', ['id' => $fieldId]));
     exit;
 }
 
@@ -116,7 +116,7 @@ $fieldId = (int)get_param('id');
 $field = auth_db()->get_row('SELECT * FROM ' . auth_table('fields') . ' WHERE id = :id LIMIT 1', ['id' => $fieldId]);
 if (!$field) {
     auth_flash('fail', 'Field not found.');
-    redirect('admin/auth/fields');
+    redirect(route_path('auth.admin.fields'));
     exit;
 }
 
@@ -134,7 +134,7 @@ if (is_route('auth.admin.fields.edit')) {
 $post = auth_request()->post();
 if (!is_array($post) || !csrf_verify($post)) {
     auth_flash('fail', 'Your session expired. Please try again.');
-    redirect('admin/auth/fields/' . $fieldId);
+    redirect(route_path('auth.admin.fields.edit', ['id' => $fieldId]));
     exit;
 }
 
@@ -150,7 +150,7 @@ if (is_route('auth.admin.fields.update')) {
     if ($existing) $errors[] = 'That field key is already in use.';
     if ($errors !== []) {
         auth_flash('fail', implode('<br>', $errors));
-        redirect('admin/auth/fields/' . $fieldId);
+        redirect(route_path('auth.admin.fields.edit', ['id' => $fieldId]));
         exit;
     }
     auth_db()->query('UPDATE ' . auth_table('fields') . ' SET
@@ -169,7 +169,7 @@ if (is_route('auth.admin.fields.update')) {
         ]);
     controller_save_field_options($fieldId, $data['options_text']);
     auth_flash('success', 'Extra field updated.');
-    redirect('admin/auth/fields/' . $fieldId);
+    redirect(route_path('auth.admin.fields.edit', ['id' => $fieldId]));
     exit;
 }
 
@@ -188,7 +188,7 @@ if (is_route('auth.admin.fields.move')) {
             'sort_order' => (int)$field->sort_order, 'id' => (int)$neighbor->id
         ]);
     }
-    redirect('admin/auth/fields');
+    redirect(route_path('auth.admin.fields'));
     exit;
 }
 
@@ -198,6 +198,6 @@ if (is_route('auth.admin.fields.delete')) {
     auth_db()->query('DELETE FROM ' . auth_table('field_options') . ' WHERE field_id = :field_id', ['field_id' => $fieldId]);
     auth_db()->query('DELETE FROM ' . auth_table('fields') . ' WHERE id = :id', ['id' => $fieldId]);
     auth_flash('success', 'Extra field deleted.');
-    redirect('admin/auth/fields');
+    redirect(route_path('auth.admin.fields'));
     exit;
 }

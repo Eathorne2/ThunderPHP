@@ -1,0 +1,242 @@
+{
+    "nodes": [
+        {
+            "id": "412eg5bkvt",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Loop Studio",
+                "id": "loop-studio",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Team directory and numbered steps",
+                "look": "main"
+            }
+        },
+        {
+            "id": "30is2x5uu2",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "brhnp5kzqg",
+            "t": "route",
+            "x": 288,
+            "y": 216,
+            "p": {
+                "path": "/loop-studio",
+                "method": "GET",
+                "routeName": ""
+            }
+        },
+        {
+            "id": "0drkz4r8tg",
+            "t": "controller",
+            "x": 48,
+            "y": 432,
+            "p": {
+                "file": "team",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "xl8q4tc90w",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "w9syktix8c",
+                        "t": "setExpression",
+                        "x": 192,
+                        "y": 216,
+                        "p": {
+                            "variable": "users",
+                            "expression": "[['name' => 'Tala Mwansa', 'initials' => 'TM', 'role' => 'Illustrator', 'email' => 'tala@example.com'], ['name' => 'Luka Banda', 'initials' => 'LB', 'role' => 'Developer', 'email' => 'luka@example.com'], ['name' => 'Maya Phiri', 'initials' => 'MP', 'role' => 'Designer', 'email' => 'maya@example.com']]"
+                        }
+                    },
+                    {
+                        "id": "p04jlh8y69",
+                        "t": "value",
+                        "x": 192,
+                        "y": 432,
+                        "p": {
+                            "key": "users",
+                            "value": "Hello, Thunder!"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "xl8q4tc90w",
+                        "b": "w9syktix8c",
+                        "port": "in"
+                    },
+                    {
+                        "a": "w9syktix8c",
+                        "b": "p04jlh8y69",
+                        "port": "in"
+                    },
+                    {
+                        "a": "w9syktix8c",
+                        "b": "p04jlh8y69",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "bveaa59sjn",
+            "t": "view",
+            "x": 552,
+            "y": 432,
+            "p": {
+                "file": "team",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "423ivvkndv",
+                        "t": "output",
+                        "x": 264,
+                        "y": 696,
+                        "p": {
+                            "title": "Design workshop"
+                        }
+                    },
+                    {
+                        "id": "3pp2hm8lwd",
+                        "t": "html",
+                        "x": 48,
+                        "y": 48,
+                        "p": {
+                            "code": "<article class=\"tl-member\">\n  <span class=\"tl-avatar\">@var:user.initials@</span>\n  <div><strong>@var:user.name@</strong><small>@var:user.role@</small></div>\n  <a href=\"mailto:@var:user.email@\">Email ↗</a>\n</article>",
+                            "css": ".tl-member{display:flex;align-items:center;gap:16px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;margin:10px 0;padding:18px}\n.tl-member .tl-avatar{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--primary) 14%,var(--surface));color:var(--primary);font-weight:750}\n.tl-member small{opacity:.72;margin:2px 0 0}\n.tl-member a{margin-left:auto;color:var(--primary);font-weight:650;text-decoration:none}\n@media(max-width:410px){.tl-member{flex-wrap:wrap}}",
+                            "js": ""
+                        },
+                        "label": "Team member"
+                    },
+                    {
+                        "id": "6pbugl2pqm",
+                        "t": "html",
+                        "x": 504,
+                        "y": 48,
+                        "p": {
+                            "code": "<div class=\"tl-step\">\n  <span>@var:index@</span>\n  <strong>Workshop session @var:index@</strong>\n  <small>45 min</small>\n</div>",
+                            "css": ".tl-step{display:flex;align-items:center;gap:14px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin:8px 0}\n.tl-step span{background:var(--primary);color:var(--surface);border-radius:10px;min-width:34px;text-align:center;line-height:34px;font-weight:700}\n.tl-step small{margin-left:auto;color:var(--secondary);white-space:nowrap}",
+                            "js": ""
+                        },
+                        "label": "Numbered step"
+                    },
+                    {
+                        "id": "lmxk4dtkzz",
+                        "t": "loop",
+                        "x": 48,
+                        "y": 264,
+                        "p": {
+                            "repeat": "Array",
+                            "count": "3",
+                            "array": "users",
+                            "item": "user",
+                            "index": "index",
+                            "key": "key",
+                            "sample": "[\n  {\n    \"name\": \"Tala Mwansa\",\n    \"initials\": \"TM\",\n    \"role\": \"Illustrator\",\n    \"email\": \"tala@example.com\"\n  },\n  {\n    \"name\": \"Luka Banda\",\n    \"initials\": \"LB\",\n    \"role\": \"Developer\",\n    \"email\": \"luka@example.com\"\n  },\n  {\n    \"name\": \"Maya Phiri\",\n    \"initials\": \"MP\",\n    \"role\": \"Designer\",\n    \"email\": \"maya@example.com\"\n  }\n]"
+                        },
+                        "label": "For each user"
+                    },
+                    {
+                        "id": "ndesxdv04r",
+                        "t": "loop",
+                        "x": 504,
+                        "y": 264,
+                        "p": {
+                            "repeat": "Count",
+                            "count": "3",
+                            "array": "users",
+                            "item": "user",
+                            "index": "index",
+                            "key": "key",
+                            "sample": ""
+                        },
+                        "label": "Three steps"
+                    },
+                    {
+                        "id": "0m6wonsnus",
+                        "t": "html",
+                        "x": 264,
+                        "y": 480,
+                        "p": {
+                            "code": "<main class=\"workshop\">\n<h1>Design workshop</h1>\n<h2>Meet the team</h2>\n@include:people@\n<h2>Workshop steps</h2>\n@include:sessions@\n</main>",
+                            "css": ".workshop{max-width:680px;margin:4rem auto;padding:0 1rem}.workshop h2{margin-top:2rem;font-size:1.1rem;color:var(--primary)}",
+                            "js": ""
+                        },
+                        "label": "Workshop layout"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "3pp2hm8lwd",
+                        "b": "lmxk4dtkzz",
+                        "port": "content"
+                    },
+                    {
+                        "a": "6pbugl2pqm",
+                        "b": "ndesxdv04r",
+                        "port": "content"
+                    },
+                    {
+                        "a": "lmxk4dtkzz",
+                        "b": "0m6wonsnus",
+                        "port": "include:people"
+                    },
+                    {
+                        "a": "ndesxdv04r",
+                        "b": "0m6wonsnus",
+                        "port": "include:sessions"
+                    },
+                    {
+                        "a": "0m6wonsnus",
+                        "b": "423ivvkndv",
+                        "port": "content"
+                    }
+                ]
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "brhnp5kzqg",
+            "b": "0drkz4r8tg",
+            "port": "in"
+        },
+        {
+            "a": "brhnp5kzqg",
+            "b": "bveaa59sjn",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

@@ -13,16 +13,15 @@ Many ThunderPHP projects use a plugin-based admin system.
 Add a sidebar link:
 
 ```php
-add_filter('admin_before_links', function($links){
-    $vars = get_value();
-
-    $obj = (object)[];
-    $obj->title = 'Blog';
-    $obj->link = ROOT . '/'.$vars['admin_route'].'/'.$vars['plugin_route'];
-    $obj->icon = 'fa-solid fa-newspaper';
-    $obj->parent = 0;
-    $links[] = $obj;
-
+add_filter('admin_before_links', function(array $links): array {
+    $links[plugin_id()][] = (object) [
+        'title' => 'Blog',
+        'link' => ROOT . '/admin/blog',
+        'icon' => 'fa-solid fa-newspaper',
+        'parent' => '',
+        'slug' => 'blog',
+        'order' => 10,
+    ];
     return $links;
 });
 ```

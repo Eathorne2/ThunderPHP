@@ -43,7 +43,7 @@ set_value([
 ]);
 
 add_action('controller', function() {
-    if(page() == 'admin' && user_can('edit posts')) {
+    if(page() == 'admin' && user_can('blog.edit_post')) {
         // controller logic
     }
 });

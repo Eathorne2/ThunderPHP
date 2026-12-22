@@ -167,7 +167,7 @@ trait QueryBuilder
     }
 
     // -------------------- WHERE (with grouping) --------------------
-    public function where(string $column, string $operator = null, $value = null, string $boolean = 'AND'): self
+    public function where(string $column, ?string $operator = null, $value = null, string $boolean = 'AND'): self
     {
         if ($value === null) {
             $value = $operator;
@@ -185,7 +185,7 @@ trait QueryBuilder
         return $this;
     }
 
-    public function orWhere(string $column, string $operator = null, $value = null): self
+    public function orWhere(string $column, ?string $operator = null, $value = null): self
     {
         return $this->where($column, $operator, $value, 'OR');
     }

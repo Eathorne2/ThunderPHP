@@ -32,7 +32,7 @@ function tc_value(array $values, string $key, $default = '')
     </div>
 
     <div class="tc-grid">
-        <form method="post" class="tc-card tc-form">
+        <form method="post" action="<?=esc(route_url('thunder-config.save'))?>" class="tc-card tc-form">
             <?=csrf()?>
 
             <div class="tc-section-head">
@@ -66,7 +66,7 @@ function tc_value(array $values, string $key, $default = '')
                         <i class="fa-solid fa-upload"></i>
                         Upload Logo
                     </label>
-                    <input id="tcLogoInput" type="file" accept="image/jpeg,image/png,image/gif,image/webp" data-upload-url="<?=base_url('admin/thunder-config/upload-logo')?>">
+                    <input id="tcLogoInput" type="file" accept="image/jpeg,image/png,image/gif,image/webp" data-upload-url="<?=esc(route_url('thunder-config.upload-logo'))?>">
                     <div class="tc-progress" id="tcUploadProgressWrap"><span id="tcUploadProgress"></span></div>
                     <div class="tc-upload-status" id="tcUploadStatus"></div>
                     <p class="tc-note">Uploaded logos are resized proportionally so the largest side is no more than 512px.</p>
@@ -153,7 +153,7 @@ function tc_value(array $values, string $key, $default = '')
                 <button class="tc-btn tc-btn-primary" type="submit" <?=!$writable ? 'disabled' : ''?>>
                     <i class="fa-solid fa-floppy-disk"></i> Save Configuration
                 </button>
-                <a class="tc-btn" href="<?=base_url('admin')?>">
+                <a class="tc-btn" href="<?=esc(route_url('admin.dashboard'))?>">
                     <i class="fa-solid fa-arrow-left"></i> Back to Admin
                 </a>
             </div>
@@ -185,6 +185,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
     if(!btn || !result) return;
 
+    let testToken = <?=json_encode(csrf('config_db_test', 1, false))?>;
     btn.addEventListener('click', function(){
 
         result.textContent = 'Testing connection...';
@@ -195,7 +196,9 @@ document.addEventListener('DOMContentLoaded', function(){
 
         data.append('action', 'test_database_config');
 
-        fetch(window.location.href, {
+        data.set('config_db_test', testToken);
+        btn.disabled = true;
+        fetch(form.action, {
             method: 'POST',
             body: data,
             headers: {
@@ -204,14 +207,15 @@ document.addEventListener('DOMContentLoaded', function(){
         })
         .then(response => response.json())
         .then(json => {
-            let text = '<br>';
-            text += 'local: '+(json.local || 'No response received.');
-            text += "<br>remote: "+(json.remote || 'No response received.');
-            result.innerHTML = text;
+            if (json.csrf) testToken = json.csrf;
+            result.style.whiteSpace = 'pre-line';
+            result.textContent = 'Local: ' + (json.local || 'No response received.') +
+                '\nRemote: ' + (json.remote || 'No response received.');
             result.className = json.success
                 ? 'tc-test-result tc-is-success'
                 : 'tc-test-result tc-is-error';
         })
+        .finally(() => { btn.disabled = false; })
         .catch(() => {
             result.textContent = 'Connection test failed unexpectedly.';
             result.className = 'tc-test-result tc-is-error';

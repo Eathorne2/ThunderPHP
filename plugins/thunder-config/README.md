@@ -13,6 +13,8 @@
 
 ## Route
 
+Requires Thunder Admin 1.5.1 or newer. The menu link loads from `callbacks.php` for users with `manage-config`. Change `routes.base.default` for this page and `routes.base.upload` for the upload segment. The following paths use default values.
+
 ```text
 /admin/thunder-config
 ```

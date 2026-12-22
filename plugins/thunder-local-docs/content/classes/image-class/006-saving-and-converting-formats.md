@@ -24,8 +24,8 @@ This reads an existing image and writes it to a new destination. The output form
 $image = new \Core\Image();
 
 $image->save_as(
-	ROOTPATH . 'public/uploads/photo.jpg',
-	ROOTPATH . 'public/uploads/photo.webp'
+	'uploads/photo.jpg',
+	'uploads/photo.webp'
 );
 ```
 
@@ -35,8 +35,8 @@ $image->save_as(
 $image = new \Core\Image();
 
 $image->save_as(
-	ROOTPATH . 'public/uploads/image.png',
-	ROOTPATH . 'public/uploads/image.jpg'
+	'uploads/image.png',
+	'uploads/image.jpg'
 );
 ```
 
@@ -50,7 +50,7 @@ This is a convenience method for saving an image as `webp`.
 
 ```php
 $image = new \Core\Image();
-$image->convert_to_webp(ROOTPATH . 'public/uploads/photo.jpg');
+$image->convert_to_webp('uploads/photo.jpg');
 ```
 
 If `dest` is omitted, the method creates a path with the same filename and a `.webp` extension.
@@ -61,8 +61,8 @@ If `dest` is omitted, the method creates a path with the same filename and a `.w
 $image = new \Core\Image();
 
 $image->convert_to_webp(
-	ROOTPATH . 'public/uploads/photo.jpg',
-	ROOTPATH . 'public/uploads/converted/photo.webp'
+	'uploads/photo.jpg',
+	'uploads/converted/photo.webp'
 );
 ```
 

@@ -5,6 +5,18 @@
     Require all granted
 </FilesMatch>
 
+# Block direct access to PHP scripts and server-side source files
+<FilesMatch "(?i)\.(php[0-9]*|phtml|phar|phps|inc)$">
+    Require all denied
+</FilesMatch>
+
 <FilesMatch "\.(php|phtml|phar|json|sql|log|env|ini|yml|yaml|sh|bat|md|txt)$">
     Require all denied
 </FilesMatch>
+
+# Block private configuration, logs, and backup archives
+<FilesMatch "(?i)\.(json|sql|log|env|ini|ya?ml|bak|backup|old|orig|zip|tar|gz|7z|rar|dump)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes

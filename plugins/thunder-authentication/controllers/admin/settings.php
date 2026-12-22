@@ -21,7 +21,7 @@ auth_admin_guard('auth.edit_settings');
 $post = auth_request()->post();
 if (!is_array($post) || !csrf_verify($post)) {
     auth_flash('fail', 'Your session expired. Please try again.');
-    redirect('admin/auth/settings');
+    redirect(route_path('auth.admin.settings'));
     exit;
 }
 
@@ -68,5 +68,5 @@ foreach ($keys as $key) {
 auth_audit('auth.settings_updated', 'Authentication settings updated.', auth_current_user_id());
 do_action('auth_admin_after_settings', ['settings' => auth_get_settings(true)]);
 auth_flash('success', 'Authentication settings saved.');
-redirect('admin/auth/settings?tab=' . rawurlencode((string)($post['active_tab'] ?? 'general')));
+redirect(route_path('auth.admin.settings') . '?tab=' . rawurlencode((string)($post['active_tab'] ?? 'general')));
 exit;

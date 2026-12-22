@@ -1,7 +1,7 @@
 {
     "name": "Thunder Local Docs",
     "type": "Companion",
-    "version": "1.0.3",
+    "version": "1.0.12",
     "core_requires": "^1.0.0",
     "id": "thunder-local-docs",
     "description": "Fast, database-free local documentation for ThunderPHP using Markdown files and a generated search index.",
@@ -14,10 +14,17 @@
     "permissions": [],
     "routes": {
         "on": [
-            "docs"
+            "@base"
         ],
         "off": [],
-        "routes": []
+        "routes": [
+            {
+                "method": "GET",
+                "pattern": "/@base",
+                "name": "docs.index"
+            }
+        ],
+        "base": "docs"
     },
     "dependencies": {}
 }

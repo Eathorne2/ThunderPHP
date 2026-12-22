@@ -23,8 +23,8 @@ $image = new Image();
 $image->set_webp_quality(80);
 
 $webp = $image->convert_to_webp(
-	ROOTPATH . 'public/uploads/gallery/photo1.jpg',
-	ROOTPATH . 'public/uploads/gallery-webp/photo1.webp'
+	'uploads/gallery/photo1.jpg',
+	'uploads/gallery-webp/photo1.webp'
 );
 
 if(!is_file($webp))
@@ -42,16 +42,16 @@ $image = new Image();
 $image->set_webp_quality(80);
 
 $files = [
-	ROOTPATH . 'public/uploads/gallery/photo1.jpg',
-	ROOTPATH . 'public/uploads/gallery/photo2.jpg',
-	ROOTPATH . 'public/uploads/gallery/photo3.png',
+	'uploads/gallery/photo1.jpg',
+	'uploads/gallery/photo2.jpg',
+	'uploads/gallery/photo3.png',
 ];
 
 foreach($files as $file)
 {
 	$info = pathinfo($file);
 
-	$dest = ROOTPATH . 'public/uploads/gallery-webp/' . $info['filename'] . '.webp';
+	$dest = 'uploads/gallery-webp/' . $info['filename'] . '.webp';
 	$image->convert_to_webp($file, $dest);
 
 	if(!is_file($dest))

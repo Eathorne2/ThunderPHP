@@ -1,54 +1,38 @@
 {
-	"name":"New Plugin",
-	"version":"1.0.0",
-	"core_requires":"^1.0.0",
-	"id":"new-plugin",
-	"description":"",
-	"author":"",
-	"website":"",
-	"thumbnail":"thumbnail.png",
-	"look":"main",
-	"active":true,
-	"index":1,
-	"permissions": 
-	[
-	    {
-	      "name":"Add Post",
-	      "slug":"add_post",
-	      "group":"Post Management",
-	      "description":"Adding new posts in the admin section"
-	    },
-	    {
-	      "name":"Edit Post",
-	      "slug":"edit_post",
-	      "group":"Post Management",
-	      "description":"Editing of posts in the admin section"
-	    }
-	    
-	],
-	"routes": {
-		"on":["all"],
-		"off":[],
-		"routes":[
-			{
-				"method":"GET",
-				"pattern":"/home",
-				"name":"home.index"
-			},
-			{
-				"method":"GET",
-				"pattern":"/contact",
-				"name":"contact.index"
-			}
-			
-		]
-	},
-	"dependencies": {
-		"basic-admin":{
-            "name":"Basic Admin",
-            "version":"1.0.0",
-            "required":false
+    "name": "{PLUGIN_NAME}",
+    "id": "{PLUGIN_ID}",
+    "version": "1.0.0",
+    "core_requires": "^1.0.0",
+    "description": "",
+    "author": "",
+    "website": "",
+    "thumbnail": "thumbnail.png",
+    "look": "main",
+    "active": true,
+    "index": 10,
+    "permissions": [
+        {
+            "name": "Manage {PLUGIN_NAME}",
+            "slug": "{PLUGIN_ID}.manage",
+            "group": "{PLUGIN_NAME}",
+            "description": "Manage records belonging to this plugin."
         }
-	}
-
+    ],
+    "routes": {
+        "base": {"default": "{ROUTE_BASE}"},
+        "on": [],
+        "off": [],
+        "routes": [
+            {
+                "method": "GET",
+                "pattern": "{ROUTE_PATTERN}",
+                "name": "{PLUGIN_ID}.index"
+            }
+        ]
+    },
+    "callbacks": {
+        "actions": [],
+        "filters": []
+    },
+    "dependencies": {}
 }

@@ -688,9 +688,9 @@
                     </a>
 
                     <div class="nav-links">
-                        <a href="<?= ROOT ?>/docs" class="nav-link">Documentation</a>
-                        <a href="<?= ROOT ?>/thunder-ide" class="nav-link">Visual IDE</a>
-                        <a href="<?= ROOT ?>/admin" class="nav-link primary">Admin Area</a>
+                        <?php if (has_route('docs.index')): ?><a href="<?= esc(route_url('docs.index')) ?>" class="nav-link">Documentation</a><?php endif ?>
+                        <?php if (has_route('visual-ide.index')): ?><a href="<?= esc(route_url('visual-ide.index')) ?>" class="nav-link">Visual IDE</a><?php endif ?>
+                        <?php if (has_route('admin.dashboard')): ?><a href="<?= esc(route_url('admin.dashboard')) ?>" class="nav-link primary">Admin Area</a><?php endif ?>
                     </div>
                 </nav>
             </div>
@@ -716,7 +716,7 @@
                     </p>
 
                     <div class="hero-actions">
-                        <a href="<?= ROOT ?>/docs" class="button button-primary">
+                        <?php if (has_route('docs.index')): ?><a href="<?= esc(route_url('docs.index')) ?>" class="button button-primary">
                             Documentation
 
                             <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -726,9 +726,9 @@
                                       stroke-linecap="round"
                                       stroke-linejoin="round"/>
                             </svg>
-                        </a>
+                        </a><?php endif ?>
 
-                        <a href="<?= ROOT ?>/thunder-ide" class="button button-dark">
+                        <?php if (has_route('visual-ide.index')): ?><a href="<?= esc(route_url('visual-ide.index')) ?>" class="button button-dark">
                             Thunder Visual IDE
 
                             <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -738,9 +738,9 @@
                                       stroke-linecap="round"
                                       stroke-linejoin="round"/>
                             </svg>
-                        </a>
+                        </a><?php endif ?>
 
-                        <a href="<?= ROOT ?>/admin" class="button button-light">
+                        <?php if (has_route('admin.dashboard')): ?><a href="<?= esc(route_url('admin.dashboard')) ?>" class="button button-light">
                             Admin Area
 
                             <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -750,7 +750,7 @@
                                       stroke-linecap="round"
                                       stroke-linejoin="round"/>
                             </svg>
-                        </a>
+                        </a><?php endif ?>
                     </div>
 
                     <div class="hero-note">

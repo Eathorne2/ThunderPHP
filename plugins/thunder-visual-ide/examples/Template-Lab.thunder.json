@@ -1,0 +1,227 @@
+{
+    "nodes": [
+        {
+            "id": "anyzehdyvx",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Template Lab",
+                "id": "template-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Port-free markup, nested loops and conditions.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "qyixa74x0s",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "72y10k40an",
+            "t": "route",
+            "x": 288,
+            "y": 192,
+            "p": {
+                "path": "/template-lab",
+                "method": "GET",
+                "routeName": ""
+            }
+        },
+        {
+            "id": "q44vnw6xs1",
+            "t": "controller",
+            "x": 24,
+            "y": 384,
+            "p": {
+                "file": "hello",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "d4t6vzr08k",
+                        "t": "start",
+                        "x": 384,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "wwfjgf2er5",
+                        "t": "string",
+                        "x": 72,
+                        "y": 48,
+                        "p": {
+                            "text": "[{\"name\":\"Chanda\",\"skills\":[\"PHP\",\"CSS\"]},{\"name\":\"Mary & Joseph\",\"skills\":[\"JavaScript\"]}]"
+                        },
+                        "label": "Sample users"
+                    },
+                    {
+                        "id": "obkv1y6euc",
+                        "t": "jsonDecode",
+                        "x": 384,
+                        "y": 240,
+                        "p": {
+                            "assoc": "true",
+                            "bigIntegersAsStrings": "true"
+                        }
+                    },
+                    {
+                        "id": "lohkfosuf",
+                        "t": "value",
+                        "x": 384,
+                        "y": 456,
+                        "p": {
+                            "key": "users",
+                            "value": ""
+                        }
+                    },
+                    {
+                        "id": "t86sepept0",
+                        "t": "value",
+                        "x": 384,
+                        "y": 650,
+                        "p": {
+                            "key": "user",
+                            "value": ""
+                        }
+                    },
+                    {
+                        "id": "y617i73noq",
+                        "t": "jsonDecode",
+                        "x": 72,
+                        "y": 650,
+                        "p": {
+                            "assoc": "true",
+                            "bigIntegersAsStrings": "true"
+                        }
+                    },
+                    {
+                        "id": "5ikg9tumrw",
+                        "t": "string",
+                        "x": 72,
+                        "y": 880,
+                        "p": {
+                            "text": "{\"name\":\"Mwila\"}"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "d4t6vzr08k",
+                        "b": "obkv1y6euc",
+                        "port": "in"
+                    },
+                    {
+                        "a": "wwfjgf2er5",
+                        "b": "obkv1y6euc",
+                        "port": "json",
+                        "out": "result"
+                    },
+                    {
+                        "a": "obkv1y6euc",
+                        "b": "lohkfosuf",
+                        "port": "in"
+                    },
+                    {
+                        "a": "obkv1y6euc",
+                        "b": "lohkfosuf",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "lohkfosuf",
+                        "b": "t86sepept0",
+                        "port": "in"
+                    },
+                    {
+                        "a": "5ikg9tumrw",
+                        "b": "y617i73noq",
+                        "port": "json",
+                        "out": "result"
+                    },
+                    {
+                        "a": "y617i73noq",
+                        "b": "t86sepept0",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "uby161a5vt",
+            "t": "view",
+            "x": 552,
+            "y": 384,
+            "p": {
+                "file": "welcome",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "9r4dt1mi5d",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "Template Lab"
+                        }
+                    },
+                    {
+                        "id": "9fyq1xmhh7",
+                        "t": "html",
+                        "x": 192,
+                        "y": 144,
+                        "p": {
+                            "code": "<main>\n  <small>TEAM DIRECTORY</small>\n  @foreach ($users as $user)\n    <article>\n      <h2>{{ user.name }}</h2>\n      @foreach ($user.skills as $skill)\n        <span>{{ skill }}</span>\n      @endforeach\n    </article>\n  @endforeach\n  @if (!empty($user))\n    <p>Signed in as <strong>{{user.name}}</strong></p>\n  @else\n    <p>Guest access</p>\n  @endif\n</main>",
+                            "css": "main{max-width:600px;margin:8vh auto;padding:1.5rem}article{background:var(--surface);padding:1.5rem;border-radius:1rem;margin:1rem 0} h2{margin:0 0 1rem}small{color:var(--primary);letter-spacing:.12em}span{display:inline-block;background:var(--background);color:var(--primary);padding:.4rem .8rem;border-radius:1rem}",
+                            "js": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "9fyq1xmhh7",
+                        "b": "9r4dt1mi5d",
+                        "port": "content"
+                    }
+                ]
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "72y10k40an",
+            "b": "q44vnw6xs1",
+            "port": "in"
+        },
+        {
+            "a": "72y10k40an",
+            "b": "uby161a5vt",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

@@ -1,9 +1,9 @@
 {
-    "name": "Dark Theme",
+    "name": "Main",
     "version": "1.0.0",
-    "plugin": "new-plugin",
-    "plugin_requires": "^1.2",
-    "author": "Your Name",
+    "plugin": "{PLUGIN_ID}",
+    "plugin_requires": "^1.0.0",
+    "author": "",
     "thumbnail": "thumbnail.png",
-    "description": "A dark look for the plugin"
+    "description": "Default look for {PLUGIN_NAME}."
 }

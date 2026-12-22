@@ -15,6 +15,6 @@ auth_delete_current_session_record();
 $session->logout();
 do_action('auth_after_logout', ['user' => $user]);
 auth_flash('success', 'You have been logged out.');
-$payload = do_filter('auth_logout_redirect', ['url' => auth_setting('logout_redirect', 'login'), 'user' => $user]);
-redirect(auth_safe_redirect((string)($payload['url'] ?? 'login'), 'login'));
+$payload = do_filter('auth_logout_redirect', ['url' => auth_setting('logout_redirect', route_path('auth.login')), 'user' => $user]);
+redirect(auth_safe_redirect((string)($payload['url'] ?? route_path('auth.login')), route_path('auth.login')));
 exit;

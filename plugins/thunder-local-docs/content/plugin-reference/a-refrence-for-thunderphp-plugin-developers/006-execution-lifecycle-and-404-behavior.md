@@ -8,10 +8,12 @@ source_id: 229
 keywords: ["execution", "lifecycle", "behavior", "main", "order", "intended", "safeguard", "plugin", "authors", "override", "reference", "refrence", "thunderphp", "developers", "controllers", "blocks", "hook", "views"]
 ---
 
+Before any plugin code runs, the core validates manifests and checks required dependencies for the current route. Configuration and dependency failures use built-in diagnostic pages (HTTP 500 and 503), not a 404 redirect. See **Plugin Dependencies** for the rules.
+
 The core hook order is:
 
 1. `roles`
-2. `permissions`
+2. `permissions` (lifecycle; declare available plugin permissions in `config.json`)
 3. `before_controller`
 4. `controller`
 5. `after_controller`
@@ -46,3 +48,7 @@ This gives plugin authors an easier interception point before the redirect or fa
 **Plugin 404 Views**
 
 If no plugin provides a custom 404 view, the framework falls back to the default 404 view. If a plugin defines its own 404 rendering for that route, the plugin version is used instead.
+
+**Lazy callback registration**
+
+Before normal plugin entry files load, the core indexes declared callbacks for eligible plugins. Each dispatched hook loads its pending providers once per request, without loading their normal `plugin.php`. A registration file must not dispatch hooks or execute page logic. The core page lifecycle hooks (`before_controller`, `controller`, `after_controller`, `before_view`, `view`, `after_view`, `before_404_redirect`) remain in `plugin.php`. Call protected service hooks after authentication has initialized.

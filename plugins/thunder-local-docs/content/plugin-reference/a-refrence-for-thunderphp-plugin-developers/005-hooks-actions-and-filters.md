@@ -26,15 +26,16 @@ add_filter('hook_name', function($data) { return $data; }, int $priority = 10, s
 
 Instead of directly wiring features together, plugins expose and consume behavior through hook points.
 
-Example filter:
+Example filter (Thunder Admin):
 
 ```php
-add_filter('permissions', function($permissions){
-    $permissions[] = 'view posts';
-    $permissions[] = 'add post';
-    return $permissions;
+add_filter('admin_body_classes', function(array $classes): array {
+    $classes[] = 'blog-admin';
+    return $classes;
 });
 ```
+
+Available plugin permissions are declared as objects in `config.json`, not registered through a `permissions` filter.
 
 Example action:
 
@@ -45,3 +46,7 @@ add_action('controller', function($data){
 ```
 
 This makes plugins easier to turn on, turn off, and reuse without editing many unrelated files.
+
+**Route-independent hooks**
+
+Use the optional `callbacks.php` with a `callbacks` manifest declaration for integration hooks that need to work outside the plugin's routes. `has_action($hook)` and `has_filter($hook)` check registered callbacks and pending declarations without including files. `do_action()` and `do_filter()` load declared providers before dispatch. Keep the main page lifecycle hooks in `plugin.php`.

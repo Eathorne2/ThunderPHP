@@ -1,0 +1,7 @@
+# Disable directory listings
+Options -Indexes
+
+# Block direct access to PHP and related executable file types
+<FilesMatch "(?i)\.(php[0-9]*|phtml|phar)$">
+    Require all denied
+</FilesMatch>

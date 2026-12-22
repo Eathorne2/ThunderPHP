@@ -36,7 +36,7 @@ namespace ThunderAdmin;
                 </a>
             <?php endforeach; ?>
             <?php do_action('admin_user_menu_links'); ?>
-            <a class="ta-user-menu__link ta-user-menu__link--logout" href="<?= e(root_url() . '/logout') ?>">
+            <a class="ta-user-menu__link ta-user-menu__link--logout" href="<?= e(has_route('auth.logout') ? route_url('auth.logout') : base_url('logout')) ?>">
                 <i class="ta-user-menu__link-icon fa-solid fa-right-from-bracket" aria-hidden="true"></i>
                 <span class="ta-user-menu__link-title">Logout</span>
             </a>

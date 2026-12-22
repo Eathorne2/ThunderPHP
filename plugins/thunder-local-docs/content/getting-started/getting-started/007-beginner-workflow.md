@@ -17,7 +17,7 @@ A simple ThunderPHP workflow looks like this:
 5. create migrations if the plugin needs tables
 6. register `controller` hooks for logic
 7. register `view` or `admin_main_content` hooks for output
-8. add permissions if needed
+8. declare permissions in `config.json` if needed
 9. validate input
 10. test route flow and 404 behavior
 

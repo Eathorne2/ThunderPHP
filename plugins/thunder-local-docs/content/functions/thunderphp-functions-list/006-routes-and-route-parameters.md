@@ -88,3 +88,12 @@ add_action('controller', function() {
     }
 });
 ```
+
+## Building links across plugins
+
+- `route_base()` returns the current default segment. Use `route_base('@base.login')` for a local key or `route_base('basic-admin.admin', 'admin')` for an available provider with a legacy fallback. Unavailable providers return null.
+- `has_route('customers.edit')` checks whether a named destination is registered and unambiguous, even on another page. Use `is_route()` for the current request.
+- `route_path('customers.edit', ['id' => 42])` returns a relative path for `redirect()`.
+- `route_url('customers.edit', ['id' => 42])` includes ROOT. Escape it with `esc()` in HTML.
+
+See **Route Aliases and URL Generation** for manifest syntax and optional integrations.

@@ -27,9 +27,9 @@ Supported modes:
 ```php
 $image = new \Core\Image();
 
-$result = $image->process(ROOTPATH . 'public/uploads/photo.jpg', 'resize', [
+$result = $image->process('uploads/photo.jpg', 'resize', [
 	'max_size' => 1200,
-	'dest' => ROOTPATH . 'public/uploads/photo_large.jpg',
+	'dest' => 'uploads/photo_large.jpg',
 ]);
 ```
 
@@ -38,11 +38,11 @@ $result = $image->process(ROOTPATH . 'public/uploads/photo.jpg', 'resize', [
 ```php
 $image = new \Core\Image();
 
-$result = $image->process(ROOTPATH . 'public/uploads/photo.jpg', 'crop', [
+$result = $image->process('uploads/photo.jpg', 'crop', [
 	'width' => 300,
 	'height' => 300,
 	'position' => 'top',
-	'dest' => ROOTPATH . 'public/uploads/photo_square.jpg',
+	'dest' => 'uploads/photo_square.jpg',
 ]);
 ```
 
@@ -51,11 +51,11 @@ $result = $image->process(ROOTPATH . 'public/uploads/photo.jpg', 'crop', [
 ```php
 $image = new \Core\Image();
 
-$result = $image->process(ROOTPATH . 'public/uploads/logo.png', 'contain', [
+$result = $image->process('uploads/logo.png', 'contain', [
 	'width' => 400,
 	'height' => 300,
 	'bg_color' => [255,255,255],
-	'dest' => ROOTPATH . 'public/uploads/logo_box.png',
+	'dest' => 'uploads/logo_box.png',
 ]);
 ```
 
@@ -71,14 +71,14 @@ This sends the image file directly to the browser with the correct headers.
 
 ```php
 $image = new \Core\Image();
-$image->output(ROOTPATH . 'public/uploads/thumbs/photo.webp');
+$image->output('uploads/thumbs/photo.webp');
 ```
 
 **Force Download**
 
 ```php
 $image = new \Core\Image();
-$image->output(ROOTPATH . 'public/uploads/thumbs/photo.webp', true, 'downloaded-photo.webp');
+$image->output('uploads/thumbs/photo.webp', true, 'downloaded-photo.webp');
 ```
 
 **Important Note**

@@ -11,7 +11,7 @@
 <?php endif; ?>
 <div class="docs-search-results">
     <?php foreach (($search['results'] ?? []) as $result): ?>
-        <a href="<?= docs_escape(base_url($result['url'])) ?>">
+        <a href="<?= docs_escape(docs_url($result['topic_slug'], $result['subtopic_slug'], $result['section_slug'])) ?>">
             <span class="docs-search-result__path"><?= docs_escape($result['topic']) ?> / <?= docs_escape($result['subtopic']) ?></span>
             <h2><?= docs_highlight($result['title'], $search['terms']) ?></h2>
             <p><?= docs_highlight($result['excerpt'], $search['terms']) ?></p>

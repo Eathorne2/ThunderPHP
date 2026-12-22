@@ -5,13 +5,13 @@ namespace ThunderAdmin;
 require_once __DIR__ . '/functions.php';
 
 set_value([
-    'admin_route' => 'admin',
+    'admin_route' => route_base('@base.admin'),
     'admin_plugin_id' => PLUGIN_ID,
 ]);
 
 
 add_action('before_controller', function (): void {
-    if (!function_exists('page') || \page() !== 'admin') {
+    if (!function_exists('page') || \page() !== route_base('@base.admin')) {
         return;
     }
 
@@ -22,29 +22,6 @@ add_action('before_controller', function (): void {
     }
 
     deny_admin_access($access['logged_in']);
-}, 1);
-
-add_filter('admin_before_links', function (array $links): array {
-    $links[PLUGIN_ID] = array_merge($links[PLUGIN_ID] ?? [], [
-        (object) [
-            'title'      => 'Dashboard',
-            'link'       => admin_url(),
-            'icon'       => 'fa-solid fa-gauge-high',
-            'parent'     => '',
-            'slug'       => 'dashboard',
-            'order'      => 1,
-        ],
-        (object) [
-            'title'      => 'Settings',
-            'link'       => admin_url('settings'),
-            'icon'       => 'fa-solid fa-gear',
-            'parent'     => '',
-            'slug'       => 'settings',
-            'order'      => 1000,
-        ],
-    ]);
-
-    return $links;
 }, 1);
 
 add_filter('admin_user_info', function (array $user): array {
@@ -125,7 +102,7 @@ add_action('admin_dashboard_widgets', function (): void {
 }, 1, 'admin.dashboard');
 
 add_action('view', function (): void {
-    if (!function_exists('page') || \page() !== 'admin') {
+    if (!function_exists('page') || \page() !== route_base('@base.admin')) {
         return;
     }
 

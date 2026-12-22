@@ -1,0 +1,587 @@
+{
+    "nodes": [
+        {
+            "id": "zazaj2vc2b",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Model Chain Lab",
+                "id": "model-chain-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Use toSql to inspect a query without database access.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "hlbo8rz4pu",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "yhepai8tmx",
+            "t": "route",
+            "x": 312,
+            "y": 216,
+            "p": {
+                "path": "/model-chain-lab",
+                "method": "GET",
+                "routeName": ""
+            }
+        },
+        {
+            "id": "fug68hvo4r",
+            "t": "controller",
+            "x": 312,
+            "y": 432,
+            "p": {
+                "file": "preview",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "rsg6197hms",
+                        "t": "start",
+                        "x": 336,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "x1mdqrih7t",
+                        "t": "modelCall",
+                        "x": 336,
+                        "y": 264,
+                        "p": {
+                            "modelId": "gv6qhtja5q",
+                            "methodId": "ccpdyl3w6p",
+                            "args": "",
+                            "result": "sql"
+                        }
+                    },
+                    {
+                        "id": "l0vsqh2qxy",
+                        "t": "string",
+                        "x": 24,
+                        "y": 48,
+                        "p": {
+                            "text": "published"
+                        }
+                    },
+                    {
+                        "id": "4fhd6lcxm1",
+                        "t": "number",
+                        "x": 648,
+                        "y": 48,
+                        "p": {
+                            "number": "8"
+                        }
+                    },
+                    {
+                        "id": "d8l839keop",
+                        "t": "value",
+                        "x": 336,
+                        "y": 480,
+                        "p": {
+                            "key": "sql",
+                            "value": "Hello, Thunder!"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "rsg6197hms",
+                        "b": "x1mdqrih7t",
+                        "port": "in"
+                    },
+                    {
+                        "a": "l0vsqh2qxy",
+                        "b": "x1mdqrih7t",
+                        "port": "arg_status",
+                        "out": "result"
+                    },
+                    {
+                        "a": "4fhd6lcxm1",
+                        "b": "x1mdqrih7t",
+                        "port": "arg_limit",
+                        "out": "result"
+                    },
+                    {
+                        "a": "x1mdqrih7t",
+                        "b": "d8l839keop",
+                        "port": "in"
+                    },
+                    {
+                        "a": "x1mdqrih7t",
+                        "b": "d8l839keop",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "te2e30vgd6",
+            "t": "view",
+            "x": 600,
+            "y": 432,
+            "p": {
+                "file": "preview",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "ec8tp5m1kq",
+                        "t": "output",
+                        "x": 192,
+                        "y": 480,
+                        "p": {
+                            "title": "Model Chain Lab"
+                        }
+                    },
+                    {
+                        "id": "wzrtj9cfoy",
+                        "t": "html",
+                        "x": 192,
+                        "y": 192,
+                        "p": {
+                            "code": "<main><small>MODEL CHAIN LAB &nbsp; / &nbsp; Post</small><h1>Query preview</h1><p>Generated by <b>previewPosts()</b>. The query is compiled without fetching any rows.</p><pre>{{ sql }}</pre><p>Try changing the limit in the controller, or edit the orderBy step in the Post model. Bound values appear as placeholders.</p></main>",
+                            "css": "main{margin:10vh auto;max-width:740px;background:var(--surface);padding:clamp(20px,5vw,48px);border-radius:20px}small{color:var(--primary);font-weight:700;letter-spacing:.08em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#18192b;color:#b3ece0;border-radius:14px;padding:24px;line-height:1.7}p{line-height:1.6}",
+                            "js": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "wzrtj9cfoy",
+                        "b": "ec8tp5m1kq",
+                        "port": "content"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "gv6qhtja5q",
+            "t": "model",
+            "x": 24,
+            "y": 432,
+            "p": {
+                "name": "Post",
+                "table": "posts",
+                "allowedInsert": "",
+                "allowedUpdate": ""
+            },
+            "methods": [
+                {
+                    "id": "ccpdyl3w6p",
+                    "name": "previewPosts",
+                    "parameters": "string $status = 'active', int $limit = 20, int $offset = 0",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "uar1ie01zw",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "gqqz8z9uev",
+                                "t": "php",
+                                "x": 192,
+                                "y": 240,
+                                "p": {
+                                    "code": "return $this\n    ->select('id', 'title', 'status')\n    ->where('status', '=', $status)\n    ->orderBy('id', 'DESC')\n    ->limit(max(1, $limit))\n    ->offset(max(0, $offset))\n    ->toSql();"
+                                },
+                                "label": "Query · previewPosts"
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "uar1ie01zw",
+                                "b": "gqqz8z9uev",
+                                "port": "in"
+                            }
+                        ]
+                    },
+                    "chain": {
+                        "name": "previewPosts",
+                        "steps": [
+                            {
+                                "k": "select",
+                                "args": [
+                                    {
+                                        "kind": "columns",
+                                        "v": "id, title, status"
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "where",
+                                "args": [
+                                    {
+                                        "kind": "column",
+                                        "v": "status"
+                                    },
+                                    {
+                                        "kind": "operator",
+                                        "v": "="
+                                    },
+                                    {
+                                        "kind": "param",
+                                        "v": "status",
+                                        "type": "string",
+                                        "def": "active"
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "orderBy",
+                                "args": [
+                                    {
+                                        "kind": "column",
+                                        "v": "id"
+                                    },
+                                    {
+                                        "kind": "direction",
+                                        "v": "DESC"
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "limit",
+                                "args": [
+                                    {
+                                        "kind": "param",
+                                        "v": "limit",
+                                        "type": "int",
+                                        "def": "20"
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "offset",
+                                "args": [
+                                    {
+                                        "kind": "param",
+                                        "v": "offset",
+                                        "type": "int",
+                                        "def": "0"
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "toSql",
+                                "args": [],
+                                "enabled": true,
+                                "when": ""
+                            }
+                        ],
+                        "exists": false
+                    }
+                },
+                {
+                    "id": "6zbb70j1pe",
+                    "name": "listByStatus",
+                    "parameters": "string $status = 'active', int $limit = 20, int $offset = 0",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "gagq47dbi4",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "4mgjzv162n",
+                                "t": "php",
+                                "x": 192,
+                                "y": 240,
+                                "p": {
+                                    "code": "return $this\n    ->where('status', '=', $status)\n    ->orderBy('id', 'DESC')\n    ->limit(max(1, $limit))\n    ->offset(max(0, $offset))\n    ->get();"
+                                },
+                                "label": "Query · listByStatus"
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "gagq47dbi4",
+                                "b": "4mgjzv162n",
+                                "port": "in"
+                            }
+                        ]
+                    },
+                    "chain": {
+                        "name": "listByStatus",
+                        "steps": [
+                            {
+                                "k": "where",
+                                "args": [
+                                    {
+                                        "kind": "column",
+                                        "v": "status"
+                                    },
+                                    {
+                                        "kind": "operator",
+                                        "v": "="
+                                    },
+                                    {
+                                        "kind": "param",
+                                        "v": "status",
+                                        "type": "string",
+                                        "def": "active"
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "orderBy",
+                                "args": [
+                                    {
+                                        "kind": "column",
+                                        "v": "id"
+                                    },
+                                    {
+                                        "kind": "direction",
+                                        "v": "DESC"
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "limit",
+                                "args": [
+                                    {
+                                        "kind": "param",
+                                        "v": "limit",
+                                        "type": "int",
+                                        "def": "20"
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "offset",
+                                "args": [
+                                    {
+                                        "kind": "param",
+                                        "v": "offset",
+                                        "type": "int",
+                                        "def": "0"
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "get",
+                                "args": [],
+                                "enabled": true,
+                                "when": ""
+                            }
+                        ],
+                        "exists": false
+                    }
+                },
+                {
+                    "id": "zs6u82yok1",
+                    "name": "searchRecords",
+                    "parameters": "string $search",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "wzkjavmfw7",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "7s3ogls1b9",
+                                "t": "php",
+                                "x": 192,
+                                "y": 240,
+                                "p": {
+                                    "code": "return $this\n    ->where('title', 'LIKE', '%' . $search . '%')\n    ->orWhere('description', 'LIKE', '%' . $search . '%')\n    ->get();"
+                                },
+                                "label": "Query · searchRecords"
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "wzkjavmfw7",
+                                "b": "7s3ogls1b9",
+                                "port": "in"
+                            }
+                        ]
+                    },
+                    "chain": {
+                        "name": "searchRecords",
+                        "steps": [
+                            {
+                                "k": "where",
+                                "args": [
+                                    {
+                                        "kind": "column",
+                                        "v": "title"
+                                    },
+                                    {
+                                        "kind": "operator",
+                                        "v": "LIKE"
+                                    },
+                                    {
+                                        "kind": "contains",
+                                        "v": "search",
+                                        "type": "string"
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "orWhere",
+                                "args": [
+                                    {
+                                        "kind": "column",
+                                        "v": "description"
+                                    },
+                                    {
+                                        "kind": "operator",
+                                        "v": "LIKE"
+                                    },
+                                    {
+                                        "kind": "contains",
+                                        "v": "search",
+                                        "type": "string"
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "get",
+                                "args": [],
+                                "enabled": true,
+                                "when": ""
+                            }
+                        ],
+                        "exists": false
+                    }
+                },
+                {
+                    "id": "9m9c2c3lb1",
+                    "name": "findRecord",
+                    "parameters": "int $id",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "tch33k6o7i",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "lylgn6dtq1",
+                                "t": "php",
+                                "x": 192,
+                                "y": 240,
+                                "p": {
+                                    "code": "return $this\n    ->where('id', '=', $id)\n    ->first();"
+                                },
+                                "label": "Query · findRecord"
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "tch33k6o7i",
+                                "b": "lylgn6dtq1",
+                                "port": "in"
+                            }
+                        ]
+                    },
+                    "chain": {
+                        "name": "findRecord",
+                        "steps": [
+                            {
+                                "k": "where",
+                                "args": [
+                                    {
+                                        "kind": "column",
+                                        "v": "id"
+                                    },
+                                    {
+                                        "kind": "operator",
+                                        "v": "="
+                                    },
+                                    {
+                                        "kind": "param",
+                                        "v": "id",
+                                        "type": "int",
+                                        "def": ""
+                                    }
+                                ],
+                                "enabled": true,
+                                "when": ""
+                            },
+                            {
+                                "k": "first",
+                                "args": [],
+                                "enabled": true,
+                                "when": ""
+                            }
+                        ],
+                        "exists": false
+                    }
+                }
+            ]
+        }
+    ],
+    "edges": [
+        {
+            "a": "yhepai8tmx",
+            "b": "fug68hvo4r",
+            "port": "in"
+        },
+        {
+            "a": "yhepai8tmx",
+            "b": "te2e30vgd6",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

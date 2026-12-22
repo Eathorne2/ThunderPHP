@@ -48,14 +48,30 @@ The primary user override prevents account ID `1` from being locked out.
 
 ## Register navigation links
 
-Use the registering plugin ID as the outer array key. Use a link's `slug` as the `parent` of nested links.
+Change `routes.base.admin` once to rename the admin area. Other plugins use `@thunder-admin.admin`. For example, merge the following into the billing manifest.
+
+```json
+{
+    "dependencies": {"thunder-admin":{"name":"Thunder Admin","version":"1.5.1","required":true}},
+    "callbacks":{"filters":["admin_before_links"]},
+    "routes":{
+        "base":"billing",
+        "routes":[
+            {"method":"GET","pattern":"/@thunder-admin.admin/@base","name":"billing.index"},
+            {"method":"GET","pattern":"/@thunder-admin.admin/@base/invoices","name":"billing.invoices"}
+        ]
+    }
+}
+```
+
+Register the filter in `callbacks.php`. Use the registering plugin ID as the outer array key. Use a link's `slug` as the `parent` of nested links.
 
 ```php
 add_filter('admin_before_links', function (array $links): array {
     $links[plugin_id()] = [
         (object) [
             'title'  => 'Thunder Billing',
-            'link'   => ROOT . '/admin/billing',
+            'link'   => route_url('billing.index'),
             'icon'   => 'fa-solid fa-receipt',
             'parent' => '',
             'slug'   => 'billing',
@@ -63,7 +79,7 @@ add_filter('admin_before_links', function (array $links): array {
         ],
         (object) [
             'title'  => 'Invoices',
-            'link'   => ROOT . '/admin/billing/invoices',
+            'link'   => route_url('billing.invoices'),
             'icon'   => 'fa-solid fa-file-invoice',
             'parent' => 'billing',
             'slug'   => 'invoices',

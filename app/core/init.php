@@ -491,7 +491,7 @@ if (DEBUG) {
 			? $exception->getLine()
 			: 0;
 
-		// Hook guard exceptions are created inside functions.php. Prefer the
+		// Hook guard exceptions are created inside core-functions.php. Prefer the
 		// application line that actually called the duplicate do_action()/do_filter().
 		if (is_array($hookExceptionSnapshot)
 			&& !empty($hookExceptionSnapshot['failure_site'])
@@ -554,37 +554,7 @@ if (DEBUG) {
  * AUTOLOAD CLASSES DURING INSTANTIATION
  *---------------------------------------------------------------
  */
-spl_autoload_register(function($classname){
-
-	$parts = explode("\\", $classname);
-	$classname = array_pop($parts);
-
-	/*
-	 *---------------------------------------------------------------
-	 * Check the main models folder first for the class file
-	 *---------------------------------------------------------------
-	 */
-	$path = 'app'.DIRECTORY_SEPARATOR.'models'.DIRECTORY_SEPARATOR. ucfirst($classname) . '.php';
-	if(file_exists($path))
-	{
-		require_once $path;
-	}else{
-
-		/*
-		 *---------------------------------------------------------------
-		 * Check the backtrace to know which plugin is trying to load a class
-		 *---------------------------------------------------------------
-		 * so we check its own models folder for the file
-		 *---------------------------------------------------------------
-		 */
- 
-		$path = get_context()->path . 'models'. DIRECTORY_SEPARATOR . ucfirst($classname . '.php');
-		if(file_exists($path))
-		{
-			require_once $path;
-		}
-	}
-});
+require_once __DIR__ . '/autoload.php';
 
 
 /*
@@ -601,7 +571,7 @@ spl_autoload_register(function($classname){
  * SET LOCAL OR REMOTE CONSTANTS
  *---------------------------------------------------------------
  */
-if((empty($_SERVER['SERVER_NAME']) && strpos(PHP_SAPI, 'cgi') !== 0) || (!empty($_SERVER['SERVER_NAME']) && ($_SERVER['SERVER_NAME'] == 'localhost' || $_SERVER['SERVER_NAME'] == '127.0.0.1')))
+if((empty($_SERVER['SERVER_NAME']) && strpos(PHP_SAPI, 'cgi') !== 0) || (!empty($_SERVER['SERVER_NAME']) && $_SERVER['SERVER_NAME'] == 'localhost'))
 {
     define( 'DB_NAME', LOCAL_DB_NAME );
     define( 'DB_USER', LOCAL_DB_USER );

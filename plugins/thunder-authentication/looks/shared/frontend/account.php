@@ -19,9 +19,9 @@ $user = $account_user;
             <div class="th-auth-profile-actions">
                 <a class="th-auth-button th-auth-button--secondary" href="<?=esc(auth_profile_url($user))?>">View public profile</a>
                 <?php if (auth_can_access_admin()): ?>
-                    <a class="th-auth-button th-auth-button--secondary" href="<?=esc(ROOT . '/admin')?>"><i class="fa-solid fa-gauge-high"></i> Admin</a>
+                    <a class="th-auth-button th-auth-button--secondary" href="<?=esc(route_url('admin.dashboard'))?>"><i class="fa-solid fa-gauge-high"></i> Admin</a>
                 <?php endif; ?>
-                <a class="th-auth-button th-auth-button--secondary" href="<?=esc(ROOT . '/logout')?>"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                <a class="th-auth-button th-auth-button--secondary" href="<?=esc(route_url('auth.logout'))?>"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
             </div>
         </header>
         <nav class="th-auth-tabs" aria-label="Account sections">
@@ -41,7 +41,7 @@ $user = $account_user;
                 <?php do_action('auth_before_account_content', ['user' => $user]); ?>
                 <section class="th-auth-panel is-active" data-auth-panel="profile">
                     <div class="th-auth-panel-heading"><h2 class="th-auth-panel-title">Profile details</h2><p class="th-auth-subtitle">Update the information attached to your account.</p></div>
-                    <form class="th-auth-form" method="post" action="<?=esc(ROOT . '/account/profile')?>" enctype="multipart/form-data">
+                    <form class="th-auth-form" method="post" action="<?=esc(route_url('auth.account.profile'))?>" enctype="multipart/form-data">
                         <?=csrf()?>
                         <?php if ($allow_profile_images): ?>
                             <div class="th-auth-field"><label class="th-auth-label" for="profile_image">Profile image</label><input class="th-auth-input" id="profile_image" type="file" name="profile_image" accept="image/jpeg,image/png,image/webp"><div class="th-auth-help">JPEG, PNG, or WebP. Maximum 5 MB.</div></div>
@@ -61,7 +61,7 @@ $user = $account_user;
                 <section class="th-auth-panel" data-auth-panel="password" id="password">
                     <div class="th-auth-panel-heading"><h2 class="th-auth-panel-title">Change password</h2><p class="th-auth-subtitle">Use a strong password you do not reuse elsewhere.</p></div>
                     <?php do_action('auth_before_password_form', ['user' => $user]); ?>
-                    <form class="th-auth-form" method="post" action="<?=esc(ROOT . '/account/password')?>">
+                    <form class="th-auth-form" method="post" action="<?=esc(route_url('auth.account.password'))?>">
                         <?=csrf()?>
                         <div class="th-auth-field"><label class="th-auth-label" for="current_password">Current password</label><input class="th-auth-input" id="current_password" type="password" name="current_password" autocomplete="current-password" required></div>
                         <?php do_action('auth_password_fields', ['user' => $user]); ?>

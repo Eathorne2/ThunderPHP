@@ -26,7 +26,7 @@ If `dest` is omitted, the original file is overwritten.
 
 ```php
 $image = new \Core\Image();
-$image->resize(ROOTPATH . 'public/uploads/photo.jpg', 1200);
+$image->resize('uploads/photo.jpg', 1200);
 ```
 
 This reduces the image so that its width or height does not exceed `1200`.
@@ -37,9 +37,9 @@ This reduces the image so that its width or height does not exceed `1200`.
 $image = new \Core\Image();
 
 $image->resize(
-	ROOTPATH . 'public/uploads/photo.jpg',
+	'uploads/photo.jpg',
 	1200,
-	ROOTPATH . 'public/uploads/photo_resized.jpg'
+	'uploads/photo_resized.jpg'
 );
 ```
 

@@ -10,7 +10,7 @@ keywords: ["set", "up", "config", "json", "define", "plugin", "metadata", "named
 
 Use a simple `config.json` like this:
 
-```php
+```json
 {
     "name": "Hello World",
     "version": "1.0.0",
@@ -23,6 +23,14 @@ Use a simple `config.json` like this:
     "active": true,
     "look": "main",
     "index": 1,
+    "permissions": [
+        {
+            "name": "Manage Hello World",
+            "slug": "hello-world.manage",
+            "group": "Hello World",
+            "description": "Access the Hello World admin page."
+        }
+    ],
     "routes": {
         "on": ["hello", "admin"],
         "off": [],

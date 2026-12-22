@@ -8,24 +8,45 @@ source_id: 237
 keywords: ["roles", "permissions", "access", "checks", "plugins", "define", "role-aware", "behavior", "plugin", "reference", "refrence", "thunderphp", "developers", "practical", "advice"]
 ---
 
-ThunderPHP expects plugins to register possible roles and permissions through filters.
+Declare the plugin's available permissions in its `config.json`. Merge this property into the existing configuration:
 
-Example permissions filter:
-
-```php
-add_filter('permissions', function($permissions){
-    $permissions[] = 'view posts';
-    $permissions[] = 'add post';
-    $permissions[] = 'edit post';
-    $permissions[] = 'delete post';
-    return $permissions;
-});
+```json
+{
+    "permissions": [
+        {
+            "name": "View Posts",
+            "slug": "blog.view_posts",
+            "group": "Blog",
+            "description": "View published and administrative post listings."
+        },
+        {
+            "name": "Create Post",
+            "slug": "blog.create_post",
+            "group": "Blog",
+            "description": "Create blog posts."
+        },
+        {
+            "name": "Edit Post",
+            "slug": "blog.edit_post",
+            "group": "Blog",
+            "description": "Edit blog posts."
+        },
+        {
+            "name": "Delete Post",
+            "slug": "blog.delete_post",
+            "group": "Blog",
+            "description": "Delete blog posts."
+        }
+    ]
+}
 ```
+
+Each object has a human-readable `name`, unique `slug`, `group` and `description`. Use the exact slug with `user_can()`. The declaration makes the capability available to the permissions system; it does not grant it to every user. Do not register available permissions with `add_filter('permissions', ...)`.
 
 Then in views or controllers:
 
 ```php
-if(user_can('add post'))
+if(user_can('blog.create_post'))
 {
     // allow action
 }

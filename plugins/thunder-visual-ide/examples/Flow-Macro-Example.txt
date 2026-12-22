@@ -1,0 +1,8 @@
+Get ID from URL | URL value | Origin: route | Key: id
+Get existing record | model | Model: Post | Method: findById
+Is record empty? | if
+Save a message | set page | Key: notice | Value: Record not found
+Return if no record | return | Expression:
+Delete customer | model | Model: Post | Method: deleteById
+Delete any images | delete file | Folder: uploads/
+Redirect to customers list | redirect | Destination path or PHP variable: customers

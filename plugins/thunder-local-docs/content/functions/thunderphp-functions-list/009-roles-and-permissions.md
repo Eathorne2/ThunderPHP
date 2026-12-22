@@ -17,7 +17,7 @@ keywords: ["roles", "permissions", "helpers", "resolving", "current", "user", "e
 ThunderPHP separates roles from permissions.
 
 - Roles are broad labels such as `admin`, `editor`, or `user`.
-- Permissions are specific capabilities such as `edit post` or `delete post`.
+- Permissions are specific capabilities such as `blog.edit_post` or `blog.delete_post`.
 
 **`user_roles()`**
 
@@ -56,7 +56,7 @@ if(contains_role('admin')) {
 Checks whether the current user has a permission.
 
 ```php
-if(user_can('edit post')) {
+if(user_can('blog.edit_post')) {
     // allow editing
 }
 ```
@@ -68,12 +68,29 @@ Special built-in checks:
 
 Admin users automatically pass all permission checks because the helper returns `true` when `admin` is present in the role list.
 
-The permission list is loaded from the `user_permissions` filter and cached for the request.
+Declare available permissions in `config.json` using objects with `name`, `slug`, `group` and `description`. For example, the `permissions` property may contain the following object:
+
+```json
+{
+    "permissions": [
+        {
+            "name": "Edit Post",
+            "slug": "blog.edit_post",
+            "group": "Blog",
+            "description": "Edit blog posts."
+        }
+    ]
+}
+```
+
+The current user’s granted permission list is loaded from the `user_permissions` filter and cached for the request. This is distinct from declaring available permissions. The following illustrates conditional grants; do not grant permissions to all users unconditionally.
 
 ```php
 add_filter('user_permissions', function($permissions) {
-    $permissions[] = 'view posts';
-    $permissions[] = 'edit post';
+    if(contains_role('editor')) {
+        $permissions[] = 'blog.view_posts';
+        $permissions[] = 'blog.edit_post';
+    }
     return $permissions;
 });
 ```
@@ -84,7 +101,7 @@ The special permission `all` grants universal permission access.
 
 ```php
 add_action('controller', function() {
-    if(!user_can('edit post')) {
+    if(!user_can('blog.edit_post')) {
         message('fail', 'You do not have permission to edit posts');
         redirect('admin');
     }
@@ -94,7 +111,7 @@ add_action('controller', function() {
 **Recipe: hide a button in a view**
 
 ```php
-<?php if(user_can('add post')): ?>
+<?php if(user_can('blog.create_post')): ?>
     <a href="<?= ROOT ?>/admin/blog/add">Add Post</a>
 <?php endif; ?>
 ```

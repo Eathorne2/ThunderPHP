@@ -23,17 +23,20 @@ This creates a new plugin folder with the expected ThunderPHP structure.
 The CLI creates the base folder and common subfolders such as:
 
 ```php
-plugins/blog/controllers/
+plugins/blog/controllers/frontend/
+plugins/blog/controllers/admin/
 plugins/blog/models/
 plugins/blog/migrations/
 plugins/blog/looks/main/
+plugins/blog/looks/main/frontend/
+plugins/blog/looks/main/admin/
 plugins/blog/looks/main/assets/css/
 plugins/blog/looks/main/assets/js/
 plugins/blog/looks/main/assets/fonts/
 plugins/blog/looks/main/assets/images/
 ```
 
-It also attempts to copy stub files like `config.json`, plugin starter files, CSS, JavaScript, and basic view files.
+It generates a working named GET route `blog.index` at `/blog`, a namespaced `plugin.php` and `functions.php`, a controller and view, and the main look with CSS and JavaScript. No database migration is run.
 
 **If the plugin already exists**
 
@@ -43,7 +46,7 @@ If the folder already exists, the CLI will stop unless you pass `--force`:
 php thunder make:plugin blog --force
 ```
 
-Use `--force` carefully. It is best used when you intentionally want to replace scaffold files.
+Force is refused if the existing plugin contains lazy callbacks. Use `--force` carefully. It is best used when you intentionally want to replace scaffold files.
 
 **What to check next**
 

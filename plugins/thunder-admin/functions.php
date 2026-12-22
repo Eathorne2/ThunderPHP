@@ -77,7 +77,7 @@ function root_url(): string
 
 function admin_url(string $path = ''): string
 {
-    $url = root_url() . '/admin';
+    $url = route_url('admin.dashboard');
     $path = trim($path, '/');
 
     return $path === '' ? $url : $url . '/' . $path;
@@ -493,7 +493,7 @@ function deny_admin_access(bool $loggedIn): void
 
     $destination = $loggedIn
         ? (root_url() ?: '/')
-        : root_url() . '/login';
+        : (has_route('auth.login') ? route_url('auth.login') : base_url('login'));
 
     if (!headers_sent()) {
         header('Location: ' . $destination);
@@ -848,11 +848,11 @@ function palette_css_variables(array $colors): string
 function redirect_admin_settings(): void
 {
     if (function_exists('redirect')) {
-        \redirect('admin/settings');
+        \redirect(route_path('admin.settings'));
     }
 
     if (!headers_sent()) {
-        header('Location: ' . admin_url('settings'));
+        header('Location: ' . route_url('admin.settings'));
     }
 
     exit;

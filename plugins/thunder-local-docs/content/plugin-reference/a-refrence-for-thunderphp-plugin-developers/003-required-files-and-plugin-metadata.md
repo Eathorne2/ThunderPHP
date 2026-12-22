@@ -69,7 +69,7 @@ Example:
 - lower `index` values load earlier
 - `core_requires` describes compatible framework versions
 - `look` selects the active look folder
-- `dependencies` can describe plugin requirements or optional integrations
+- `dependencies` declares required and optional plugins and their minimum versions or caret ranges. See **Plugin Dependencies** for syntax and error behavior.
 
 **look.json**
 
@@ -88,3 +88,16 @@ Each look should define itself with a `look.json` file.
 ```
 
 This helps keeps alternate looks explicit and easier to manage.
+
+**Optional lazy callbacks**
+
+Declare the exact hook names provided by `callbacks.php` in `config.json`:
+
+```json
+"callbacks": {
+    "actions": ["customers.created"],
+    "filters": ["customers.get_all", "admin_before_links"]
+}
+```
+
+Both arrays are optional. No `lazy` flag is supported: loading is always lazy. Undeclared files are ignored. See **Lazy Callbacks and Cross-Plugin Services** for registration, permissions and lifecycle rules.

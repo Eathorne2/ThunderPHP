@@ -27,10 +27,10 @@ The internal `result()` helper returns this general shape:
 ```php
 $image = new \Core\Image();
 
-$result = $image->process(ROOTPATH . 'public/uploads/photo.jpg', 'crop', [
+$result = $image->process('uploads/photo.jpg', 'crop', [
 	'width' => 300,
 	'height' => 300,
-	'dest' => ROOTPATH . 'public/uploads/photo_square.jpg',
+	'dest' => 'uploads/photo_square.jpg',
 ]);
 
 if($result['success'])
@@ -60,7 +60,7 @@ This returns an object containing:
 
 ```php
 $image = new \Core\Image();
-$info = $image->get_size(ROOTPATH . 'public/uploads/photo.jpg');
+$info = $image->get_size('uploads/photo.jpg');
 
 if($info)
 {

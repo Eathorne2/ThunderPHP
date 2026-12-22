@@ -25,14 +25,14 @@ $request = auth_request();
 $post = $request->post();
 if (!is_array($post) || !csrf_verify($post)) {
     auth_flash('fail', 'Your session expired. Please try again.');
-    redirect('account');
+    redirect(route_path('auth.account'));
     exit;
 }
 
 $user = auth_get_user_by_id($userId);
 if (!$user) {
     auth_session()->logout();
-    redirect('login');
+    redirect(route_path('auth.login'));
     exit;
 }
 
@@ -70,7 +70,7 @@ if (is_route('auth.account.profile')) {
     $errors = array_merge($errors, auth_validate_field_values($fields, $post));
     if ($errors !== []) {
         auth_flash('fail', implode('<br>', $errors));
-        redirect('account');
+        redirect(route_path('auth.account'));
         exit;
     }
 
@@ -91,7 +91,7 @@ if (is_route('auth.account.profile')) {
         auth_save_field_values($userId, $fields, $post, 'user');
     } catch (\Throwable $e) {
         auth_flash('fail', $e->getMessage());
-        redirect('account');
+        redirect(route_path('auth.account'));
         exit;
     }
 
@@ -100,7 +100,7 @@ if (is_route('auth.account.profile')) {
     auth_audit('auth.profile_updated', 'Profile updated.', $userId);
     do_action('auth_profile_updated', ['user' => $fresh]);
     auth_flash('success', 'Your profile was updated.');
-    redirect('account');
+    redirect(route_path('auth.account'));
     exit;
 }
 
@@ -118,7 +118,7 @@ if (is_route('auth.account.password')) {
     }
     if ($errors !== []) {
         auth_flash('fail', implode('<br>', $errors));
-        redirect('account#password');
+        redirect(route_path('auth.account') . '#password');
         exit;
     }
     auth_update_user_core($userId, ['password' => $password]);
@@ -126,6 +126,6 @@ if (is_route('auth.account.password')) {
     auth_audit('auth.password_changed', 'Password changed.', $userId);
     do_action('auth_password_changed', ['user' => auth_get_user_by_id($userId)]);
     auth_flash('success', 'Your password was changed.');
-    redirect('account#password');
+    redirect(route_path('auth.account') . '#password');
     exit;
 }

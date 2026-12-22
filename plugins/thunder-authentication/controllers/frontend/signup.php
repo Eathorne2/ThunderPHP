@@ -10,12 +10,12 @@ $enabled = (bool)($enabledPayload['enabled'] ?? ($mode !== 'disabled'));
 
 if (is_route('auth.signup')) {
     if (auth_session()->is_logged_in()) {
-        redirect('account');
+        redirect(route_path('auth.account'));
         exit;
     }
     if (!$enabled) {
         auth_flash('fail', 'Public registration is currently disabled.');
-        redirect('login');
+        redirect(route_path('auth.login'));
         exit;
     }
     set_value([
@@ -32,7 +32,7 @@ if (!is_route('auth.signup.submit')) {
 }
 if (!$enabled) {
     auth_flash('fail', 'Public registration is currently disabled.');
-    redirect('login');
+    redirect(route_path('auth.login'));
     exit;
 }
 
@@ -40,7 +40,7 @@ $request = auth_request();
 $post = $request->post();
 if (!is_array($post) || !csrf_verify($post)) {
     auth_flash('fail', 'Your session expired. Please try again.');
-    redirect('signup');
+    redirect(route_path('auth.signup'));
     exit;
 }
 
@@ -96,7 +96,7 @@ if (is_array($registration)) {
 
 if ($errors !== []) {
     auth_flash('fail', implode('<br>', $errors));
-    redirect('signup');
+    redirect(route_path('auth.signup'));
     exit;
 }
 
@@ -125,7 +125,7 @@ try {
     auth_save_field_values($userId, $fields, $post, 'user');
 } catch (\Throwable $e) {
     auth_flash('fail', 'The account could not be created.<br>' . esc($e->getMessage()));
-    redirect('signup');
+    redirect(route_path('auth.signup'));
     exit;
 }
 
@@ -139,7 +139,7 @@ do_action('auth_user_registered', ['user' => $user]);
 if ($requiresApproval) {
     do_action('auth_registration_pending', ['user' => $user]);
     auth_flash('success', 'Your account was created and is waiting for administrator approval.');
-    redirect('login');
+    redirect(route_path('auth.login'));
     exit;
 }
 
@@ -152,7 +152,7 @@ if (auth_setting('auto_login_after_signup', '1') === '1') {
 
 auth_flash('success', 'Your account was created successfully.');
 $redirectPayload = do_filter('auth_registration_redirect', [
-    'url' => auth_setting('auto_login_after_signup', '1') === '1' ? 'account' : 'login', 'user' => $user
+    'url' => auth_setting('auto_login_after_signup', '1') === '1' ? route_path('auth.account') : route_path('auth.login'), 'user' => $user
 ]);
-redirect(auth_safe_redirect((string)($redirectPayload['url'] ?? 'account'), 'account'));
+redirect(auth_safe_redirect((string)($redirectPayload['url'] ?? route_path('auth.account')), route_path('auth.account')));
 exit;

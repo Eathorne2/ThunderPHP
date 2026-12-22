@@ -1,0 +1,864 @@
+{
+    "nodes": [
+        {
+            "id": "ffuhkkkr4",
+            "t": "plugin",
+            "x": 24,
+            "y": 24,
+            "p": {
+                "name": "Responsive Studio",
+                "id": "responsive-studio",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Responsive form validation and independent model column lists",
+                "look": "main"
+            }
+        },
+        {
+            "id": "8904tjow5t",
+            "t": "look",
+            "x": 864,
+            "y": 24,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "v90lry4c78",
+            "t": "route",
+            "x": 312,
+            "y": 24,
+            "p": {
+                "path": "/responsive-studio",
+                "method": "GET",
+                "routeName": ""
+            }
+        },
+        {
+            "id": "yjhm99bu1p",
+            "t": "route",
+            "x": 576,
+            "y": 24,
+            "p": {
+                "path": "/responsive-studio",
+                "method": "POST",
+                "routeName": ""
+            }
+        },
+        {
+            "id": "mipc4yrue6",
+            "t": "controller",
+            "x": 24,
+            "y": 240,
+            "p": {
+                "file": "listing",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "hklx4uokp1",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "vtwgzf34kf",
+                        "t": "pager",
+                        "x": 192,
+                        "y": 216,
+                        "p": {
+                            "limit": "10",
+                            "extras": "2",
+                            "total": "120",
+                            "pageKey": "pager"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "hklx4uokp1",
+                        "b": "vtwgzf34kf",
+                        "port": "in"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "44iu1v1s08",
+            "t": "controller",
+            "x": 576,
+            "y": 240,
+            "p": {
+                "file": "check",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "ifh1smpo2w",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "gwg6l6b4iu",
+                        "t": "requestInput",
+                        "x": 528,
+                        "y": 48,
+                        "p": {
+                            "source": "post",
+                            "key": "",
+                            "fallback": "null"
+                        }
+                    },
+                    {
+                        "id": "6lv7u6e0ay",
+                        "t": "csrfVerify",
+                        "x": 192,
+                        "y": 216,
+                        "p": {
+                            "sessionKey": "csrf"
+                        }
+                    },
+                    {
+                        "id": "01tgix2pea",
+                        "t": "validateForm",
+                        "x": 192,
+                        "y": 408,
+                        "p": {
+                            "formId": "5kem314e2d:gtmbztp2tz",
+                            "errorsKey": "errors",
+                            "valuesKey": "old"
+                        }
+                    },
+                    {
+                        "id": "6mvx6sm3iy",
+                        "t": "value",
+                        "x": 600,
+                        "y": 312,
+                        "p": {
+                            "key": "notice",
+                            "value": "Refresh and try again."
+                        }
+                    },
+                    {
+                        "id": "qs9w0rajbr",
+                        "t": "value",
+                        "x": 48,
+                        "y": 696,
+                        "p": {
+                            "key": "notice",
+                            "value": "Your details passed validation."
+                        }
+                    },
+                    {
+                        "id": "rx36u2azlv",
+                        "t": "value",
+                        "x": 432,
+                        "y": 696,
+                        "p": {
+                            "key": "notice",
+                            "value": "Please correct the fields below."
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "ifh1smpo2w",
+                        "b": "6lv7u6e0ay",
+                        "port": "in"
+                    },
+                    {
+                        "a": "gwg6l6b4iu",
+                        "b": "6lv7u6e0ay",
+                        "port": "data",
+                        "out": "result"
+                    },
+                    {
+                        "a": "6lv7u6e0ay",
+                        "b": "01tgix2pea",
+                        "port": "in",
+                        "out": "pass"
+                    },
+                    {
+                        "a": "gwg6l6b4iu",
+                        "b": "01tgix2pea",
+                        "port": "data",
+                        "out": "result"
+                    },
+                    {
+                        "a": "6lv7u6e0ay",
+                        "b": "6mvx6sm3iy",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "01tgix2pea",
+                        "b": "qs9w0rajbr",
+                        "port": "in",
+                        "out": "pass"
+                    },
+                    {
+                        "a": "01tgix2pea",
+                        "b": "rx36u2azlv",
+                        "port": "in",
+                        "out": "fail"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "5kem314e2d",
+            "t": "view",
+            "x": 312,
+            "y": 456,
+            "p": {
+                "file": "signup",
+                "look": "main",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "fr63m3frjc",
+                        "t": "output",
+                        "x": 336,
+                        "y": 960,
+                        "p": {
+                            "title": "Responsive Studio"
+                        }
+                    },
+                    {
+                        "id": "gtmbztp2tz",
+                        "t": "form",
+                        "x": 336,
+                        "y": 408,
+                        "p": {
+                            "action": "",
+                            "method": "POST",
+                            "button": "Check details"
+                        },
+                        "label": "Signup"
+                    },
+                    {
+                        "id": "m9l96xzdgc",
+                        "t": "input",
+                        "x": 72,
+                        "y": 120,
+                        "p": {
+                            "label": "First name",
+                            "name": "firstname",
+                            "type": "text",
+                            "defaultValue": "old.firstname",
+                            "errorKey": "errors.firstname",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "min",
+                                    "param": "2",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "alpha",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ],
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12"
+                        }
+                    },
+                    {
+                        "id": "8hbq9qfvqk",
+                        "t": "input",
+                        "x": 48,
+                        "y": 252,
+                        "p": {
+                            "label": "Email address",
+                            "name": "email",
+                            "type": "email",
+                            "defaultValue": "old.email",
+                            "errorKey": "errors.email",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "email",
+                                    "param": "",
+                                    "message": "Enter a valid email address.",
+                                    "custom": ""
+                                }
+                            ],
+                            "width": "8",
+                            "tabletWidth": "6",
+                            "phoneWidth": "12"
+                        }
+                    },
+                    {
+                        "id": "wmnloo96xy",
+                        "t": "html",
+                        "x": 336,
+                        "y": 720,
+                        "p": {
+                            "code": "<main>\n <h1>Contact details</h1>\n <p>@var:notice@</p>\n @include:signup@\n <h2>One pager, two styles</h2>\n @include:pages@\n</main>",
+                            "css": "main{max-width:620px;margin:auto} h2{font-size:1.1rem;margin-top:2rem}small{color:#bd4148} input{width:100%}",
+                            "js": ""
+                        }
+                    },
+                    {
+                        "id": "l84t0a1nl2",
+                        "t": "viewPager",
+                        "x": 72,
+                        "y": 480,
+                        "p": {
+                            "key": "pager",
+                            "template": "inherit"
+                        }
+                    },
+                    {
+                        "id": "loqgsut29h",
+                        "t": "viewPager",
+                        "x": 624,
+                        "y": 552,
+                        "p": {
+                            "key": "pager",
+                            "template": "inxapkg9qp"
+                        }
+                    },
+                    {
+                        "id": "ga24oir53m",
+                        "t": "input",
+                        "x": 600,
+                        "y": 120,
+                        "p": {
+                            "label": "Last name",
+                            "name": "lastname",
+                            "type": "text",
+                            "defaultValue": "old.lastname",
+                            "errorKey": "errors.lastname",
+                            "width": "6",
+                            "tabletWidth": "auto",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "message": "",
+                                    "param": "",
+                                    "custom": ""
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "eskfibxgjl",
+                        "t": "input",
+                        "x": 600,
+                        "y": 252,
+                        "p": {
+                            "label": "Phone number",
+                            "name": "phone",
+                            "type": "tel",
+                            "defaultValue": "old.phone",
+                            "errorKey": "errors.phone",
+                            "width": "4",
+                            "tabletWidth": "6",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "nullable",
+                                    "message": "",
+                                    "param": "",
+                                    "custom": ""
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "m9l96xzdgc",
+                        "b": "gtmbztp2tz",
+                        "port": "content"
+                    },
+                    {
+                        "a": "8hbq9qfvqk",
+                        "b": "gtmbztp2tz",
+                        "port": "content"
+                    },
+                    {
+                        "a": "gtmbztp2tz",
+                        "b": "wmnloo96xy",
+                        "port": "include:signup"
+                    },
+                    {
+                        "a": "wmnloo96xy",
+                        "b": "fr63m3frjc",
+                        "port": "content"
+                    },
+                    {
+                        "a": "l84t0a1nl2",
+                        "b": "wmnloo96xy",
+                        "port": "include:pages"
+                    },
+                    {
+                        "a": "loqgsut29h",
+                        "b": "wmnloo96xy",
+                        "port": "include:pages"
+                    },
+                    {
+                        "a": "ga24oir53m",
+                        "b": "gtmbztp2tz",
+                        "port": "content"
+                    },
+                    {
+                        "a": "eskfibxgjl",
+                        "b": "gtmbztp2tz",
+                        "port": "content"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "9s4ibpysrd",
+            "t": "pagination",
+            "x": 888,
+            "y": 240,
+            "p": {
+                "file": "pills",
+                "design": "Pills"
+            }
+        },
+        {
+            "id": "inxapkg9qp",
+            "t": "pagination",
+            "x": 888,
+            "y": 456,
+            "p": {
+                "file": "lines",
+                "design": "Underline"
+            }
+        },
+        {
+            "id": "cmywazdx15",
+            "t": "model",
+            "x": 888,
+            "y": 672,
+            "p": {
+                "name": "Contact",
+                "table": "contacts",
+                "allowedUpdate": "firstname, lastname, phone",
+                "allowedInsert": "firstname, lastname, email, phone"
+            },
+            "methods": [
+                {
+                    "id": "2f77qh3sdu",
+                    "name": "getAll",
+                    "parameters": "",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "2wp9owhtcw",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "npwj3z8pck",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "expression": "$this->get()"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "2wp9owhtcw",
+                                "b": "npwj3z8pck",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "v95bvrsuwy",
+                    "name": "findById",
+                    "parameters": "$id",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "fcn9l24pcd",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "ep77x3d59x",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "expression": "$this->where('id', $id)->first()"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "fcn9l24pcd",
+                                "b": "ep77x3d59x",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "2unxxmgu8g",
+                    "name": "getLatest",
+                    "parameters": "int $limit = 10",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "6mqwi537ng",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "1w17ae2omd",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "expression": "$this->orderBy('id', 'DESC')->limit($limit)->get()"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "6mqwi537ng",
+                                "b": "1w17ae2omd",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "hq97z1sy30",
+                    "name": "getPage",
+                    "parameters": "int $perPage = 15, int $page = 1",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "eeq64xzs8y",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "zqazt4onuh",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "expression": "$this->paginate($perPage, $page)"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "eeq64xzs8y",
+                                "b": "zqazt4onuh",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "s1jbaqkysp",
+                    "name": "countAll",
+                    "parameters": "",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "4hofgdu2qv",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "gmpgvtzv1t",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "expression": "$this->count()"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "4hofgdu2qv",
+                                "b": "gmpgvtzv1t",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "x7pnkaj9l2",
+                    "name": "createRecord",
+                    "parameters": "array $fields",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "bjpsn49pdv",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "1n3sc5gpoo",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "expression": "$this->insert($fields)"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "bjpsn49pdv",
+                                "b": "1n3sc5gpoo",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "trvzzlownk",
+                    "name": "updateById",
+                    "parameters": "$id, array $fields",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "8iv8bt7ffo",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "oh72x5urh3",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "expression": "$this->where('id', $id)->update($fields)"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "8iv8bt7ffo",
+                                "b": "oh72x5urh3",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "b9t1uihn55",
+                    "name": "deleteById",
+                    "parameters": "$id",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "nsmqj1c7m1",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "9hwcwq3sls",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "expression": "$this->where('id', $id)->delete()"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "nsmqj1c7m1",
+                                "b": "9hwcwq3sls",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "kj7uttb51",
+                    "name": "getAllOrdered",
+                    "parameters": "string $orderBy = 'id', string $direction = 'DESC', int $limit = 20, int $offset = 0",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "n2mf36jf8z",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "98we3p1x2x",
+                                "t": "php",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "code": "if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/D', $orderBy)) {\n    $orderBy = 'id';\n}\n$direction = strtoupper($direction) === 'ASC' ? 'ASC' : 'DESC';"
+                                }
+                            },
+                            {
+                                "id": "vg053b5wg1",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 396,
+                                "p": {
+                                    "expression": "$this->orderBy($orderBy, $direction)\n    ->limit(max(1, $limit))\n    ->offset(max(0, $offset))\n    ->get()"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "n2mf36jf8z",
+                                "b": "98we3p1x2x",
+                                "port": "in"
+                            },
+                            {
+                                "a": "98we3p1x2x",
+                                "b": "vg053b5wg1",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "7ttzw9sdsq",
+            "t": "migration",
+            "x": 888,
+            "y": 888,
+            "p": {
+                "name": "create-contacts-table",
+                "timestamp": "2026-12-14_222358"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "97qlg05uam",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "5v0d43vfkv",
+                        "t": "createTable",
+                        "x": 192,
+                        "y": 240,
+                        "p": {
+                            "table": "contacts",
+                            "columns": "id INT UNSIGNED AUTO_INCREMENT\nfirstname VARCHAR(80) NOT NULL\nlastname VARCHAR(80) NOT NULL\nemail VARCHAR(255) NOT NULL\nphone VARCHAR(30) NULL",
+                            "primaryKey": "id"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "97qlg05uam",
+                        "b": "5v0d43vfkv",
+                        "port": "in"
+                    }
+                ]
+            }
+        }
+    ],
+    "edges": [
+        {
+            "a": "8904tjow5t",
+            "b": "9s4ibpysrd",
+            "port": "in"
+        },
+        {
+            "a": "8904tjow5t",
+            "b": "inxapkg9qp",
+            "port": "in"
+        },
+        {
+            "a": "v90lry4c78",
+            "b": "mipc4yrue6",
+            "port": "in"
+        },
+        {
+            "a": "yjhm99bu1p",
+            "b": "mipc4yrue6",
+            "port": "in"
+        },
+        {
+            "a": "yjhm99bu1p",
+            "b": "44iu1v1s08",
+            "port": "in"
+        },
+        {
+            "a": "v90lry4c78",
+            "b": "5kem314e2d",
+            "port": "in"
+        },
+        {
+            "a": "yjhm99bu1p",
+            "b": "5kem314e2d",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

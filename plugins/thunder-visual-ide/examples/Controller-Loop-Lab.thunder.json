@@ -1,0 +1,702 @@
+{
+    "nodes": [
+        {
+            "id": "7wiqhl68qk",
+            "t": "plugin",
+            "x": 288,
+            "y": 48,
+            "p": {
+                "name": "Controller Loop Lab",
+                "id": "controller-loop-lab",
+                "author": "",
+                "version": "1.0.0",
+                "description": "Three loop examples with traceable iterations and no database dependencies.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "94bns3nbqo",
+            "t": "look",
+            "x": 24,
+            "y": 192,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#7353dd",
+                    "background": "#f3f5ff",
+                    "surface": "#ffffff",
+                    "text": "#242341",
+                    "secondary": "#1589a6",
+                    "accent": "#de6088",
+                    "border": "#ccd2e7",
+                    "danger": "#b4233f",
+                    "warning": "#a95a00",
+                    "success": "#137347"
+                }
+            }
+        },
+        {
+            "id": "k0c6j54jax",
+            "t": "route",
+            "x": 336,
+            "y": 288,
+            "p": {
+                "path": "/loop-lab",
+                "method": "GET",
+                "routeName": "controller-loop-lab.demo"
+            }
+        },
+        {
+            "id": "czuylkgbb6",
+            "t": "view",
+            "x": 336,
+            "y": 816,
+            "p": {
+                "file": "demo",
+                "look": "main",
+                "hook": "view",
+                "priority": "10",
+                "layout": "auto",
+                "sharedHook": "false",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "5uazlt2qzr",
+                        "t": "output",
+                        "x": 336,
+                        "y": 432,
+                        "p": {
+                            "title": "Loop Lab"
+                        }
+                    },
+                    {
+                        "id": "ahfhuecfkx",
+                        "t": "html",
+                        "x": 336,
+                        "y": 72,
+                        "p": {
+                            "code": "<main>\n <small>THUNDERPHP / CONTROLLER FLOWS</small>\n <h1>Loop Lab</h1>\n <p>Open each controller to explore the steps. Use Trace Run to follow individual iterations.</p>\n <article><h2>01 · For Loop</h2><p>Skip 2 and stop before 5.</p>\n @foreach ($numbers as $n)\n <b>{{ n }}</b>\n @endforeach\n </article>\n <article><h2>02 · For Each</h2><p>{{ emptyText }}</p>\n @foreach ($customers as $customer)\n <b>{{ customer }}</b>\n @endforeach\n </article>\n <article><h2>03 · While</h2><p>Count down until zero.</p>\n @foreach ($countdown as $tick)\n <b>{{ tick }}</b>\n @endforeach\n </article>\n</main>",
+                            "css": "body{background:#0d1321;color:#edf3ff}main{padding:1rem}small{color:#8adcd2;letter-spacing:.12em}article{margin:1.2rem 0;background:#192336;padding:1.4rem;border-radius:16px}h2{font-size:1.1rem;margin:0}p{color:#b4c2d9}b{display:inline-block;border-radius:8px;padding:.5rem 1rem;margin:.25rem;background:#203f48;color:#8cf4d5}",
+                            "js": ""
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "ahfhuecfkx",
+                        "b": "5uazlt2qzr",
+                        "port": "content"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "wbiiurytvc",
+            "t": "controller",
+            "x": 24,
+            "y": 528,
+            "p": {
+                "file": "counted",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "rqlw3mtpo1",
+                        "t": "start",
+                        "x": 48,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "379hbqq0k3",
+                        "t": "forLoop",
+                        "x": 48,
+                        "y": 240,
+                        "p": {
+                            "repetitions": "6"
+                        },
+                        "label": "Try six numbers",
+                        "variables": {
+                            "index": "number",
+                            "limit": "total"
+                        }
+                    },
+                    {
+                        "id": "rjfutux8mt",
+                        "t": "compare",
+                        "x": 360,
+                        "y": 528,
+                        "p": {
+                            "operator": "==="
+                        },
+                        "label": "Equals 2"
+                    },
+                    {
+                        "id": "bbfyvjdyfi",
+                        "t": "number",
+                        "x": 696,
+                        "y": 528,
+                        "p": {
+                            "number": "2"
+                        },
+                        "label": "2"
+                    },
+                    {
+                        "id": "rsigqu059y",
+                        "t": "ifElse",
+                        "x": 48,
+                        "y": 528,
+                        "p": {},
+                        "label": "Is it 2?"
+                    },
+                    {
+                        "id": "skhr1v1z7q",
+                        "t": "continueLoop",
+                        "x": 360,
+                        "y": 744,
+                        "p": {},
+                        "label": "Skip this number"
+                    },
+                    {
+                        "id": "a0sdfjs2pl",
+                        "t": "compare",
+                        "x": 360,
+                        "y": 1008,
+                        "p": {
+                            "operator": "==="
+                        },
+                        "label": "Equals 5"
+                    },
+                    {
+                        "id": "efn3cw5493",
+                        "t": "number",
+                        "x": 696,
+                        "y": 1008,
+                        "p": {
+                            "number": "5"
+                        },
+                        "label": "5"
+                    },
+                    {
+                        "id": "uy77nn38c9",
+                        "t": "ifElse",
+                        "x": 48,
+                        "y": 1008,
+                        "p": {},
+                        "label": "Is it 5?"
+                    },
+                    {
+                        "id": "l0stoa02j1",
+                        "t": "breakLoop",
+                        "x": 360,
+                        "y": 1224,
+                        "p": {},
+                        "label": "Finish early"
+                    },
+                    {
+                        "id": "rry6d4cnla",
+                        "t": "collectResults",
+                        "x": 48,
+                        "y": 1488,
+                        "p": {},
+                        "label": "Keep this number",
+                        "variables": {
+                            "results": "kept"
+                        }
+                    },
+                    {
+                        "id": "bohmg07c0z",
+                        "t": "value",
+                        "x": 1008,
+                        "y": 240,
+                        "p": {
+                            "key": "numbers",
+                            "value": "Hello, Thunder!"
+                        },
+                        "label": "Publish numbers"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "rqlw3mtpo1",
+                        "b": "379hbqq0k3",
+                        "port": "in"
+                    },
+                    {
+                        "a": "379hbqq0k3",
+                        "b": "rsigqu059y",
+                        "port": "in",
+                        "out": "loopBody"
+                    },
+                    {
+                        "a": "379hbqq0k3",
+                        "b": "rjfutux8mt",
+                        "port": "left",
+                        "out": "index"
+                    },
+                    {
+                        "a": "bbfyvjdyfi",
+                        "b": "rjfutux8mt",
+                        "port": "right",
+                        "out": "result"
+                    },
+                    {
+                        "a": "rjfutux8mt",
+                        "b": "rsigqu059y",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "rsigqu059y",
+                        "b": "skhr1v1z7q",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "rsigqu059y",
+                        "b": "uy77nn38c9",
+                        "port": "in"
+                    },
+                    {
+                        "a": "379hbqq0k3",
+                        "b": "a0sdfjs2pl",
+                        "port": "left",
+                        "out": "index"
+                    },
+                    {
+                        "a": "efn3cw5493",
+                        "b": "a0sdfjs2pl",
+                        "port": "right",
+                        "out": "result"
+                    },
+                    {
+                        "a": "a0sdfjs2pl",
+                        "b": "uy77nn38c9",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "uy77nn38c9",
+                        "b": "l0stoa02j1",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "uy77nn38c9",
+                        "b": "rry6d4cnla",
+                        "port": "in"
+                    },
+                    {
+                        "a": "379hbqq0k3",
+                        "b": "rry6d4cnla",
+                        "port": "value",
+                        "out": "index"
+                    },
+                    {
+                        "a": "379hbqq0k3",
+                        "b": "bohmg07c0z",
+                        "port": "in"
+                    },
+                    {
+                        "a": "rry6d4cnla",
+                        "b": "bohmg07c0z",
+                        "port": "value",
+                        "out": "results"
+                    }
+                ]
+            },
+            "label": "1 · Skip 2, stop at 5"
+        },
+        {
+            "id": "q7im788x38",
+            "t": "controller",
+            "x": 360,
+            "y": 528,
+            "p": {
+                "file": "customers",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "zr8g06xvx8",
+                        "t": "start",
+                        "x": 48,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "mw4fmhfieq",
+                        "t": "arrayBuild",
+                        "x": 384,
+                        "y": 288,
+                        "p": {
+                            "count": "3",
+                            "keys": ""
+                        },
+                        "label": "Customer names"
+                    },
+                    {
+                        "id": "g1ffa2r7sn",
+                        "t": "string",
+                        "x": 744,
+                        "y": 48,
+                        "p": {
+                            "text": "Tandi"
+                        },
+                        "label": "Tandi"
+                    },
+                    {
+                        "id": "cv7o78emv1",
+                        "t": "string",
+                        "x": 744,
+                        "y": 264,
+                        "p": {
+                            "text": "Brian"
+                        },
+                        "label": "Brian"
+                    },
+                    {
+                        "id": "n5hl8t89wk",
+                        "t": "string",
+                        "x": 744,
+                        "y": 480,
+                        "p": {
+                            "text": "Chanda"
+                        },
+                        "label": "Chanda"
+                    },
+                    {
+                        "id": "7sjmfr1iiv",
+                        "t": "forEach",
+                        "x": 48,
+                        "y": 288,
+                        "p": {},
+                        "label": "Read customers",
+                        "variables": {
+                            "key": "key",
+                            "item": "customer",
+                            "index": "position"
+                        }
+                    },
+                    {
+                        "id": "86hfsegqio",
+                        "t": "joinValues",
+                        "x": 384,
+                        "y": 648,
+                        "p": {
+                            "count": "2",
+                            "separator": ". "
+                        },
+                        "label": "Number each customer"
+                    },
+                    {
+                        "id": "r5eg1z1qlk",
+                        "t": "collectResults",
+                        "x": 48,
+                        "y": 648,
+                        "p": {},
+                        "label": "Collect formatted rows",
+                        "variables": {
+                            "results": "rows"
+                        }
+                    },
+                    {
+                        "id": "ggjfn5uwyw",
+                        "t": "value",
+                        "x": 744,
+                        "y": 888,
+                        "p": {
+                            "key": "emptyText",
+                            "value": "No customers found."
+                        },
+                        "label": "No rows"
+                    },
+                    {
+                        "id": "ciesypaktm",
+                        "t": "value",
+                        "x": 48,
+                        "y": 1104,
+                        "p": {
+                            "key": "customers",
+                            "value": "Hello, Thunder!"
+                        },
+                        "label": "Publish rows"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "g1ffa2r7sn",
+                        "b": "mw4fmhfieq",
+                        "port": "item1",
+                        "out": "result"
+                    },
+                    {
+                        "a": "cv7o78emv1",
+                        "b": "mw4fmhfieq",
+                        "port": "item2",
+                        "out": "result"
+                    },
+                    {
+                        "a": "n5hl8t89wk",
+                        "b": "mw4fmhfieq",
+                        "port": "item3",
+                        "out": "result"
+                    },
+                    {
+                        "a": "zr8g06xvx8",
+                        "b": "7sjmfr1iiv",
+                        "port": "in"
+                    },
+                    {
+                        "a": "mw4fmhfieq",
+                        "b": "7sjmfr1iiv",
+                        "port": "array",
+                        "out": "result"
+                    },
+                    {
+                        "a": "7sjmfr1iiv",
+                        "b": "86hfsegqio",
+                        "port": "item1",
+                        "out": "index"
+                    },
+                    {
+                        "a": "7sjmfr1iiv",
+                        "b": "86hfsegqio",
+                        "port": "item2",
+                        "out": "item"
+                    },
+                    {
+                        "a": "7sjmfr1iiv",
+                        "b": "r5eg1z1qlk",
+                        "port": "in",
+                        "out": "loopBody"
+                    },
+                    {
+                        "a": "86hfsegqio",
+                        "b": "r5eg1z1qlk",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "7sjmfr1iiv",
+                        "b": "ggjfn5uwyw",
+                        "port": "in",
+                        "out": "onEmpty"
+                    },
+                    {
+                        "a": "7sjmfr1iiv",
+                        "b": "ciesypaktm",
+                        "port": "in"
+                    },
+                    {
+                        "a": "r5eg1z1qlk",
+                        "b": "ciesypaktm",
+                        "port": "value",
+                        "out": "results"
+                    }
+                ]
+            },
+            "label": "2 · Collect customer names"
+        },
+        {
+            "id": "huf8424b0c",
+            "t": "controller",
+            "x": 696,
+            "y": 528,
+            "p": {
+                "file": "countdown",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "jh7lbbw4qf",
+                        "t": "start",
+                        "x": 48,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "5twolmwjut",
+                        "t": "setExpression",
+                        "x": 48,
+                        "y": 240,
+                        "p": {
+                            "variable": "remaining",
+                            "expression": "3"
+                        },
+                        "label": "Start at three"
+                    },
+                    {
+                        "id": "epipru1h3z",
+                        "t": "variableRef",
+                        "x": 696,
+                        "y": 288,
+                        "p": {
+                            "kind": "variable",
+                            "symbol": "remaining",
+                            "path": "",
+                            "access": "auto"
+                        },
+                        "label": "Read remaining"
+                    },
+                    {
+                        "id": "66ab7dy9pi",
+                        "t": "number",
+                        "x": 696,
+                        "y": 528,
+                        "p": {
+                            "number": "0"
+                        },
+                        "label": "Zero"
+                    },
+                    {
+                        "id": "lpjermscie",
+                        "t": "compare",
+                        "x": 372,
+                        "y": 504,
+                        "p": {
+                            "operator": ">"
+                        },
+                        "label": "Still positive?"
+                    },
+                    {
+                        "id": "ycz9kzbxhc",
+                        "t": "whileLoop",
+                        "x": 48,
+                        "y": 504,
+                        "p": {
+                            "maximumIterations": "10"
+                        },
+                        "label": "Check before every pass",
+                        "variables": {
+                            "index": "pass"
+                        }
+                    },
+                    {
+                        "id": "rw78su5a6e",
+                        "t": "collectResults",
+                        "x": 48,
+                        "y": 816,
+                        "p": {},
+                        "label": "Record remaining",
+                        "variables": {
+                            "results": "countdown"
+                        }
+                    },
+                    {
+                        "id": "3zi6eg9g9b",
+                        "t": "setExpression",
+                        "x": 48,
+                        "y": 1080,
+                        "p": {
+                            "variable": "remaining",
+                            "expression": "$remaining - 1"
+                        },
+                        "label": "Subtract one"
+                    },
+                    {
+                        "id": "vn3bw1ejok",
+                        "t": "value",
+                        "x": 744,
+                        "y": 1104,
+                        "p": {
+                            "key": "countdown",
+                            "value": "Hello, Thunder!"
+                        },
+                        "label": "Publish countdown"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "jh7lbbw4qf",
+                        "b": "5twolmwjut",
+                        "port": "in"
+                    },
+                    {
+                        "a": "5twolmwjut",
+                        "b": "ycz9kzbxhc",
+                        "port": "in"
+                    },
+                    {
+                        "a": "epipru1h3z",
+                        "b": "lpjermscie",
+                        "port": "left",
+                        "out": "result"
+                    },
+                    {
+                        "a": "66ab7dy9pi",
+                        "b": "lpjermscie",
+                        "port": "right",
+                        "out": "result"
+                    },
+                    {
+                        "a": "lpjermscie",
+                        "b": "ycz9kzbxhc",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "ycz9kzbxhc",
+                        "b": "rw78su5a6e",
+                        "port": "in",
+                        "out": "loopBody"
+                    },
+                    {
+                        "a": "5twolmwjut",
+                        "b": "rw78su5a6e",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "rw78su5a6e",
+                        "b": "3zi6eg9g9b",
+                        "port": "in"
+                    },
+                    {
+                        "a": "ycz9kzbxhc",
+                        "b": "vn3bw1ejok",
+                        "port": "in"
+                    },
+                    {
+                        "a": "rw78su5a6e",
+                        "b": "vn3bw1ejok",
+                        "port": "value",
+                        "out": "results"
+                    }
+                ]
+            },
+            "label": "3 · While there is time"
+        }
+    ],
+    "edges": [
+        {
+            "a": "k0c6j54jax",
+            "b": "czuylkgbb6",
+            "port": "in"
+        },
+        {
+            "a": "k0c6j54jax",
+            "b": "wbiiurytvc",
+            "port": "in"
+        },
+        {
+            "a": "k0c6j54jax",
+            "b": "q7im788x38",
+            "port": "in"
+        },
+        {
+            "a": "k0c6j54jax",
+            "b": "huf8424b0c",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}

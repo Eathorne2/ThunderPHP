@@ -6,12 +6,12 @@ defined('ROOTPATH') or die('Direct script access denied');
 
 $field = $editing_field;
 $isEdit = (bool)$field;
-$action = $isEdit ? ROOT . '/admin/auth/fields/' . $field->id : ROOT . '/admin/auth/fields/create';
+$action = $isEdit ? route_url('auth.admin.fields.update', ['id' => $field->id]) : route_url('auth.admin.fields.store');
 ?>
 <div class="th-auth-admin">
     <div class="th-auth-admin__header">
         <div>
-            <a class="th-auth-admin__back" href="<?=esc(ROOT . '/admin/auth/fields')?>"><i class="fa-solid fa-arrow-left"></i> Extra fields</a>
+            <a class="th-auth-admin__back" href="<?=esc(route_url('auth.admin.fields'))?>"><i class="fa-solid fa-arrow-left"></i> Extra fields</a>
             <h1 class="th-auth-admin__title"><?=$isEdit ? 'Edit field' : 'Create field'?></h1>
             <p class="th-auth-admin__subtitle">Control where the field appears, who sees it, and who can edit it.</p>
         </div>
@@ -138,7 +138,7 @@ $action = $isEdit ? ROOT . '/admin/auth/fields/' . $field->id : ROOT . '/admin/a
 
             <button class="th-auth-admin__button th-auth-admin__button--block" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save field</button>
             <?php if ($isEdit && (auth_current_user_id() === 1 || user_can('auth.delete_user_fields'))): ?>
-                <button class="th-auth-admin__button th-auth-admin__button--danger th-auth-admin__button--block" type="submit" formaction="<?=esc(ROOT . '/admin/auth/fields/' . $field->id . '/delete')?>" data-confirm="Delete this field and every saved value?"><i class="fa-solid fa-trash"></i> Delete field</button>
+                <button class="th-auth-admin__button th-auth-admin__button--danger th-auth-admin__button--block" type="submit" formaction="<?=esc(route_url('auth.admin.fields.delete', ['id' => $field->id]))?>" data-confirm="Delete this field and every saved value?"><i class="fa-solid fa-trash"></i> Delete field</button>
             <?php endif; ?>
         </aside>
     </form>

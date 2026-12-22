@@ -25,7 +25,7 @@ $image = new \Core\Image();
 
 $result = $image->from_upload(
 	$_FILES['photo'],
-	ROOTPATH . 'public/uploads/originals/photo.jpg'
+	'uploads/originals/photo.jpg'
 );
 
 if(!$result['success'])
@@ -55,7 +55,7 @@ $data = file_get_contents(ROOTPATH . 'temp/example.jpg');
 
 $result = $image->from_string(
 	$data,
-	ROOTPATH . 'public/uploads/imported/example.jpg'
+	'uploads/imported/example.jpg'
 );
 ```
 

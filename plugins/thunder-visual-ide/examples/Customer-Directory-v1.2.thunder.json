@@ -1,0 +1,3524 @@
+{
+    "nodes": [
+        {
+            "id": "178ozqh0jz",
+            "t": "plugin",
+            "x": 48,
+            "y": 48,
+            "p": {
+                "name": "Customer Directory",
+                "id": "customer-directory",
+                "author": "",
+                "version": "1.2.0",
+                "description": "A four-page Thunder Visual IDE customer directory with photo uploads.",
+                "look": "main"
+            }
+        },
+        {
+            "id": "ecybwec2fy",
+            "t": "look",
+            "x": 48,
+            "y": 240,
+            "p": {
+                "folder": "main",
+                "colors": {
+                    "primary": "#166459",
+                    "background": "#f4f6f5",
+                    "surface": "#ffffff",
+                    "text": "#1b3231",
+                    "secondary": "#376388",
+                    "accent": "#de6088",
+                    "border": "#dce4e0",
+                    "danger": "#b12d41",
+                    "warning": "#a95a00",
+                    "success": "#147550"
+                }
+            }
+        },
+        {
+            "id": "111v8q6r52",
+            "t": "migration",
+            "x": 384,
+            "y": 48,
+            "p": {
+                "name": "create_directory_customers",
+                "timestamp": "2026-12-18_120000"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "4ne5j7kcjl",
+                        "t": "start",
+                        "x": 192,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "88usy0mdfr",
+                        "t": "createTable",
+                        "x": 192,
+                        "y": 264,
+                        "p": {
+                            "table": "directory_customers",
+                            "columns": "id INT UNSIGNED AUTO_INCREMENT\nfull_name VARCHAR(120) NOT NULL\nemail VARCHAR(190) NOT NULL\nphone VARCHAR(40) NOT NULL\ncity VARCHAR(100) NOT NULL\naddress VARCHAR(255) NOT NULL\nimage VARCHAR(255) NOT NULL",
+                            "primaryKey": "id"
+                        },
+                        "label": "Customer schema"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "4ne5j7kcjl",
+                        "b": "88usy0mdfr",
+                        "port": "in"
+                    }
+                ]
+            },
+            "label": "01 · Create customers"
+        },
+        {
+            "id": "2ynmppj44f",
+            "t": "model",
+            "x": 720,
+            "y": 48,
+            "p": {
+                "name": "Customer",
+                "table": "directory_customers",
+                "allowedInsert": "full_name,email,phone,city,address,image",
+                "allowedUpdate": "full_name,email,phone,city,address,image"
+            },
+            "methods": [
+                {
+                    "id": "itwvzkhzyz",
+                    "name": "findById",
+                    "parameters": "$id",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "66hbj2ct73",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "uhs45exnfo",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "expression": "preg_match('/^[1-9][0-9]{0,9}$/D', (string) $id) ? $this->where('id', $id)->first() : null"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "66hbj2ct73",
+                                "b": "uhs45exnfo",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "8p8919ljs2",
+                    "name": "countAll",
+                    "parameters": "",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "3h8v9rxm5y",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "mlizgkx51u",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "expression": "$this->count()"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "3h8v9rxm5y",
+                                "b": "mlizgkx51u",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "i8rbelpyhf",
+                    "name": "createRecord",
+                    "parameters": "array $fields",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "4u1hcltp2i",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "xzdeavppqs",
+                                "t": "tryCatch",
+                                "x": 192,
+                                "y": 228,
+                                "p": {},
+                                "label": "Write safely"
+                            },
+                            {
+                                "id": "8g9n9n2som",
+                                "t": "returnValue",
+                                "x": 48,
+                                "y": 552,
+                                "p": {
+                                    "expression": "(bool) $this->insert($fields)"
+                                },
+                                "label": "Write result"
+                            },
+                            {
+                                "id": "9a4jsny3iv",
+                                "t": "returnValue",
+                                "x": 408,
+                                "y": 552,
+                                "p": {
+                                    "expression": "false"
+                                },
+                                "label": "Report failure"
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "4u1hcltp2i",
+                                "b": "xzdeavppqs",
+                                "port": "in"
+                            },
+                            {
+                                "a": "xzdeavppqs",
+                                "b": "8g9n9n2som",
+                                "port": "in",
+                                "out": "pass"
+                            },
+                            {
+                                "a": "xzdeavppqs",
+                                "b": "9a4jsny3iv",
+                                "port": "in",
+                                "out": "fail"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "pbaj3bvoaz",
+                    "name": "updateById",
+                    "parameters": "$id, array $fields",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "dzk8aalfy9",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "muq6p27s3l",
+                                "t": "tryCatch",
+                                "x": 192,
+                                "y": 228,
+                                "p": {},
+                                "label": "Write safely"
+                            },
+                            {
+                                "id": "tey9u4xtgg",
+                                "t": "returnValue",
+                                "x": 48,
+                                "y": 552,
+                                "p": {
+                                    "expression": "($this->where('id', $id)->update($fields)) > 0 || (!isset($fields['image']) && $this->findById($id) !== null)"
+                                },
+                                "label": "Write result"
+                            },
+                            {
+                                "id": "we0eom0w6a",
+                                "t": "returnValue",
+                                "x": 408,
+                                "y": 552,
+                                "p": {
+                                    "expression": "false"
+                                },
+                                "label": "Report failure"
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "dzk8aalfy9",
+                                "b": "muq6p27s3l",
+                                "port": "in"
+                            },
+                            {
+                                "a": "muq6p27s3l",
+                                "b": "tey9u4xtgg",
+                                "port": "in",
+                                "out": "pass"
+                            },
+                            {
+                                "a": "muq6p27s3l",
+                                "b": "we0eom0w6a",
+                                "port": "in",
+                                "out": "fail"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "f9yqiytx5d",
+                    "name": "deleteById",
+                    "parameters": "$id",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "xdryo1pk9p",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "09rxl8hl47",
+                                "t": "tryCatch",
+                                "x": 192,
+                                "y": 228,
+                                "p": {},
+                                "label": "Write safely"
+                            },
+                            {
+                                "id": "4uudladfza",
+                                "t": "returnValue",
+                                "x": 48,
+                                "y": 552,
+                                "p": {
+                                    "expression": "(bool) $this->where('id', $id)->delete()"
+                                },
+                                "label": "Write result"
+                            },
+                            {
+                                "id": "5jd8edc8yd",
+                                "t": "returnValue",
+                                "x": 408,
+                                "y": 552,
+                                "p": {
+                                    "expression": "false"
+                                },
+                                "label": "Report failure"
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "xdryo1pk9p",
+                                "b": "09rxl8hl47",
+                                "port": "in"
+                            },
+                            {
+                                "a": "09rxl8hl47",
+                                "b": "4uudladfza",
+                                "port": "in",
+                                "out": "pass"
+                            },
+                            {
+                                "a": "09rxl8hl47",
+                                "b": "5jd8edc8yd",
+                                "port": "in",
+                                "out": "fail"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "vd7g4fpdn0",
+                    "name": "getAllOrdered",
+                    "parameters": "string $orderBy = 'id', string $direction = 'DESC', int $limit = 20, int $offset = 0",
+                    "child": {
+                        "nodes": [
+                            {
+                                "id": "hce33vmuux",
+                                "t": "start",
+                                "x": 192,
+                                "y": 48,
+                                "p": {}
+                            },
+                            {
+                                "id": "7rbnerz10k",
+                                "t": "php",
+                                "x": 192,
+                                "y": 228,
+                                "p": {
+                                    "code": "if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/D', $orderBy)) {\n    $orderBy = 'id';\n}\n$direction = strtoupper($direction) === 'ASC' ? 'ASC' : 'DESC';"
+                                }
+                            },
+                            {
+                                "id": "ix1usr9wo0",
+                                "t": "returnValue",
+                                "x": 192,
+                                "y": 396,
+                                "p": {
+                                    "expression": "$this->orderBy($orderBy, $direction)\n    ->limit(max(1, $limit))\n    ->offset(max(0, $offset))\n    ->get()"
+                                }
+                            }
+                        ],
+                        "edges": [
+                            {
+                                "a": "hce33vmuux",
+                                "b": "7rbnerz10k",
+                                "port": "in"
+                            },
+                            {
+                                "a": "7rbnerz10k",
+                                "b": "ix1usr9wo0",
+                                "port": "in"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "label": "02 · Customer model"
+        },
+        {
+            "id": "jgaick6dg9",
+            "t": "sharedHtml",
+            "x": 1056,
+            "y": 264,
+            "p": {
+                "name": "Page shell",
+                "code": "<main class=\"directory @var:page@\">\n  <header><a class=\"brand\" href=\"{{ const: ROOT }}/customers\"><span>CD</span> Customer Directory</a><small>CONTACTS</small></header>\n  @include:back@\n  <div class=\"heading\"><h1>@var:title@</h1>@include:actions@</div>\n  @if (!empty($notice))<div class=\"notice\" role=\"alert\">{{ notice }}</div>@endif\n  @include:body@\n</main>",
+                "css": "",
+                "js": ""
+            },
+            "label": "Directory shell"
+        },
+        {
+            "id": "ke2fgcsp1y",
+            "t": "pagination",
+            "x": 384,
+            "y": 264,
+            "p": {
+                "file": "directory",
+                "design": "Pills"
+            },
+            "label": "Directory pagination"
+        },
+        {
+            "id": "abs8pmxbsw",
+            "t": "codeAsset",
+            "x": 720,
+            "y": 264,
+            "p": {
+                "filename": "directory.css",
+                "code": "/* Customer Directory · all four views use the same Look */\n*{box-sizing:border-box}\nbody{width:auto;margin:0;padding:0 5vw 64px;font:16px/1.55 system-ui,sans-serif;color:var(--text);background:var(--background)}\n.directory{max-width:760px;margin:auto}\n.directory.index{max-width:1120px}\n.directory.delete{max-width:610px}\n.directory a{color:var(--primary);font-weight:620;text-decoration:none}\n.directory a:hover{text-decoration:underline}\n.directory header,.brand,.heading,.actions,.identity{display:flex;align-items:center;gap:14px}\n.directory header,.heading{justify-content:space-between}\n.directory header{padding:26px 0;border-bottom:1px solid var(--border);margin-bottom:30px}\n.directory .brand{color:var(--text);letter-spacing:-.035em;font-size:19px;font-weight:740}\n.brand span{background:var(--primary);color:white;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;font-size:15px;letter-spacing:-.06em}\n.directory small,.detail p,.empty p{color:#556c67;font-size:14px;margin:3px 0}\nheader small{letter-spacing:.16em;font-weight:700;font-size:11px!important}\n.heading{margin:20px 0 26px;flex-wrap:wrap}\nh1,h2{letter-spacing:-.045em;line-height:1.12;margin:0}\nh1{font-size:clamp(30px,4vw,42px)}\n.panel{border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:0 8px 24px #143d3008;overflow:hidden}\n.detail{padding:clamp(18px,4vw,38px)}\n.directory .button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;background:var(--primary);color:white;font:650 15px/1.45 system-ui;padding:12px 19px;min-height:44px}\n.directory .button:hover{filter:brightness(.91);text-decoration:none}\n.directory .danger,.notice{color:var(--danger)}\n.directory .remove{background:var(--danger)}\n.directory :focus-visible{outline:3px solid #59ae98;outline-offset:3px}\n.notice{background:#fff0f1;padding:13px 18px;margin-bottom:18px;border-radius:10px}\n.identity img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--background);flex:none}\n.identity>*{min-width:0;overflow-wrap:anywhere}\n.detail .identity{padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:20px}\n.detail .identity img{width:76px;height:76px}\n.detail strong{font-size:19px}\n.detail .entry{padding:0;margin-top:20px}\n.detail .tv-fields{gap:6px 18px}\n.tv-input{font-size:14px;font-weight:650}\n.tv-input .control{padding:12px;border-radius:8px;margin:6px 0 0;font:400 16px/1.4 system-ui}\n.control[type=file]{border-style:dashed;background:var(--background)}\n.control::file-selector-button{border:0;border-radius:6px;padding:9px 13px;margin-right:12px;background:#dceee8;color:var(--primary);font-weight:bold;cursor:pointer}\n.tv-input .tv-field-error{color:var(--danger);font-weight:500;font-size:13px}\n.tv-field-error:empty{display:none}\n.actions.end{justify-content:flex-end;padding-top:20px;border-top:1px solid var(--border);margin-top:22px;gap:22px}\n.scroll{overflow-x:auto}\ntable{width:100%;border-collapse:collapse;font-size:15px}\nth,td{text-align:left;padding:18px 20px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}\nth{background:#e9efec;color:#49615a;font-size:12px;text-transform:uppercase;letter-spacing:.08em}\ntd:first-child{width:29%}\ntd:last-child{width:155px}\ntbody tr:hover{background:#f9fbfa}\n.directory footer{padding:0 20px}\n.directory footer nav{justify-content:center}\n.directory footer .summary{text-align:center}\n.empty{text-align:center;padding:64px 18px}\n.empty p{margin:10px 0 24px}\n@media(max-width:760px){\n .index table,.index tbody,.index tr,.index td{display:block;width:100%}\n .index thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}\n .index tr{padding:18px;border-bottom:1px solid var(--border)}\n .index td{padding:5px 0;border:0}\n .index td:nth-child(2),.index td:nth-child(3),.index td:last-child{padding-left:60px}\n .index .actions{gap:26px;margin-top:5px}\n .directory header small{display:none}\n .directory header{padding:18px 0;margin-bottom:22px}\n .heading{gap:15px}\n .heading .button{font-size:14px;padding:10px 14px}\n}\n"
+            },
+            "label": "Shared styles"
+        },
+        {
+            "id": "jlrki3ph1w",
+            "t": "controller",
+            "x": 48,
+            "y": 744,
+            "p": {
+                "file": "listing",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "c5zaivmfh8",
+                        "t": "start",
+                        "x": 768,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "tb29svuajw",
+                        "t": "modelCall",
+                        "x": 768,
+                        "y": 264,
+                        "p": {
+                            "modelId": "2ynmppj44f",
+                            "methodId": "8p8919ljs2",
+                            "args": "",
+                            "result": "total"
+                        },
+                        "label": "Count customers",
+                        "variables": {
+                            "result": "total"
+                        }
+                    },
+                    {
+                        "id": "pzu4r7po65",
+                        "t": "pager",
+                        "x": 768,
+                        "y": 528,
+                        "p": {
+                            "limit": "10",
+                            "extras": "2",
+                            "total": "0",
+                            "pageKey": "pager"
+                        },
+                        "label": "Ten customers per page",
+                        "variables": {
+                            "pager": "pager",
+                            "offset": "offset",
+                            "limit": "limit",
+                            "page": "pageNumber"
+                        }
+                    },
+                    {
+                        "id": "m603gd6nqq",
+                        "t": "modelCall",
+                        "x": 768,
+                        "y": 840,
+                        "p": {
+                            "modelId": "2ynmppj44f",
+                            "methodId": "vd7g4fpdn0",
+                            "args": "",
+                            "result": "customers"
+                        },
+                        "label": "Newest customers first",
+                        "variables": {
+                            "result": "customers"
+                        }
+                    },
+                    {
+                        "id": "tokok3fmos",
+                        "t": "value",
+                        "x": 768,
+                        "y": 1152,
+                        "p": {
+                            "key": "customers",
+                            "value": ""
+                        },
+                        "label": "Send rows to list"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "c5zaivmfh8",
+                        "b": "tb29svuajw",
+                        "port": "in"
+                    },
+                    {
+                        "a": "tb29svuajw",
+                        "b": "pzu4r7po65",
+                        "port": "in"
+                    },
+                    {
+                        "a": "tb29svuajw",
+                        "b": "pzu4r7po65",
+                        "port": "total",
+                        "out": "result"
+                    },
+                    {
+                        "a": "pzu4r7po65",
+                        "b": "m603gd6nqq",
+                        "port": "in"
+                    },
+                    {
+                        "a": "pzu4r7po65",
+                        "b": "m603gd6nqq",
+                        "port": "arg_limit",
+                        "out": "limit"
+                    },
+                    {
+                        "a": "pzu4r7po65",
+                        "b": "m603gd6nqq",
+                        "port": "arg_offset",
+                        "out": "offset"
+                    },
+                    {
+                        "a": "m603gd6nqq",
+                        "b": "tokok3fmos",
+                        "port": "in"
+                    },
+                    {
+                        "a": "m603gd6nqq",
+                        "b": "tokok3fmos",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            },
+            "label": "Customers · logic"
+        },
+        {
+            "id": "agcbmmw9ly",
+            "t": "view",
+            "x": 336,
+            "y": 744,
+            "p": {
+                "file": "listing",
+                "look": "main",
+                "hook": "view",
+                "priority": "10",
+                "layout": "auto",
+                "sharedHook": "false",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "qtjhopbrka",
+                        "t": "output",
+                        "x": 648,
+                        "y": 1776,
+                        "p": {
+                            "title": "Customers · Directory"
+                        }
+                    },
+                    {
+                        "id": "1hiqm8k8zb",
+                        "t": "html",
+                        "x": 120,
+                        "y": 1248,
+                        "p": {
+                            "code": "@include:styles@",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Load shared styles"
+                    },
+                    {
+                        "id": "h6j55olf04",
+                        "t": "viewAsset",
+                        "x": 120,
+                        "y": 1008,
+                        "p": {
+                            "assetId": "abs8pmxbsw",
+                            "display": "auto",
+                            "alt": "",
+                            "className": ""
+                        },
+                        "label": "Directory CSS"
+                    },
+                    {
+                        "id": "g3jnxz3jyd",
+                        "t": "importHtml",
+                        "x": 648,
+                        "y": 1392,
+                        "p": {
+                            "sharedId": "jgaick6dg9"
+                        },
+                        "label": "Directory shell"
+                    },
+                    {
+                        "id": "wmas1113g3",
+                        "t": "viewString",
+                        "x": 336,
+                        "y": 1128,
+                        "p": {
+                            "text": "index"
+                        },
+                        "label": "Page class"
+                    },
+                    {
+                        "id": "naw69t42g5",
+                        "t": "viewString",
+                        "x": 960,
+                        "y": 1128,
+                        "p": {
+                            "text": "Customers"
+                        },
+                        "label": "Heading"
+                    },
+                    {
+                        "id": "vowptqtf48",
+                        "t": "html",
+                        "x": 1272,
+                        "y": 1128,
+                        "p": {
+                            "code": "<a class=\"button\" href=\"{{ const: ROOT }}/customers/add\">+ Add customer</a>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Add customer"
+                    },
+                    {
+                        "id": "8niamv8ljf",
+                        "t": "html",
+                        "x": 648,
+                        "y": 912,
+                        "p": {
+                            "code": "@if (!empty($customers))\n<section class=\"panel\">\n<div class=\"scroll\"><table>\n <thead><tr><th>Customer</th><th>Contact</th><th>City &amp; address</th><th>Actions</th></tr></thead>\n <tbody>@include:rows@</tbody>\n</table></div>\n<footer>@include:pages@</footer>\n</section>\n@else\n<div class=\"panel empty\"><h2>No customers yet</h2><p>Add your first customer to start the directory.</p><a class=\"button\" href=\"{{ const: ROOT }}/customers/add\">Add customer</a></div>\n@endif",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Customer table & empty state"
+                    },
+                    {
+                        "id": "d9fz710ib0",
+                        "t": "loop",
+                        "x": 408,
+                        "y": 600,
+                        "p": {
+                            "repeat": "Array",
+                            "count": "3",
+                            "array": "customers",
+                            "item": "customer",
+                            "index": "index",
+                            "key": "key",
+                            "sample": "[{\"id\":3,\"full_name\":\"Thandi Phiri\",\"email\":\"thandi@example.com\",\"phone\":\"+260 000 000 000\",\"city\":\"Lusaka\",\"address\":\"Garden Road\",\"image\":\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2050%22%3E%3Crect%20width%3D%2250%22%20height%3D%2250%22%20fill%3D%22%23dcf0ec%22%2F%3E%3Ctext%20x%3D%2225%22%20y%3D%2232%22%20text-anchor%3D%22middle%22%20font-size%3D%2220%22%20font-family%3D%22sans-serif%22%20fill%3D%22%23166459%22%3ET%3C%2Ftext%3E%3C%2Fsvg%3E\"},{\"id\":2,\"full_name\":\"Noah Banda\",\"email\":\"noah@example.com\",\"phone\":\"+260 000 000 001\",\"city\":\"Kitwe\",\"address\":\"Park Lane\",\"image\":\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2050%22%3E%3Crect%20width%3D%2250%22%20height%3D%2250%22%20fill%3D%22%23dcf0ec%22%2F%3E%3Ctext%20x%3D%2225%22%20y%3D%2232%22%20text-anchor%3D%22middle%22%20font-size%3D%2220%22%20font-family%3D%22sans-serif%22%20fill%3D%22%23166459%22%3EN%3C%2Ftext%3E%3C%2Fsvg%3E\"},{\"id\":1,\"full_name\":\"Mwila Zulu\",\"email\":\"mwila@example.com\",\"phone\":\"+260 000 000 002\",\"city\":\"Ndola\",\"address\":\"Hill Road\",\"image\":\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2050%22%3E%3Crect%20width%3D%2250%22%20height%3D%2250%22%20fill%3D%22%23dcf0ec%22%2F%3E%3Ctext%20x%3D%2225%22%20y%3D%2232%22%20text-anchor%3D%22middle%22%20font-size%3D%2220%22%20font-family%3D%22sans-serif%22%20fill%3D%22%23166459%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E\"}]"
+                        },
+                        "label": "For each customer"
+                    },
+                    {
+                        "id": "x52knid0ea",
+                        "t": "html",
+                        "x": 408,
+                        "y": 288,
+                        "p": {
+                            "code": "<tr>\n <td><div class=\"identity\"><img src=\"{{ image: customer.image }}\" alt=\"\"><div><strong>{{ customer.full_name }}</strong><small>ID {{ customer.id }}</small></div></div></td>\n <td>{{ customer.email }}<small>{{ customer.phone }}</small></td>\n <td>{{ customer.city }}<small>{{ customer.address }}</small></td>\n <td><div class=\"actions\"><a href=\"{{ const: ROOT }}/customers/edit/{{ customer.id }}\">Edit</a><a class=\"danger\" href=\"{{ const: ROOT }}/customers/delete/{{ customer.id }}\">Delete</a></div></td>\n</tr>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Photo, contact and links"
+                    },
+                    {
+                        "id": "en4up8pbpv",
+                        "t": "viewPager",
+                        "x": 864,
+                        "y": 600,
+                        "p": {
+                            "key": "pager",
+                            "template": "inherit"
+                        },
+                        "label": "Page controls"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "h6j55olf04",
+                        "b": "1hiqm8k8zb",
+                        "port": "include:styles"
+                    },
+                    {
+                        "a": "1hiqm8k8zb",
+                        "b": "qtjhopbrka",
+                        "port": "head"
+                    },
+                    {
+                        "a": "wmas1113g3",
+                        "b": "g3jnxz3jyd",
+                        "port": "var:page"
+                    },
+                    {
+                        "a": "naw69t42g5",
+                        "b": "g3jnxz3jyd",
+                        "port": "var:title"
+                    },
+                    {
+                        "a": "vowptqtf48",
+                        "b": "g3jnxz3jyd",
+                        "port": "include:actions"
+                    },
+                    {
+                        "a": "g3jnxz3jyd",
+                        "b": "qtjhopbrka",
+                        "port": "content"
+                    },
+                    {
+                        "a": "x52knid0ea",
+                        "b": "d9fz710ib0",
+                        "port": "content"
+                    },
+                    {
+                        "a": "d9fz710ib0",
+                        "b": "8niamv8ljf",
+                        "port": "include:rows"
+                    },
+                    {
+                        "a": "en4up8pbpv",
+                        "b": "8niamv8ljf",
+                        "port": "include:pages"
+                    },
+                    {
+                        "a": "8niamv8ljf",
+                        "b": "g3jnxz3jyd",
+                        "port": "include:body"
+                    }
+                ]
+            },
+            "label": "Customers · page"
+        },
+        {
+            "id": "cjr42qrc0g",
+            "t": "route",
+            "x": 48,
+            "y": 528,
+            "p": {
+                "path": "/customers",
+                "method": "GET",
+                "routeName": "directory.index.get"
+            },
+            "label": "GET · Customers"
+        },
+        {
+            "id": "13vqll1pcg",
+            "t": "controller",
+            "x": 696,
+            "y": 744,
+            "p": {
+                "file": "add",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "ng8s0fukn2",
+                        "t": "start",
+                        "x": 768,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "w0ek1cfdq4",
+                        "t": "requestMethod",
+                        "x": 48,
+                        "y": 264,
+                        "p": {
+                            "method": "posted",
+                            "args": ""
+                        },
+                        "label": "Is this a submission?",
+                        "variables": {
+                            "result": "isPost"
+                        }
+                    },
+                    {
+                        "id": "hkgtr6s0ch",
+                        "t": "ifElse",
+                        "x": 768,
+                        "y": 264,
+                        "p": {},
+                        "label": "GET shows the form"
+                    },
+                    {
+                        "id": "5ftkds1n0f",
+                        "t": "returnValue",
+                        "x": 1200,
+                        "y": 288,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "lu0w3sr7jm",
+                        "t": "csrfVerify",
+                        "x": 768,
+                        "y": 528,
+                        "p": {
+                            "sessionKey": "csrf"
+                        },
+                        "label": "Check form token",
+                        "variables": {
+                            "valid": "tokenOK"
+                        }
+                    },
+                    {
+                        "id": "aleg3iuuva",
+                        "t": "value",
+                        "x": 1200,
+                        "y": 552,
+                        "p": {
+                            "key": "notice",
+                            "value": "The form expired or the request was too large. Refresh and try again."
+                        },
+                        "label": "Invalid token"
+                    },
+                    {
+                        "id": "tj5kg0pbyc",
+                        "t": "returnValue",
+                        "x": 1200,
+                        "y": 792,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "6sdzyn1c1w",
+                        "t": "requestInput",
+                        "x": 48,
+                        "y": 792,
+                        "p": {
+                            "source": "post",
+                            "key": "",
+                            "fallback": "null"
+                        },
+                        "label": "Read POST",
+                        "variables": {
+                            "result": "submitted"
+                        }
+                    },
+                    {
+                        "id": "hz96fml9kk",
+                        "t": "filterKeys",
+                        "x": 384,
+                        "y": 792,
+                        "p": {
+                            "keyAction": "keep",
+                            "keyList": "full_name,email,phone,city,address",
+                            "numericKeys": "preserve"
+                        },
+                        "label": "Only the five text fields",
+                        "variables": {
+                            "result": "attributes"
+                        }
+                    },
+                    {
+                        "id": "1f2tim01du",
+                        "t": "arrayMap",
+                        "x": 384,
+                        "y": 1056,
+                        "p": {
+                            "mapMode": "trim",
+                            "mapExpression": "$item"
+                        },
+                        "label": "Trim text fields",
+                        "variables": {
+                            "result": "cleanFields"
+                        }
+                    },
+                    {
+                        "id": "p4h595qyrp",
+                        "t": "validateForm",
+                        "x": 768,
+                        "y": 792,
+                        "p": {
+                            "formId": "k7ev46xdyj:ew2ggaztpv",
+                            "errorsKey": "errors",
+                            "valuesKey": "old"
+                        },
+                        "label": "Validate against the form",
+                        "variables": {
+                            "valid": "valid",
+                            "errors": "formErrors",
+                            "validator": "validator",
+                            "rules": "rules"
+                        }
+                    },
+                    {
+                        "id": "d34kfsx9ug",
+                        "t": "returnValue",
+                        "x": 1200,
+                        "y": 840,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "g868farn3b",
+                        "t": "uploadImage",
+                        "x": 768,
+                        "y": 1128,
+                        "p": {
+                            "field": "image",
+                            "requiredUpload": "true",
+                            "formats": "jpg png webp",
+                            "maxMB": "8",
+                            "storage": "uploads/directory-customers/",
+                            "privateUpload": "false",
+                            "naming": "random",
+                            "prefix": "",
+                            "transform": "resize",
+                            "maxEdge": "1000",
+                            "targetWidth": "400",
+                            "targetHeight": "400",
+                            "alignment": "center",
+                            "upscale": "true",
+                            "quality": "85",
+                            "minWidth": "1",
+                            "minHeight": "1",
+                            "maxWidth": "6000",
+                            "maxHeight": "6000",
+                            "maxPixels": "16000000"
+                        },
+                        "label": "Required profile photo",
+                        "variables": {
+                            "details": "photoResult",
+                            "errors": "photoErrors",
+                            "uploaded": "uploaded",
+                            "success": "photoOK",
+                            "path": "newPhoto"
+                        }
+                    },
+                    {
+                        "id": "6aqufxqo3r",
+                        "t": "value",
+                        "x": 1200,
+                        "y": 1224,
+                        "p": {
+                            "key": "errors",
+                            "value": ""
+                        },
+                        "label": "Show photo errors"
+                    },
+                    {
+                        "id": "egql81d80f",
+                        "t": "returnValue",
+                        "x": 1200,
+                        "y": 1464,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "gakf8wg8j7",
+                        "t": "push",
+                        "x": 336,
+                        "y": 1656,
+                        "p": {
+                            "variable": "item",
+                            "key": "image"
+                        },
+                        "label": "Add image path",
+                        "variables": {
+                            "result": "withPhoto"
+                        }
+                    },
+                    {
+                        "id": "ksbkciorxx",
+                        "t": "modelCall",
+                        "x": 768,
+                        "y": 1656,
+                        "p": {
+                            "modelId": "2ynmppj44f",
+                            "methodId": "i8rbelpyhf",
+                            "args": "",
+                            "result": "saved"
+                        },
+                        "label": "Create customer",
+                        "variables": {
+                            "result": "saved"
+                        }
+                    },
+                    {
+                        "id": "0t9jcuka4r",
+                        "t": "ifElse",
+                        "x": 768,
+                        "y": 1920,
+                        "p": {},
+                        "label": "Write succeeded?"
+                    },
+                    {
+                        "id": "oiuxqt59iq",
+                        "t": "value",
+                        "x": 1248,
+                        "y": 2448,
+                        "p": {
+                            "key": "notice",
+                            "value": "Could not save the change. Please try again."
+                        },
+                        "label": "Write failed"
+                    },
+                    {
+                        "id": "q3ezsandew",
+                        "t": "deleteFile",
+                        "x": 1248,
+                        "y": 2184,
+                        "p": {
+                            "folder": "uploads/directory-customers/",
+                            "path": ""
+                        },
+                        "label": "Remove unused upload"
+                    },
+                    {
+                        "id": "0te7kxg62g",
+                        "t": "returnValue",
+                        "x": 1248,
+                        "y": 2712,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "e1m8umrm74",
+                        "t": "redirect",
+                        "x": 768,
+                        "y": 2760,
+                        "p": {
+                            "url": "customers"
+                        },
+                        "label": "Return to customers"
+                    },
+                    {
+                        "id": "h75odbjroi",
+                        "t": "notGate",
+                        "x": 396,
+                        "y": 264,
+                        "p": {},
+                        "label": "Not a POST request",
+                        "variables": {
+                            "result": "showForm"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "ng8s0fukn2",
+                        "b": "hkgtr6s0ch",
+                        "port": "in"
+                    },
+                    {
+                        "a": "h75odbjroi",
+                        "b": "hkgtr6s0ch",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "hkgtr6s0ch",
+                        "b": "5ftkds1n0f",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "hkgtr6s0ch",
+                        "b": "lu0w3sr7jm",
+                        "port": "in"
+                    },
+                    {
+                        "a": "lu0w3sr7jm",
+                        "b": "aleg3iuuva",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "aleg3iuuva",
+                        "b": "tj5kg0pbyc",
+                        "port": "in"
+                    },
+                    {
+                        "a": "6sdzyn1c1w",
+                        "b": "hz96fml9kk",
+                        "port": "array",
+                        "out": "result"
+                    },
+                    {
+                        "a": "hz96fml9kk",
+                        "b": "1f2tim01du",
+                        "port": "array",
+                        "out": "result"
+                    },
+                    {
+                        "a": "lu0w3sr7jm",
+                        "b": "p4h595qyrp",
+                        "port": "in"
+                    },
+                    {
+                        "a": "1f2tim01du",
+                        "b": "p4h595qyrp",
+                        "port": "data",
+                        "out": "result"
+                    },
+                    {
+                        "a": "p4h595qyrp",
+                        "b": "d34kfsx9ug",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "p4h595qyrp",
+                        "b": "g868farn3b",
+                        "port": "in"
+                    },
+                    {
+                        "a": "g868farn3b",
+                        "b": "6aqufxqo3r",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "g868farn3b",
+                        "b": "6aqufxqo3r",
+                        "port": "value",
+                        "out": "errors"
+                    },
+                    {
+                        "a": "6aqufxqo3r",
+                        "b": "egql81d80f",
+                        "port": "in"
+                    },
+                    {
+                        "a": "1f2tim01du",
+                        "b": "gakf8wg8j7",
+                        "port": "array",
+                        "out": "result"
+                    },
+                    {
+                        "a": "g868farn3b",
+                        "b": "gakf8wg8j7",
+                        "port": "value",
+                        "out": "path"
+                    },
+                    {
+                        "a": "g868farn3b",
+                        "b": "ksbkciorxx",
+                        "port": "in"
+                    },
+                    {
+                        "a": "gakf8wg8j7",
+                        "b": "ksbkciorxx",
+                        "port": "arg_fields",
+                        "out": "result"
+                    },
+                    {
+                        "a": "ksbkciorxx",
+                        "b": "0t9jcuka4r",
+                        "port": "in"
+                    },
+                    {
+                        "a": "ksbkciorxx",
+                        "b": "0t9jcuka4r",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "g868farn3b",
+                        "b": "q3ezsandew",
+                        "port": "path",
+                        "out": "path"
+                    },
+                    {
+                        "a": "0t9jcuka4r",
+                        "b": "q3ezsandew",
+                        "port": "in",
+                        "out": "false"
+                    },
+                    {
+                        "a": "q3ezsandew",
+                        "b": "oiuxqt59iq",
+                        "port": "in"
+                    },
+                    {
+                        "a": "oiuxqt59iq",
+                        "b": "0te7kxg62g",
+                        "port": "in"
+                    },
+                    {
+                        "a": "0t9jcuka4r",
+                        "b": "e1m8umrm74",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "w0ek1cfdq4",
+                        "b": "h75odbjroi",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            },
+            "label": "Add customer · logic"
+        },
+        {
+            "id": "k7ev46xdyj",
+            "t": "view",
+            "x": 984,
+            "y": 744,
+            "p": {
+                "file": "add",
+                "look": "main",
+                "hook": "view",
+                "priority": "10",
+                "layout": "auto",
+                "sharedHook": "false",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "dje4hq5onj",
+                        "t": "output",
+                        "x": 648,
+                        "y": 1776,
+                        "p": {
+                            "title": "Add customer · Directory"
+                        }
+                    },
+                    {
+                        "id": "ve2glbwxfx",
+                        "t": "html",
+                        "x": 120,
+                        "y": 1248,
+                        "p": {
+                            "code": "@include:styles@",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Load shared styles"
+                    },
+                    {
+                        "id": "svlju6ajqz",
+                        "t": "viewAsset",
+                        "x": 120,
+                        "y": 1008,
+                        "p": {
+                            "assetId": "abs8pmxbsw",
+                            "display": "auto",
+                            "alt": "",
+                            "className": ""
+                        },
+                        "label": "Directory CSS"
+                    },
+                    {
+                        "id": "fpq58igusc",
+                        "t": "importHtml",
+                        "x": 648,
+                        "y": 1392,
+                        "p": {
+                            "sharedId": "jgaick6dg9"
+                        },
+                        "label": "Directory shell"
+                    },
+                    {
+                        "id": "saz1y37dn3",
+                        "t": "viewString",
+                        "x": 336,
+                        "y": 1128,
+                        "p": {
+                            "text": "add"
+                        },
+                        "label": "Page class"
+                    },
+                    {
+                        "id": "ewtg1iljaw",
+                        "t": "viewString",
+                        "x": 960,
+                        "y": 1128,
+                        "p": {
+                            "text": "Add customer"
+                        },
+                        "label": "Heading"
+                    },
+                    {
+                        "id": "c602tylnup",
+                        "t": "html",
+                        "x": 1272,
+                        "y": 1128,
+                        "p": {
+                            "code": "<a class=\"back\" href=\"{{ const: ROOT }}/customers\">← All customers</a>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Back link"
+                    },
+                    {
+                        "id": "ew2ggaztpv",
+                        "t": "form",
+                        "x": 648,
+                        "y": 696,
+                        "p": {
+                            "action": "",
+                            "method": "POST",
+                            "class": "entry",
+                            "enctype": "multipart/form-data",
+                            "showButton": "false",
+                            "button": "Submit"
+                        },
+                        "label": "Add customer form"
+                    },
+                    {
+                        "id": "4hujej9ck2",
+                        "t": "html",
+                        "x": 1392,
+                        "y": 432,
+                        "p": {
+                            "code": "<div class=\"actions end\"><a class=\"cancel\" href=\"{{ const: ROOT }}/customers\">Cancel</a><button type=\"submit\" class=\"button\">Add customer</button></div>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Save or cancel"
+                    },
+                    {
+                        "id": "x2rf3celvs",
+                        "t": "input",
+                        "x": 48,
+                        "y": 72,
+                        "p": {
+                            "label": "Full name",
+                            "name": "full_name",
+                            "class": "control",
+                            "type": "text",
+                            "rows": "3",
+                            "defaultValue": "old.full_name",
+                            "errorKey": "errors.full_name",
+                            "width": "6",
+                            "tabletWidth": "6",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "max",
+                                    "param": "120",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ]
+                        },
+                        "label": "Full name"
+                    },
+                    {
+                        "id": "mgu7zjiunr",
+                        "t": "input",
+                        "x": 360,
+                        "y": 72,
+                        "p": {
+                            "label": "Email",
+                            "name": "email",
+                            "class": "control",
+                            "type": "email",
+                            "rows": "3",
+                            "defaultValue": "old.email",
+                            "errorKey": "errors.email",
+                            "width": "6",
+                            "tabletWidth": "6",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "email",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "max",
+                                    "param": "190",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ]
+                        },
+                        "label": "Email"
+                    },
+                    {
+                        "id": "fwzuroopvd",
+                        "t": "input",
+                        "x": 672,
+                        "y": 72,
+                        "p": {
+                            "label": "Phone",
+                            "name": "phone",
+                            "class": "control",
+                            "type": "tel",
+                            "rows": "3",
+                            "defaultValue": "old.phone",
+                            "errorKey": "errors.phone",
+                            "width": "6",
+                            "tabletWidth": "6",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "max",
+                                    "param": "40",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ]
+                        },
+                        "label": "Phone"
+                    },
+                    {
+                        "id": "suh2smwm76",
+                        "t": "input",
+                        "x": 984,
+                        "y": 72,
+                        "p": {
+                            "label": "City",
+                            "name": "city",
+                            "class": "control",
+                            "type": "text",
+                            "rows": "3",
+                            "defaultValue": "old.city",
+                            "errorKey": "errors.city",
+                            "width": "6",
+                            "tabletWidth": "6",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "max",
+                                    "param": "100",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ]
+                        },
+                        "label": "City"
+                    },
+                    {
+                        "id": "6amjz9hqos",
+                        "t": "input",
+                        "x": 48,
+                        "y": 336,
+                        "p": {
+                            "label": "Address",
+                            "name": "address",
+                            "class": "control",
+                            "type": "textarea",
+                            "rows": "3",
+                            "defaultValue": "old.address",
+                            "errorKey": "errors.address",
+                            "width": "12",
+                            "tabletWidth": "12",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "max",
+                                    "param": "255",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ]
+                        },
+                        "label": "Address"
+                    },
+                    {
+                        "id": "zzdmwydr9u",
+                        "t": "input",
+                        "x": 360,
+                        "y": 336,
+                        "p": {
+                            "label": "Profile photo",
+                            "name": "image",
+                            "class": "control",
+                            "type": "file",
+                            "rows": "3",
+                            "defaultValue": "",
+                            "errorKey": "errors.image",
+                            "width": "12",
+                            "tabletWidth": "12",
+                            "phoneWidth": "12",
+                            "validation": []
+                        },
+                        "label": "Profile photo"
+                    },
+                    {
+                        "id": "l6of2zd4ny",
+                        "t": "imagePreview",
+                        "x": 360,
+                        "y": 552,
+                        "p": {
+                            "size": "112",
+                            "shape": "circle",
+                            "alt": "Selected photo"
+                        },
+                        "label": "Preview new photo"
+                    },
+                    {
+                        "id": "8bxqagv529",
+                        "t": "html",
+                        "x": 648,
+                        "y": 984,
+                        "p": {
+                            "code": "<section class=\"panel detail\">\n \n <p>JPEG, PNG or WebP · up to 8 MB. Photos are resized to a maximum of 1000 px. All fields are required.</p>\n @include:form@\n</section>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "New customer details"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "svlju6ajqz",
+                        "b": "ve2glbwxfx",
+                        "port": "include:styles"
+                    },
+                    {
+                        "a": "ve2glbwxfx",
+                        "b": "dje4hq5onj",
+                        "port": "head"
+                    },
+                    {
+                        "a": "saz1y37dn3",
+                        "b": "fpq58igusc",
+                        "port": "var:page"
+                    },
+                    {
+                        "a": "ewtg1iljaw",
+                        "b": "fpq58igusc",
+                        "port": "var:title"
+                    },
+                    {
+                        "a": "c602tylnup",
+                        "b": "fpq58igusc",
+                        "port": "include:back"
+                    },
+                    {
+                        "a": "fpq58igusc",
+                        "b": "dje4hq5onj",
+                        "port": "content"
+                    },
+                    {
+                        "a": "4hujej9ck2",
+                        "b": "ew2ggaztpv",
+                        "port": "buttons"
+                    },
+                    {
+                        "a": "x2rf3celvs",
+                        "b": "ew2ggaztpv",
+                        "port": "content"
+                    },
+                    {
+                        "a": "mgu7zjiunr",
+                        "b": "ew2ggaztpv",
+                        "port": "content"
+                    },
+                    {
+                        "a": "fwzuroopvd",
+                        "b": "ew2ggaztpv",
+                        "port": "content"
+                    },
+                    {
+                        "a": "suh2smwm76",
+                        "b": "ew2ggaztpv",
+                        "port": "content"
+                    },
+                    {
+                        "a": "6amjz9hqos",
+                        "b": "ew2ggaztpv",
+                        "port": "content"
+                    },
+                    {
+                        "a": "zzdmwydr9u",
+                        "b": "l6of2zd4ny",
+                        "port": "content"
+                    },
+                    {
+                        "a": "l6of2zd4ny",
+                        "b": "ew2ggaztpv",
+                        "port": "content"
+                    },
+                    {
+                        "a": "ew2ggaztpv",
+                        "b": "8bxqagv529",
+                        "port": "include:form"
+                    },
+                    {
+                        "a": "8bxqagv529",
+                        "b": "fpq58igusc",
+                        "port": "include:body"
+                    }
+                ]
+            },
+            "label": "Add customer · page"
+        },
+        {
+            "id": "d3szl9qms0",
+            "t": "route",
+            "x": 696,
+            "y": 528,
+            "p": {
+                "path": "/customers/add",
+                "method": "GET",
+                "routeName": "directory.add.get"
+            },
+            "label": "GET · Add customer"
+        },
+        {
+            "id": "6u4xzvvhcp",
+            "t": "route",
+            "x": 984,
+            "y": 528,
+            "p": {
+                "path": "/customers/add",
+                "method": "POST",
+                "routeName": "directory.add.post"
+            },
+            "label": "POST · Add customer"
+        },
+        {
+            "id": "rurg90n7ik",
+            "t": "controller",
+            "x": 1344,
+            "y": 744,
+            "p": {
+                "file": "edit",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "svpieqpy38",
+                        "t": "start",
+                        "x": 768,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "7m2ka353di",
+                        "t": "urlValue",
+                        "x": 336,
+                        "y": 264,
+                        "p": {
+                            "origin": "route",
+                            "key": "id"
+                        },
+                        "label": "Read route ID",
+                        "variables": {
+                            "result": "customerId"
+                        }
+                    },
+                    {
+                        "id": "ce6r7ryyy1",
+                        "t": "modelCall",
+                        "x": 768,
+                        "y": 264,
+                        "p": {
+                            "modelId": "2ynmppj44f",
+                            "methodId": "itwvzkhzyz",
+                            "args": "",
+                            "result": "customer"
+                        },
+                        "label": "Load customer",
+                        "variables": {
+                            "result": "customer"
+                        }
+                    },
+                    {
+                        "id": "kgfiv15po5",
+                        "t": "emptyCheck",
+                        "x": 336,
+                        "y": 528,
+                        "p": {
+                            "variable": "user.name"
+                        },
+                        "label": "Missing customer?",
+                        "variables": {
+                            "result": "missing"
+                        }
+                    },
+                    {
+                        "id": "nhcfcol0vs",
+                        "t": "ifElse",
+                        "x": 768,
+                        "y": 528,
+                        "p": {},
+                        "label": "Check record exists"
+                    },
+                    {
+                        "id": "5kqwumyy5m",
+                        "t": "redirect",
+                        "x": 1200,
+                        "y": 552,
+                        "p": {
+                            "url": "customers"
+                        },
+                        "label": "Unknown ID · back to list"
+                    },
+                    {
+                        "id": "82eiu1qx3b",
+                        "t": "value",
+                        "x": 768,
+                        "y": 792,
+                        "p": {
+                            "key": "customer",
+                            "value": ""
+                        },
+                        "label": "Show current customer"
+                    },
+                    {
+                        "id": "zkh1oiqpaa",
+                        "t": "value",
+                        "x": 768,
+                        "y": 1056,
+                        "p": {
+                            "key": "old",
+                            "value": ""
+                        },
+                        "label": "Pre-fill edit form"
+                    },
+                    {
+                        "id": "foxp46bajo",
+                        "t": "requestMethod",
+                        "x": 48,
+                        "y": 1320,
+                        "p": {
+                            "method": "posted",
+                            "args": ""
+                        },
+                        "label": "Is this a submission?",
+                        "variables": {
+                            "result": "isPost"
+                        }
+                    },
+                    {
+                        "id": "k36z4waucl",
+                        "t": "ifElse",
+                        "x": 768,
+                        "y": 1320,
+                        "p": {},
+                        "label": "GET shows the form"
+                    },
+                    {
+                        "id": "4ct0t2xf4r",
+                        "t": "returnValue",
+                        "x": 1200,
+                        "y": 1344,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "24wuy70duh",
+                        "t": "csrfVerify",
+                        "x": 768,
+                        "y": 1584,
+                        "p": {
+                            "sessionKey": "csrf"
+                        },
+                        "label": "Check form token",
+                        "variables": {
+                            "valid": "tokenOK"
+                        }
+                    },
+                    {
+                        "id": "qplnc1jzwm",
+                        "t": "value",
+                        "x": 1200,
+                        "y": 1608,
+                        "p": {
+                            "key": "notice",
+                            "value": "The form expired or the request was too large. Refresh and try again."
+                        },
+                        "label": "Invalid token"
+                    },
+                    {
+                        "id": "fgec2saq15",
+                        "t": "returnValue",
+                        "x": 1200,
+                        "y": 1848,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "l68r8x0800",
+                        "t": "requestInput",
+                        "x": 48,
+                        "y": 1848,
+                        "p": {
+                            "source": "post",
+                            "key": "",
+                            "fallback": "null"
+                        },
+                        "label": "Read POST",
+                        "variables": {
+                            "result": "submitted"
+                        }
+                    },
+                    {
+                        "id": "rxhrt1wzv1",
+                        "t": "filterKeys",
+                        "x": 384,
+                        "y": 1848,
+                        "p": {
+                            "keyAction": "keep",
+                            "keyList": "full_name,email,phone,city,address",
+                            "numericKeys": "preserve"
+                        },
+                        "label": "Only the five text fields",
+                        "variables": {
+                            "result": "attributes"
+                        }
+                    },
+                    {
+                        "id": "10kr4sei5t",
+                        "t": "arrayMap",
+                        "x": 384,
+                        "y": 2112,
+                        "p": {
+                            "mapMode": "trim",
+                            "mapExpression": "$item"
+                        },
+                        "label": "Trim text fields",
+                        "variables": {
+                            "result": "cleanFields"
+                        }
+                    },
+                    {
+                        "id": "vadyhx64uu",
+                        "t": "validateForm",
+                        "x": 768,
+                        "y": 1848,
+                        "p": {
+                            "formId": "nnxaer7die:623k4sa6ok",
+                            "errorsKey": "errors",
+                            "valuesKey": "old"
+                        },
+                        "label": "Validate against the form",
+                        "variables": {
+                            "valid": "valid",
+                            "errors": "formErrors",
+                            "validator": "validator",
+                            "rules": "rules"
+                        }
+                    },
+                    {
+                        "id": "bzzgr5ovnb",
+                        "t": "returnValue",
+                        "x": 1200,
+                        "y": 1896,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "zy6kfmtkrq",
+                        "t": "uploadImage",
+                        "x": 768,
+                        "y": 2184,
+                        "p": {
+                            "field": "image",
+                            "requiredUpload": "false",
+                            "formats": "jpg png webp",
+                            "maxMB": "8",
+                            "storage": "uploads/directory-customers/",
+                            "privateUpload": "false",
+                            "naming": "random",
+                            "prefix": "",
+                            "transform": "resize",
+                            "maxEdge": "1000",
+                            "targetWidth": "400",
+                            "targetHeight": "400",
+                            "alignment": "center",
+                            "upscale": "true",
+                            "quality": "85",
+                            "minWidth": "1",
+                            "minHeight": "1",
+                            "maxWidth": "6000",
+                            "maxHeight": "6000",
+                            "maxPixels": "16000000"
+                        },
+                        "label": "Optional new photo",
+                        "variables": {
+                            "details": "photoResult",
+                            "errors": "photoErrors",
+                            "uploaded": "uploaded",
+                            "success": "photoOK",
+                            "path": "newPhoto"
+                        }
+                    },
+                    {
+                        "id": "vprv80gho9",
+                        "t": "value",
+                        "x": 1200,
+                        "y": 2280,
+                        "p": {
+                            "key": "errors",
+                            "value": ""
+                        },
+                        "label": "Show photo errors"
+                    },
+                    {
+                        "id": "aaza51wqu7",
+                        "t": "returnValue",
+                        "x": 1200,
+                        "y": 2520,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "65oh4z1sqy",
+                        "t": "push",
+                        "x": 336,
+                        "y": 2712,
+                        "p": {
+                            "variable": "item",
+                            "key": "image"
+                        },
+                        "label": "Add image path",
+                        "variables": {
+                            "result": "withPhoto"
+                        }
+                    },
+                    {
+                        "id": "ui1szvqu7s",
+                        "t": "selectValue",
+                        "x": 336,
+                        "y": 3000,
+                        "p": {},
+                        "label": "Keep original if skipped",
+                        "variables": {
+                            "result": "changes"
+                        }
+                    },
+                    {
+                        "id": "e5gr0np03z",
+                        "t": "modelCall",
+                        "x": 768,
+                        "y": 3000,
+                        "p": {
+                            "modelId": "2ynmppj44f",
+                            "methodId": "pbaj3bvoaz",
+                            "args": "",
+                            "result": "saved"
+                        },
+                        "label": "Update customer",
+                        "variables": {
+                            "result": "saved"
+                        }
+                    },
+                    {
+                        "id": "clsean3joh",
+                        "t": "ifElse",
+                        "x": 768,
+                        "y": 3264,
+                        "p": {},
+                        "label": "Write succeeded?"
+                    },
+                    {
+                        "id": "qri0vn1why",
+                        "t": "value",
+                        "x": 1248,
+                        "y": 3792,
+                        "p": {
+                            "key": "notice",
+                            "value": "Could not save the change. Please try again."
+                        },
+                        "label": "Write failed"
+                    },
+                    {
+                        "id": "41l47cr3sj",
+                        "t": "deleteFile",
+                        "x": 1248,
+                        "y": 3528,
+                        "p": {
+                            "folder": "uploads/directory-customers/",
+                            "path": ""
+                        },
+                        "label": "Remove unused upload"
+                    },
+                    {
+                        "id": "c3px3fhq58",
+                        "t": "returnValue",
+                        "x": 1248,
+                        "y": 4056,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "ti8itm8a0y",
+                        "t": "property",
+                        "x": 336,
+                        "y": 3792,
+                        "p": {
+                            "path": "image",
+                            "access": "object"
+                        },
+                        "label": "Original image",
+                        "variables": {
+                            "result": "oldPhoto"
+                        }
+                    },
+                    {
+                        "id": "42ce8izdc2",
+                        "t": "deleteFile",
+                        "x": 768,
+                        "y": 3792,
+                        "p": {
+                            "folder": "uploads/directory-customers/",
+                            "path": ""
+                        },
+                        "label": "Remove previous photo"
+                    },
+                    {
+                        "id": "ufal1emguu",
+                        "t": "ifElse",
+                        "x": 768,
+                        "y": 3528,
+                        "p": {},
+                        "label": "Photo replaced?"
+                    },
+                    {
+                        "id": "r6efk72n35",
+                        "t": "redirect",
+                        "x": 768,
+                        "y": 4104,
+                        "p": {
+                            "url": "customers"
+                        },
+                        "label": "Return to customers"
+                    },
+                    {
+                        "id": "hgsptpbpry",
+                        "t": "notGate",
+                        "x": 396,
+                        "y": 1320,
+                        "p": {},
+                        "label": "Not a POST request",
+                        "variables": {
+                            "result": "showForm"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "svpieqpy38",
+                        "b": "ce6r7ryyy1",
+                        "port": "in"
+                    },
+                    {
+                        "a": "7m2ka353di",
+                        "b": "ce6r7ryyy1",
+                        "port": "arg_id",
+                        "out": "result"
+                    },
+                    {
+                        "a": "ce6r7ryyy1",
+                        "b": "kgfiv15po5",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "ce6r7ryyy1",
+                        "b": "nhcfcol0vs",
+                        "port": "in"
+                    },
+                    {
+                        "a": "kgfiv15po5",
+                        "b": "nhcfcol0vs",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "nhcfcol0vs",
+                        "b": "5kqwumyy5m",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "nhcfcol0vs",
+                        "b": "82eiu1qx3b",
+                        "port": "in"
+                    },
+                    {
+                        "a": "ce6r7ryyy1",
+                        "b": "82eiu1qx3b",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "82eiu1qx3b",
+                        "b": "zkh1oiqpaa",
+                        "port": "in"
+                    },
+                    {
+                        "a": "ce6r7ryyy1",
+                        "b": "zkh1oiqpaa",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "zkh1oiqpaa",
+                        "b": "k36z4waucl",
+                        "port": "in"
+                    },
+                    {
+                        "a": "hgsptpbpry",
+                        "b": "k36z4waucl",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "k36z4waucl",
+                        "b": "4ct0t2xf4r",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "k36z4waucl",
+                        "b": "24wuy70duh",
+                        "port": "in"
+                    },
+                    {
+                        "a": "24wuy70duh",
+                        "b": "qplnc1jzwm",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "qplnc1jzwm",
+                        "b": "fgec2saq15",
+                        "port": "in"
+                    },
+                    {
+                        "a": "l68r8x0800",
+                        "b": "rxhrt1wzv1",
+                        "port": "array",
+                        "out": "result"
+                    },
+                    {
+                        "a": "rxhrt1wzv1",
+                        "b": "10kr4sei5t",
+                        "port": "array",
+                        "out": "result"
+                    },
+                    {
+                        "a": "24wuy70duh",
+                        "b": "vadyhx64uu",
+                        "port": "in"
+                    },
+                    {
+                        "a": "10kr4sei5t",
+                        "b": "vadyhx64uu",
+                        "port": "data",
+                        "out": "result"
+                    },
+                    {
+                        "a": "vadyhx64uu",
+                        "b": "bzzgr5ovnb",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "vadyhx64uu",
+                        "b": "zy6kfmtkrq",
+                        "port": "in"
+                    },
+                    {
+                        "a": "zy6kfmtkrq",
+                        "b": "vprv80gho9",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "zy6kfmtkrq",
+                        "b": "vprv80gho9",
+                        "port": "value",
+                        "out": "errors"
+                    },
+                    {
+                        "a": "vprv80gho9",
+                        "b": "aaza51wqu7",
+                        "port": "in"
+                    },
+                    {
+                        "a": "10kr4sei5t",
+                        "b": "65oh4z1sqy",
+                        "port": "array",
+                        "out": "result"
+                    },
+                    {
+                        "a": "zy6kfmtkrq",
+                        "b": "65oh4z1sqy",
+                        "port": "value",
+                        "out": "path"
+                    },
+                    {
+                        "a": "zy6kfmtkrq",
+                        "b": "ui1szvqu7s",
+                        "port": "condition",
+                        "out": "uploaded"
+                    },
+                    {
+                        "a": "65oh4z1sqy",
+                        "b": "ui1szvqu7s",
+                        "port": "ifTrue",
+                        "out": "result"
+                    },
+                    {
+                        "a": "10kr4sei5t",
+                        "b": "ui1szvqu7s",
+                        "port": "ifFalse",
+                        "out": "result"
+                    },
+                    {
+                        "a": "zy6kfmtkrq",
+                        "b": "e5gr0np03z",
+                        "port": "in"
+                    },
+                    {
+                        "a": "ui1szvqu7s",
+                        "b": "e5gr0np03z",
+                        "port": "arg_fields",
+                        "out": "result"
+                    },
+                    {
+                        "a": "7m2ka353di",
+                        "b": "e5gr0np03z",
+                        "port": "arg_id",
+                        "out": "result"
+                    },
+                    {
+                        "a": "e5gr0np03z",
+                        "b": "clsean3joh",
+                        "port": "in"
+                    },
+                    {
+                        "a": "e5gr0np03z",
+                        "b": "clsean3joh",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "zy6kfmtkrq",
+                        "b": "41l47cr3sj",
+                        "port": "path",
+                        "out": "path"
+                    },
+                    {
+                        "a": "clsean3joh",
+                        "b": "41l47cr3sj",
+                        "port": "in",
+                        "out": "false"
+                    },
+                    {
+                        "a": "41l47cr3sj",
+                        "b": "qri0vn1why",
+                        "port": "in"
+                    },
+                    {
+                        "a": "qri0vn1why",
+                        "b": "c3px3fhq58",
+                        "port": "in"
+                    },
+                    {
+                        "a": "ce6r7ryyy1",
+                        "b": "ti8itm8a0y",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "ti8itm8a0y",
+                        "b": "42ce8izdc2",
+                        "port": "path",
+                        "out": "result"
+                    },
+                    {
+                        "a": "clsean3joh",
+                        "b": "ufal1emguu",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "zy6kfmtkrq",
+                        "b": "ufal1emguu",
+                        "port": "condition",
+                        "out": "uploaded"
+                    },
+                    {
+                        "a": "ufal1emguu",
+                        "b": "42ce8izdc2",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "ufal1emguu",
+                        "b": "r6efk72n35",
+                        "port": "in"
+                    },
+                    {
+                        "a": "foxp46bajo",
+                        "b": "hgsptpbpry",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            },
+            "label": "Edit customer · logic"
+        },
+        {
+            "id": "nnxaer7die",
+            "t": "view",
+            "x": 1632,
+            "y": 744,
+            "p": {
+                "file": "edit",
+                "look": "main",
+                "hook": "view",
+                "priority": "10",
+                "layout": "auto",
+                "sharedHook": "false",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "li3sxi4l5m",
+                        "t": "output",
+                        "x": 648,
+                        "y": 1776,
+                        "p": {
+                            "title": "Edit customer · Directory"
+                        }
+                    },
+                    {
+                        "id": "8es89rt7x3",
+                        "t": "html",
+                        "x": 120,
+                        "y": 1248,
+                        "p": {
+                            "code": "@include:styles@",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Load shared styles"
+                    },
+                    {
+                        "id": "b1ev6beq7t",
+                        "t": "viewAsset",
+                        "x": 120,
+                        "y": 1008,
+                        "p": {
+                            "assetId": "abs8pmxbsw",
+                            "display": "auto",
+                            "alt": "",
+                            "className": ""
+                        },
+                        "label": "Directory CSS"
+                    },
+                    {
+                        "id": "qw52x15orf",
+                        "t": "importHtml",
+                        "x": 648,
+                        "y": 1392,
+                        "p": {
+                            "sharedId": "jgaick6dg9"
+                        },
+                        "label": "Directory shell"
+                    },
+                    {
+                        "id": "ls0ip7979i",
+                        "t": "viewString",
+                        "x": 336,
+                        "y": 1128,
+                        "p": {
+                            "text": "edit"
+                        },
+                        "label": "Page class"
+                    },
+                    {
+                        "id": "4k95hz9uui",
+                        "t": "viewString",
+                        "x": 960,
+                        "y": 1128,
+                        "p": {
+                            "text": "Edit customer"
+                        },
+                        "label": "Heading"
+                    },
+                    {
+                        "id": "mxsb3fnoc5",
+                        "t": "html",
+                        "x": 1272,
+                        "y": 1128,
+                        "p": {
+                            "code": "<a class=\"back\" href=\"{{ const: ROOT }}/customers\">← All customers</a>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Back link"
+                    },
+                    {
+                        "id": "623k4sa6ok",
+                        "t": "form",
+                        "x": 648,
+                        "y": 696,
+                        "p": {
+                            "action": "",
+                            "method": "POST",
+                            "class": "entry",
+                            "enctype": "multipart/form-data",
+                            "showButton": "false",
+                            "button": "Submit"
+                        },
+                        "label": "Edit customer form"
+                    },
+                    {
+                        "id": "t197j9jjfj",
+                        "t": "html",
+                        "x": 1392,
+                        "y": 432,
+                        "p": {
+                            "code": "<div class=\"actions end\"><a class=\"cancel\" href=\"{{ const: ROOT }}/customers\">Cancel</a><button type=\"submit\" class=\"button\">Save changes</button></div>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Save or cancel"
+                    },
+                    {
+                        "id": "pq2b4auk4x",
+                        "t": "input",
+                        "x": 48,
+                        "y": 72,
+                        "p": {
+                            "label": "Full name",
+                            "name": "full_name",
+                            "class": "control",
+                            "type": "text",
+                            "rows": "3",
+                            "defaultValue": "old.full_name",
+                            "errorKey": "errors.full_name",
+                            "width": "6",
+                            "tabletWidth": "6",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "max",
+                                    "param": "120",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ]
+                        },
+                        "label": "Full name"
+                    },
+                    {
+                        "id": "53ytkz4cm0",
+                        "t": "input",
+                        "x": 360,
+                        "y": 72,
+                        "p": {
+                            "label": "Email",
+                            "name": "email",
+                            "class": "control",
+                            "type": "email",
+                            "rows": "3",
+                            "defaultValue": "old.email",
+                            "errorKey": "errors.email",
+                            "width": "6",
+                            "tabletWidth": "6",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "email",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "max",
+                                    "param": "190",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ]
+                        },
+                        "label": "Email"
+                    },
+                    {
+                        "id": "ksyedc9ooh",
+                        "t": "input",
+                        "x": 672,
+                        "y": 72,
+                        "p": {
+                            "label": "Phone",
+                            "name": "phone",
+                            "class": "control",
+                            "type": "tel",
+                            "rows": "3",
+                            "defaultValue": "old.phone",
+                            "errorKey": "errors.phone",
+                            "width": "6",
+                            "tabletWidth": "6",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "max",
+                                    "param": "40",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ]
+                        },
+                        "label": "Phone"
+                    },
+                    {
+                        "id": "jms3yves5r",
+                        "t": "input",
+                        "x": 984,
+                        "y": 72,
+                        "p": {
+                            "label": "City",
+                            "name": "city",
+                            "class": "control",
+                            "type": "text",
+                            "rows": "3",
+                            "defaultValue": "old.city",
+                            "errorKey": "errors.city",
+                            "width": "6",
+                            "tabletWidth": "6",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "max",
+                                    "param": "100",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ]
+                        },
+                        "label": "City"
+                    },
+                    {
+                        "id": "07lrc3a078",
+                        "t": "input",
+                        "x": 48,
+                        "y": 336,
+                        "p": {
+                            "label": "Address",
+                            "name": "address",
+                            "class": "control",
+                            "type": "textarea",
+                            "rows": "3",
+                            "defaultValue": "old.address",
+                            "errorKey": "errors.address",
+                            "width": "12",
+                            "tabletWidth": "12",
+                            "phoneWidth": "12",
+                            "validation": [
+                                {
+                                    "rule": "required",
+                                    "param": "",
+                                    "message": "",
+                                    "custom": ""
+                                },
+                                {
+                                    "rule": "max",
+                                    "param": "255",
+                                    "message": "",
+                                    "custom": ""
+                                }
+                            ]
+                        },
+                        "label": "Address"
+                    },
+                    {
+                        "id": "jsnppvmzit",
+                        "t": "input",
+                        "x": 360,
+                        "y": 336,
+                        "p": {
+                            "label": "Replace photo (optional)",
+                            "name": "image",
+                            "class": "control",
+                            "type": "file",
+                            "rows": "3",
+                            "defaultValue": "",
+                            "errorKey": "errors.image",
+                            "width": "12",
+                            "tabletWidth": "12",
+                            "phoneWidth": "12",
+                            "validation": []
+                        },
+                        "label": "Replace photo (optional)"
+                    },
+                    {
+                        "id": "5a9c1ex7h7",
+                        "t": "imagePreview",
+                        "x": 360,
+                        "y": 552,
+                        "p": {
+                            "size": "112",
+                            "shape": "circle",
+                            "alt": "Selected photo"
+                        },
+                        "label": "Preview new photo"
+                    },
+                    {
+                        "id": "kdrfelnxqi",
+                        "t": "html",
+                        "x": 648,
+                        "y": 984,
+                        "p": {
+                            "code": "<section class=\"panel detail\">\n <div class=\"identity\"><img src=\"{{ image: customer.image }}\" alt=\"\"><div><strong>{{ customer.full_name }}</strong><small>{{ customer.email }} · {{ customer.phone }}</small></div></div>\n <p>JPEG, PNG or WebP · up to 8 MB. Photos are resized to a maximum of 1000 px. Leave the photo empty to keep the current image.</p>\n @include:form@\n</section>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Current photo and form"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "b1ev6beq7t",
+                        "b": "8es89rt7x3",
+                        "port": "include:styles"
+                    },
+                    {
+                        "a": "8es89rt7x3",
+                        "b": "li3sxi4l5m",
+                        "port": "head"
+                    },
+                    {
+                        "a": "ls0ip7979i",
+                        "b": "qw52x15orf",
+                        "port": "var:page"
+                    },
+                    {
+                        "a": "4k95hz9uui",
+                        "b": "qw52x15orf",
+                        "port": "var:title"
+                    },
+                    {
+                        "a": "mxsb3fnoc5",
+                        "b": "qw52x15orf",
+                        "port": "include:back"
+                    },
+                    {
+                        "a": "qw52x15orf",
+                        "b": "li3sxi4l5m",
+                        "port": "content"
+                    },
+                    {
+                        "a": "t197j9jjfj",
+                        "b": "623k4sa6ok",
+                        "port": "buttons"
+                    },
+                    {
+                        "a": "pq2b4auk4x",
+                        "b": "623k4sa6ok",
+                        "port": "content"
+                    },
+                    {
+                        "a": "53ytkz4cm0",
+                        "b": "623k4sa6ok",
+                        "port": "content"
+                    },
+                    {
+                        "a": "ksyedc9ooh",
+                        "b": "623k4sa6ok",
+                        "port": "content"
+                    },
+                    {
+                        "a": "jms3yves5r",
+                        "b": "623k4sa6ok",
+                        "port": "content"
+                    },
+                    {
+                        "a": "07lrc3a078",
+                        "b": "623k4sa6ok",
+                        "port": "content"
+                    },
+                    {
+                        "a": "jsnppvmzit",
+                        "b": "5a9c1ex7h7",
+                        "port": "content"
+                    },
+                    {
+                        "a": "5a9c1ex7h7",
+                        "b": "623k4sa6ok",
+                        "port": "content"
+                    },
+                    {
+                        "a": "623k4sa6ok",
+                        "b": "kdrfelnxqi",
+                        "port": "include:form"
+                    },
+                    {
+                        "a": "kdrfelnxqi",
+                        "b": "qw52x15orf",
+                        "port": "include:body"
+                    }
+                ]
+            },
+            "label": "Edit customer · page"
+        },
+        {
+            "id": "fr20bydczl",
+            "t": "route",
+            "x": 1344,
+            "y": 528,
+            "p": {
+                "path": "/customers/edit/{id}",
+                "method": "GET",
+                "routeName": "directory.edit.get"
+            },
+            "label": "GET · Edit customer"
+        },
+        {
+            "id": "4owau7zmw2",
+            "t": "route",
+            "x": 1632,
+            "y": 528,
+            "p": {
+                "path": "/customers/edit/{id}",
+                "method": "POST",
+                "routeName": "directory.edit.post"
+            },
+            "label": "POST · Edit customer"
+        },
+        {
+            "id": "3qjnluw20r",
+            "t": "controller",
+            "x": 1992,
+            "y": 744,
+            "p": {
+                "file": "delete",
+                "hookVariable": "data",
+                "priority": "10"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "2kup8svhb6",
+                        "t": "start",
+                        "x": 768,
+                        "y": 48,
+                        "p": {}
+                    },
+                    {
+                        "id": "xaup6t73bi",
+                        "t": "urlValue",
+                        "x": 336,
+                        "y": 264,
+                        "p": {
+                            "origin": "route",
+                            "key": "id"
+                        },
+                        "label": "Read route ID",
+                        "variables": {
+                            "result": "customerId"
+                        }
+                    },
+                    {
+                        "id": "h4ubpzl30k",
+                        "t": "modelCall",
+                        "x": 768,
+                        "y": 264,
+                        "p": {
+                            "modelId": "2ynmppj44f",
+                            "methodId": "itwvzkhzyz",
+                            "args": "",
+                            "result": "customer"
+                        },
+                        "label": "Load customer",
+                        "variables": {
+                            "result": "customer"
+                        }
+                    },
+                    {
+                        "id": "210huippvf",
+                        "t": "emptyCheck",
+                        "x": 336,
+                        "y": 528,
+                        "p": {
+                            "variable": "user.name"
+                        },
+                        "label": "Missing customer?",
+                        "variables": {
+                            "result": "missing"
+                        }
+                    },
+                    {
+                        "id": "e712oxs01d",
+                        "t": "ifElse",
+                        "x": 768,
+                        "y": 528,
+                        "p": {},
+                        "label": "Check record exists"
+                    },
+                    {
+                        "id": "6lq41n9g19",
+                        "t": "redirect",
+                        "x": 1200,
+                        "y": 552,
+                        "p": {
+                            "url": "customers"
+                        },
+                        "label": "Unknown ID · back to list"
+                    },
+                    {
+                        "id": "k9pxtng8h6",
+                        "t": "value",
+                        "x": 768,
+                        "y": 792,
+                        "p": {
+                            "key": "customer",
+                            "value": ""
+                        },
+                        "label": "Show current customer"
+                    },
+                    {
+                        "id": "pbunhjxyle",
+                        "t": "requestMethod",
+                        "x": 48,
+                        "y": 1056,
+                        "p": {
+                            "method": "posted",
+                            "args": ""
+                        },
+                        "label": "Is this a submission?",
+                        "variables": {
+                            "result": "isPost"
+                        }
+                    },
+                    {
+                        "id": "udvfcbfchq",
+                        "t": "ifElse",
+                        "x": 768,
+                        "y": 1056,
+                        "p": {},
+                        "label": "GET shows the form"
+                    },
+                    {
+                        "id": "1bg1fjfwtg",
+                        "t": "returnValue",
+                        "x": 1200,
+                        "y": 1080,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "w7xnr11129",
+                        "t": "csrfVerify",
+                        "x": 768,
+                        "y": 1320,
+                        "p": {
+                            "sessionKey": "csrf"
+                        },
+                        "label": "Check form token",
+                        "variables": {
+                            "valid": "tokenOK"
+                        }
+                    },
+                    {
+                        "id": "16qsgif6fq",
+                        "t": "value",
+                        "x": 1200,
+                        "y": 1344,
+                        "p": {
+                            "key": "notice",
+                            "value": "The form expired or the request was too large. Refresh and try again."
+                        },
+                        "label": "Invalid token"
+                    },
+                    {
+                        "id": "4rvismqf0f",
+                        "t": "returnValue",
+                        "x": 1200,
+                        "y": 1584,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "nl2aet8yri",
+                        "t": "modelCall",
+                        "x": 768,
+                        "y": 1584,
+                        "p": {
+                            "modelId": "2ynmppj44f",
+                            "methodId": "f9yqiytx5d",
+                            "args": "",
+                            "result": "saved"
+                        },
+                        "label": "Delete confirmed customer",
+                        "variables": {
+                            "result": "saved"
+                        }
+                    },
+                    {
+                        "id": "rp6kv1suk",
+                        "t": "ifElse",
+                        "x": 768,
+                        "y": 1848,
+                        "p": {},
+                        "label": "Write succeeded?"
+                    },
+                    {
+                        "id": "t5goyr0dsw",
+                        "t": "value",
+                        "x": 1248,
+                        "y": 2376,
+                        "p": {
+                            "key": "notice",
+                            "value": "Could not save the change. Please try again."
+                        },
+                        "label": "Write failed"
+                    },
+                    {
+                        "id": "h84y5t8nhg",
+                        "t": "returnValue",
+                        "x": 1248,
+                        "y": 2640,
+                        "p": {
+                            "expression": ""
+                        },
+                        "label": "Show form again"
+                    },
+                    {
+                        "id": "myy8sn40rl",
+                        "t": "property",
+                        "x": 336,
+                        "y": 2376,
+                        "p": {
+                            "path": "image",
+                            "access": "object"
+                        },
+                        "label": "Original image",
+                        "variables": {
+                            "result": "oldPhoto"
+                        }
+                    },
+                    {
+                        "id": "l0ym4r3qif",
+                        "t": "deleteFile",
+                        "x": 768,
+                        "y": 2376,
+                        "p": {
+                            "folder": "uploads/directory-customers/",
+                            "path": ""
+                        },
+                        "label": "Remove previous photo"
+                    },
+                    {
+                        "id": "odr5k5timp",
+                        "t": "redirect",
+                        "x": 768,
+                        "y": 2688,
+                        "p": {
+                            "url": "customers"
+                        },
+                        "label": "Return to customers"
+                    },
+                    {
+                        "id": "u96e1mn1vd",
+                        "t": "notGate",
+                        "x": 396,
+                        "y": 1056,
+                        "p": {},
+                        "label": "Not a POST request",
+                        "variables": {
+                            "result": "showForm"
+                        }
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "2kup8svhb6",
+                        "b": "h4ubpzl30k",
+                        "port": "in"
+                    },
+                    {
+                        "a": "xaup6t73bi",
+                        "b": "h4ubpzl30k",
+                        "port": "arg_id",
+                        "out": "result"
+                    },
+                    {
+                        "a": "h4ubpzl30k",
+                        "b": "210huippvf",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "h4ubpzl30k",
+                        "b": "e712oxs01d",
+                        "port": "in"
+                    },
+                    {
+                        "a": "210huippvf",
+                        "b": "e712oxs01d",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "e712oxs01d",
+                        "b": "6lq41n9g19",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "e712oxs01d",
+                        "b": "k9pxtng8h6",
+                        "port": "in"
+                    },
+                    {
+                        "a": "h4ubpzl30k",
+                        "b": "k9pxtng8h6",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "k9pxtng8h6",
+                        "b": "udvfcbfchq",
+                        "port": "in"
+                    },
+                    {
+                        "a": "u96e1mn1vd",
+                        "b": "udvfcbfchq",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "udvfcbfchq",
+                        "b": "1bg1fjfwtg",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "udvfcbfchq",
+                        "b": "w7xnr11129",
+                        "port": "in"
+                    },
+                    {
+                        "a": "w7xnr11129",
+                        "b": "16qsgif6fq",
+                        "port": "in",
+                        "out": "fail"
+                    },
+                    {
+                        "a": "16qsgif6fq",
+                        "b": "4rvismqf0f",
+                        "port": "in"
+                    },
+                    {
+                        "a": "w7xnr11129",
+                        "b": "nl2aet8yri",
+                        "port": "in"
+                    },
+                    {
+                        "a": "xaup6t73bi",
+                        "b": "nl2aet8yri",
+                        "port": "arg_id",
+                        "out": "result"
+                    },
+                    {
+                        "a": "nl2aet8yri",
+                        "b": "rp6kv1suk",
+                        "port": "in"
+                    },
+                    {
+                        "a": "nl2aet8yri",
+                        "b": "rp6kv1suk",
+                        "port": "condition",
+                        "out": "result"
+                    },
+                    {
+                        "a": "rp6kv1suk",
+                        "b": "t5goyr0dsw",
+                        "port": "in",
+                        "out": "false"
+                    },
+                    {
+                        "a": "t5goyr0dsw",
+                        "b": "h84y5t8nhg",
+                        "port": "in"
+                    },
+                    {
+                        "a": "h4ubpzl30k",
+                        "b": "myy8sn40rl",
+                        "port": "value",
+                        "out": "result"
+                    },
+                    {
+                        "a": "myy8sn40rl",
+                        "b": "l0ym4r3qif",
+                        "port": "path",
+                        "out": "result"
+                    },
+                    {
+                        "a": "rp6kv1suk",
+                        "b": "l0ym4r3qif",
+                        "port": "in",
+                        "out": "true"
+                    },
+                    {
+                        "a": "l0ym4r3qif",
+                        "b": "odr5k5timp",
+                        "port": "in"
+                    },
+                    {
+                        "a": "pbunhjxyle",
+                        "b": "u96e1mn1vd",
+                        "port": "value",
+                        "out": "result"
+                    }
+                ]
+            },
+            "label": "Delete customer · logic"
+        },
+        {
+            "id": "79v00l58a5",
+            "t": "view",
+            "x": 2280,
+            "y": 744,
+            "p": {
+                "file": "delete",
+                "look": "main",
+                "hook": "view",
+                "priority": "10",
+                "layout": "auto",
+                "sharedHook": "false",
+                "pagination": "auto"
+            },
+            "child": {
+                "nodes": [
+                    {
+                        "id": "pgj51bjj9u",
+                        "t": "output",
+                        "x": 648,
+                        "y": 1776,
+                        "p": {
+                            "title": "Delete customer · Directory"
+                        }
+                    },
+                    {
+                        "id": "ihnc5ha7kg",
+                        "t": "html",
+                        "x": 120,
+                        "y": 1248,
+                        "p": {
+                            "code": "@include:styles@",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Load shared styles"
+                    },
+                    {
+                        "id": "5d8o3tey47",
+                        "t": "viewAsset",
+                        "x": 120,
+                        "y": 1008,
+                        "p": {
+                            "assetId": "abs8pmxbsw",
+                            "display": "auto",
+                            "alt": "",
+                            "className": ""
+                        },
+                        "label": "Directory CSS"
+                    },
+                    {
+                        "id": "yvurshq9nu",
+                        "t": "importHtml",
+                        "x": 648,
+                        "y": 1392,
+                        "p": {
+                            "sharedId": "jgaick6dg9"
+                        },
+                        "label": "Directory shell"
+                    },
+                    {
+                        "id": "gzw4cmg5al",
+                        "t": "viewString",
+                        "x": 336,
+                        "y": 1128,
+                        "p": {
+                            "text": "delete"
+                        },
+                        "label": "Page class"
+                    },
+                    {
+                        "id": "j1hsm1r2nd",
+                        "t": "viewString",
+                        "x": 960,
+                        "y": 1128,
+                        "p": {
+                            "text": "Delete customer"
+                        },
+                        "label": "Heading"
+                    },
+                    {
+                        "id": "3bqy0r9w19",
+                        "t": "html",
+                        "x": 1272,
+                        "y": 1128,
+                        "p": {
+                            "code": "<a class=\"back\" href=\"{{ const: ROOT }}/customers\">← All customers</a>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Back link"
+                    },
+                    {
+                        "id": "8jhste3rtm",
+                        "t": "form",
+                        "x": 648,
+                        "y": 600,
+                        "p": {
+                            "action": "",
+                            "method": "POST",
+                            "class": "entry",
+                            "enctype": "auto",
+                            "showButton": "false",
+                            "button": "Submit"
+                        },
+                        "label": "Delete customer form"
+                    },
+                    {
+                        "id": "ki935rhoho",
+                        "t": "html",
+                        "x": 1392,
+                        "y": 432,
+                        "p": {
+                            "code": "<div class=\"actions end\"><a class=\"cancel\" href=\"{{ const: ROOT }}/customers\">Cancel</a><button type=\"submit\" class=\"button remove\">Delete customer</button></div>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Save or cancel"
+                    },
+                    {
+                        "id": "9g7124uctq",
+                        "t": "html",
+                        "x": 648,
+                        "y": 1056,
+                        "p": {
+                            "code": "<section class=\"panel detail\">\n <div class=\"identity\"><img src=\"{{ image: customer.image }}\" alt=\"\"><div><strong>{{ customer.full_name }}</strong><small>{{ customer.email }} · {{ customer.phone }}</small></div></div>\n <p>Delete this customer and their profile photo? This cannot be undone.</p>\n @include:form@\n</section>",
+                            "css": "",
+                            "js": ""
+                        },
+                        "label": "Confirm identity"
+                    },
+                    {
+                        "id": "hoilcn5jfd",
+                        "t": "confirmDialog",
+                        "x": 648,
+                        "y": 840,
+                        "p": {
+                            "message": "Permanently delete this customer and photo?"
+                        },
+                        "label": "Confirm deletion"
+                    }
+                ],
+                "edges": [
+                    {
+                        "a": "5d8o3tey47",
+                        "b": "ihnc5ha7kg",
+                        "port": "include:styles"
+                    },
+                    {
+                        "a": "ihnc5ha7kg",
+                        "b": "pgj51bjj9u",
+                        "port": "head"
+                    },
+                    {
+                        "a": "gzw4cmg5al",
+                        "b": "yvurshq9nu",
+                        "port": "var:page"
+                    },
+                    {
+                        "a": "j1hsm1r2nd",
+                        "b": "yvurshq9nu",
+                        "port": "var:title"
+                    },
+                    {
+                        "a": "3bqy0r9w19",
+                        "b": "yvurshq9nu",
+                        "port": "include:back"
+                    },
+                    {
+                        "a": "yvurshq9nu",
+                        "b": "pgj51bjj9u",
+                        "port": "content"
+                    },
+                    {
+                        "a": "ki935rhoho",
+                        "b": "8jhste3rtm",
+                        "port": "buttons"
+                    },
+                    {
+                        "a": "8jhste3rtm",
+                        "b": "hoilcn5jfd",
+                        "port": "content"
+                    },
+                    {
+                        "a": "hoilcn5jfd",
+                        "b": "9g7124uctq",
+                        "port": "include:form"
+                    },
+                    {
+                        "a": "9g7124uctq",
+                        "b": "yvurshq9nu",
+                        "port": "include:body"
+                    }
+                ]
+            },
+            "label": "Delete customer · page"
+        },
+        {
+            "id": "tpu22pgerp",
+            "t": "route",
+            "x": 1992,
+            "y": 528,
+            "p": {
+                "path": "/customers/delete/{id}",
+                "method": "GET",
+                "routeName": "directory.delete.get"
+            },
+            "label": "GET · Delete customer"
+        },
+        {
+            "id": "l6cqxxv8gp",
+            "t": "route",
+            "x": 2280,
+            "y": 528,
+            "p": {
+                "path": "/customers/delete/{id}",
+                "method": "POST",
+                "routeName": "directory.delete.post"
+            },
+            "label": "POST · Delete customer"
+        }
+    ],
+    "edges": [
+        {
+            "a": "ecybwec2fy",
+            "b": "jgaick6dg9",
+            "port": "in"
+        },
+        {
+            "a": "ecybwec2fy",
+            "b": "ke2fgcsp1y",
+            "port": "in"
+        },
+        {
+            "a": "ecybwec2fy",
+            "b": "abs8pmxbsw",
+            "port": "in"
+        },
+        {
+            "a": "cjr42qrc0g",
+            "b": "jlrki3ph1w",
+            "port": "in"
+        },
+        {
+            "a": "cjr42qrc0g",
+            "b": "agcbmmw9ly",
+            "port": "in"
+        },
+        {
+            "a": "d3szl9qms0",
+            "b": "13vqll1pcg",
+            "port": "in"
+        },
+        {
+            "a": "d3szl9qms0",
+            "b": "k7ev46xdyj",
+            "port": "in"
+        },
+        {
+            "a": "6u4xzvvhcp",
+            "b": "13vqll1pcg",
+            "port": "in"
+        },
+        {
+            "a": "6u4xzvvhcp",
+            "b": "k7ev46xdyj",
+            "port": "in"
+        },
+        {
+            "a": "fr20bydczl",
+            "b": "rurg90n7ik",
+            "port": "in"
+        },
+        {
+            "a": "fr20bydczl",
+            "b": "nnxaer7die",
+            "port": "in"
+        },
+        {
+            "a": "4owau7zmw2",
+            "b": "rurg90n7ik",
+            "port": "in"
+        },
+        {
+            "a": "4owau7zmw2",
+            "b": "nnxaer7die",
+            "port": "in"
+        },
+        {
+            "a": "tpu22pgerp",
+            "b": "3qjnluw20r",
+            "port": "in"
+        },
+        {
+            "a": "tpu22pgerp",
+            "b": "79v00l58a5",
+            "port": "in"
+        },
+        {
+            "a": "l6cqxxv8gp",
+            "b": "3qjnluw20r",
+            "port": "in"
+        },
+        {
+            "a": "l6cqxxv8gp",
+            "b": "79v00l58a5",
+            "port": "in"
+        }
+    ],
+    "format": "thunder-studio-1"
+}
