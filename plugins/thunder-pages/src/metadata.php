@@ -4,7 +4,7 @@ defined('ROOTPATH') or exit;
 
 $seo = $record['body']['seo'] ?? [];
 $title = ($seo['title'] ?? '') !== '' ? $seo['title'] : $record['title'];
-$url = ($seo['canonical'] ?? '') ?: base_url($record['slug']);
+$url = ($seo['canonical'] ?? '') ?: base_url($record['slug'] === 'home' ? '' : $record['slug']);
 $description = $seo['description'] ?? '';
 $image = $seo['image'] ?? '';
 ?>

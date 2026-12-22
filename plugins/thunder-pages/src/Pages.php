@@ -24,7 +24,7 @@ final class Pages
 
     public static function occupied(): array
     {
-        $names = ['404','home','app','plugins','assets','uploads','thunder'];
+        $names = ['404','app','plugins','assets','uploads','thunder'];
         // Compatible with installations that have the alias patch but no discovery helper.
         $bases = function_exists('route_base_urls') ? route_base_urls() : array_merge([], ...array_values(APP('route_bases') ?? []));
         foreach ($bases as $value) $names[] = $value;
@@ -35,7 +35,9 @@ final class Pages
         }
         foreach (APP('route_names') ?? [] as $owners) {
             foreach ($owners as $paths) foreach (array_keys($paths) as $path) {
-                $names[] = explode('/',trim((string)$path,'/'))[0];
+                // ThunderPHP treats an explicit root route as a claim on /home too.
+                $pattern = trim((string)$path,'/');
+                $names[] = $pattern === '' ? 'home' : explode('/',$pattern)[0];
             }
         }
         return array_values(array_unique(array_map('strtolower',$names)));

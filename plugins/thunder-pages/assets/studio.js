@@ -31,8 +31,9 @@ const text=(name,value,id,extra='')=>`<label>${esc(name)}<input id="${id}" value
 const area=(name,value,id,cls='')=>`<label>${esc(name)}<textarea class="${cls}" id="${id}" spellcheck="false">${esc(value)}</textarea></label>`;
 const tabs={page:'Pages',section:'Sections',style:'Shared CSS',image:'Images',settings:'Settings'};
 const singular={page:'page',section:'section',style:'stylesheet'};
-root.innerHTML=`<link rel="stylesheet" href="${esc(cfg.assets)}studio.css?v=1.2.0"><main>Loading pages…</main>`;
+root.innerHTML=`<link rel="stylesheet" href="${esc(cfg.assets)}studio.css?v=1.2.1"><main>Loading pages…</main>`;
 let records=[],reserved=[],token=cfg.token,tab='page',doc=null,selected=0,mode='edit',device='desktop',field='html',panel='element',dirty=false,undo=[],redo=[],current=null,saving=false,queue=Promise.resolve(),timer;
+const pageUrl=slug=>cfg.root+(slug==='home'?'':slug);
 const settings=()=>records.find(r=>r.kind==='settings').body;
 const find=id=>records.find(r=>r.id===Number(id));
 const blocks=()=>doc.body.blocks;
@@ -85,7 +86,7 @@ function home(){
  const draw=()=>{$('.list').innerHTML=rows.filter(r=>(r.title+' '+(r.slug||'')).toLowerCase().includes($('#search').value.toLowerCase())).map(r=>`<div class="item">
  <div class="tile">${icon(tab,20)}</div><div class="grow"><button class="title cut ghost" data-act="edit" data-id="${r.id}">${esc(r.title)}</button><small class="cut">${r.slug?'/'+esc(r.slug)+' · ':''}${esc(r.updated_at)}</small></div>
  ${r.slug?`<span class="badge ${r.published?'live':''}">${reserved.includes(r.slug)?'Reserved URL':r.published?'Published':'Draft'}</span>`:''}
- ${r.published?'<a class="btn ghost sq" title="Open page" target="_blank" rel="noopener" href="'+esc(cfg.root+r.slug)+'">'+icon('open')+'</a>':''}
+ ${r.published?'<a class="btn ghost sq" title="Open page" target="_blank" rel="noopener" href="'+esc(pageUrl(r.slug))+'">'+icon('open')+'</a>':''}
  ${btn('edit','Edit','edit','',r.id)}${tool('duplicate','copy','Duplicate',r.id)}${tool('remove','delete','Delete',r.id)}</div>`).join('')||'<p>No matches.</p>'};
  $('#search').oninput=draw;draw();
 }
@@ -106,8 +107,8 @@ function create(){
  let manual=false;
  const slug=$('#slug',d);
  if(slug){
-  slug.oninput=()=>{manual=true;$('#address',d).textContent=cfg.root+slug.value};
-  $('#title',d).oninput=e=>{if(!manual)slug.value=e.target.value.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');$('#address',d).textContent=cfg.root+slug.value};
+  slug.oninput=()=>{manual=true;$('#address',d).textContent=pageUrl(slug.value)};
+  $('#title',d).oninput=e=>{if(!manual)slug.value=e.target.value.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');$('#address',d).textContent=pageUrl(slug.value)};
  }
  $('form',d).onsubmit=e=>{
   e.preventDefault();
@@ -396,7 +397,7 @@ function syncElement(fn){
 }
 function seoPanel(fields){
  const seo=doc.body.seo||{};
- const address=cfg.root+doc.slug;
+ const address=pageUrl(doc.slug);
  fields.innerHTML=`
  <div class="snippet"><small>Search preview</small><div id="seoUrl"></div><strong id="seoHeading"></strong><p id="seoCopy"></p></div>
  ${text('SEO title',seo.title,'seoTitle','maxlength="200"')}
@@ -449,7 +450,7 @@ function inspect(){
     area(page?'Page-wide CSS':'Section CSS',doc.body.css,'pageCss','source')+'<p>Applied after block CSS. Use var(--accent) or another theme color.</p>';
   $('#docTitle').oninput=e=>{changed(true);doc.title=e.target.value;status()};
   if(page){
-   const address=()=>{$('#docUrl').textContent=reserved.includes(doc.slug)?'Reserved by another route':cfg.root+doc.slug};
+   const address=()=>{$('#docUrl').textContent=reserved.includes(doc.slug)?'Reserved by another route':pageUrl(doc.slug)};
    $('#docSlug').oninput=e=>{changed(true);doc.slug=e.target.value.trim().toLowerCase();address()};address();
   }
   all('[data-style]').forEach(box=>box.onchange=()=>{changed();doc.body.styles=all('[data-style]:checked').map(x=>+x.dataset.style);current=null;refresh()});

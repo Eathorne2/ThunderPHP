@@ -29,7 +29,10 @@ add_action('before_404_redirect', function () {
         || !empty(APP('matched_routes')) || Pages::reserved($slug)) return;
 
     $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
-    if (rtrim((string)$path, '/') !== parse_url(base_url($slug), PHP_URL_PATH)) return;
+    if (!is_string($path)) return;
+    $request = rtrim($path, '/');
+    $isRoot = $slug === 'home' && $request === rtrim((string)parse_url(base_url(), PHP_URL_PATH), '/');
+    if (!$isRoot && $request !== parse_url(base_url($slug), PHP_URL_PATH)) return;
 
     try {
         $pages = new Pages();

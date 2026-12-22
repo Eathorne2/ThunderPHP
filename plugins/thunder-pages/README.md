@@ -1,4 +1,4 @@
-# Thunder Pages 1.2.0
+# Thunder Pages 1.2.1
 
 Build static pages at a single URL segment such as `/about-us`. Publish trusted HTML, CSS and JavaScript, manage reusable sections and share named colors across pages.
 
@@ -58,6 +58,10 @@ Built-in names include ink, paper, accent, brand, muted, surface, white and warm
 The public renderer combines variables, base CSS, global CSS, shared styles, block styles, section overrides and page CSS. It removes repeated identical CSS fragments after normalizing line endings and trimming surrounding whitespace. It does not merge individual rules from different fragments or rewrite selectors. Block classes are global to the document. Use root-relative or absolute paths in CSS because the stylesheet lives under uploads.
 
 A content hash names the generated CSS file. Changed CSS gets a fresh URL without a rebuild step. If the cache is unwritable, CSS is included inline. You can clear the generated CSS directory during maintenance. Keep the images directory. Images are public even when used on drafts, and deleting a page leaves its uploads intact. Back up the thunder_pages table and the uploads directory together. Uploaded image URLs use the configured site root. Review URLs when moving domains.
+
+## Using Pages for the homepage
+
+Disable the Home Page plugin and publish a page with the slug `home`. Thunder Pages serves that page at both the site root and `/home`. The default canonical URL is the site root. A custom canonical still takes precedence. If an active plugin claims either address, its route takes priority. The saved page stays in the database and can resume when the other plugin is disabled.
 
 ## Routing and integration
 
